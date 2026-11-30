@@ -367,6 +367,9 @@ const indexJson = JSON.stringify(entries)
     if (!doc.__cmdPaletteDocBound) {
       doc.__cmdPaletteDocBound = true
       document.addEventListener("open-command-palette", open)
+      document.addEventListener("click", (event) => {
+        if (event.target instanceof Element && event.target.closest("[data-open-palette]")) open()
+      })
       document.addEventListener("keydown", onKeydown)
     }
 
@@ -576,7 +579,11 @@ const indexJson = JSON.stringify(entries)
       if (extra.length > 0) paint([...extra, ...staticSearch(q)], q)
     }
 
+    let previousFocus: HTMLElement | undefined
+
     function open() {
+      if (isOpen() || document.querySelector("dialog[open]")) return
+      previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : undefined
       ov.dataset.open = "true"
       paintHint()
       void loadPagefind() // warm the index while the user types
@@ -587,6 +594,8 @@ const indexJson = JSON.stringify(entries)
     function close() {
       ov.dataset.open = "false"
       inp.value = ""
+      previousFocus?.focus()
+      previousFocus = undefined
     }
 
     function isOpen() {
@@ -594,19 +603,18 @@ const indexJson = JSON.stringify(entries)
     }
 
     function onKeydown(e: KeyboardEvent) {
-      const target = e.target as HTMLElement | null
-      const typing =
-        target &&
-        (target.tagName === "INPUT" ||
-          target.tagName === "TEXTAREA" ||
-          target.isContentEditable)
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+      if (e.defaultPrevented || e.isComposing || document.querySelector("dialog[open]")) return
+      const typing = e.target instanceof HTMLElement &&
+        (e.target.isContentEditable || e.target.matches("input, textarea, select"))
+      const modified = e.metaKey || e.ctrlKey
+      if (modified && !e.altKey && !e.shiftKey && !e.repeat && e.key.toLowerCase() === "k") {
         e.preventDefault()
         if (isOpen()) close()
         else open()
         return
       }
-      if (e.key === "/" && !isOpen() && !typing) {
+      if (e.key === "/" && !modified && !e.altKey && !e.repeat && !isOpen() && !typing &&
+        document.querySelector<HTMLInputElement>("#character-shortcuts")?.checked) {
         e.preventDefault()
         open()
         return

@@ -1,6 +1,5 @@
 ---
 import Logo from "@/assets/logo.svg"
-import ThemeToggle from "@/components/ThemeToggle.astro"
 import { NAVIGATION, SITE } from "@/consts"
 import { normalizePath } from "@/lib/utils"
 
@@ -36,24 +35,6 @@ const isHome = pathname === "/"
   <mobile-nav>
     <button
       type="button"
-      class="nav-search"
-      aria-label="Open search"
-      data-open-palette
-    >
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        aria-hidden="true"
-      >
-        <circle cx="11" cy="11" r="8"></circle>
-        <path d="m21 21-4.3-4.3"></path>
-      </svg>
-    </button>
-    <button
-      type="button"
       class="hamburger"
       aria-label="Toggle navigation"
       aria-expanded="false"
@@ -64,18 +45,7 @@ const isHome = pathname === "/"
       <span class="hamburger-line" aria-hidden="true"></span>
     </button>
   </mobile-nav>
-  <sidebar-toggle>
-    <ThemeToggle />
-    <button
-      type="button"
-      class="cmdk-button"
-      aria-label="Open search (Command K)"
-      data-open-palette
-    >
-      <kbd>⌘K</kbd>
-    </button>
-    <slot name="actions" />
-  </sidebar-toggle>
+  {Astro.slots.has("actions") && <sidebar-toggle><slot name="actions" /></sidebar-toggle>}
   <nav class="mobile-menu" id="mobile-menu" aria-label="Main">
     <ul>
       <li>
@@ -204,8 +174,7 @@ const isHome = pathname === "/"
     }
   }
 
-  .hamburger,
-  .nav-search {
+  .hamburger {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -325,48 +294,9 @@ const isHome = pathname === "/"
     }
   }
 
-  /* ── ⌘K trigger (desktop only) ── */
-  .cmdk-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 2rem;
-    height: 2rem;
-    padding-inline: var(--space-3xs);
-    color: var(--muted-foreground);
-    background: none;
-    border: 1px solid transparent;
-    border-radius: var(--radius-md);
-    cursor: pointer;
-    transition:
-      border-color 0.2s ease,
-      background-color 0.2s ease,
-      color 0.2s ease;
-
-    kbd {
-      font-family: var(--font-mono);
-      font-size: var(--step--2);
-      background: none;
-      padding: 0;
-    }
-
-    &:hover {
-      color: var(--primary);
-      border-color: var(--primary);
-      background-color: color-mix(in oklab, var(--primary) 10%, transparent);
-    }
-
-    @media (width < 64rem) {
-      display: none;
-    }
-  }
 </style>
 
 <script>
-  function openPalette() {
-    document.dispatchEvent(new CustomEvent("open-command-palette"))
-  }
-
   function initSidebar() {
     const hamburger = document.querySelector<HTMLButtonElement>(".hamburger")
     const mobileMenu = document.querySelector<HTMLElement>(".mobile-menu")
@@ -399,12 +329,6 @@ const isHome = pathname === "/"
         }
       })
     }
-
-    document.querySelectorAll("[data-open-palette]").forEach((btn) => {
-      if ((btn as HTMLElement).dataset.bound) return
-      ;(btn as HTMLElement).dataset.bound = "true"
-      btn.addEventListener("click", openPalette)
-    })
   }
 
   document.addEventListener("astro:page-load", initSidebar)

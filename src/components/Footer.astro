@@ -15,6 +15,8 @@ import { SITE, SOCIALS } from "@/consts"
       <a href="/tags">Tags</a>
       <span class="footer-sep" aria-hidden="true">·</span>
       <a href="/legal">Legal</a>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <button type="button" data-open-shortcuts aria-haspopup="dialog" aria-controls="shortcuts-dialog" aria-keyshortcuts="Control+Shift+/ Meta+Shift+/">Keyboard shortcuts</button>
     </nav>
   </div>
   <div class="footer-row">
@@ -71,7 +73,7 @@ import { SITE, SOCIALS } from "@/consts"
     justify-content: center;
     gap: var(--space-2xs);
 
-    a {
+    a, button {
       font-family: var(--font-mono);
       font-size: var(--step--2);
       color: var(--muted-foreground);
@@ -81,6 +83,11 @@ import { SITE, SOCIALS } from "@/consts"
       &:hover {
         color: var(--primary);
       }
+    }
+
+    button {
+      text-decoration: underline;
+      cursor: pointer;
     }
   }
 

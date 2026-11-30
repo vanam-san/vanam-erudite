@@ -1,0 +1,59 @@
+---
+import ScrollToTop from "@/components/ScrollToTop.astro"
+import ThemeToggle from "@/components/ThemeToggle.astro"
+---
+
+<div class="floating-controls" role="group" aria-label="Quick controls">
+  <slot />
+  <ThemeToggle />
+  <button
+    type="button"
+    data-icon-button
+    data-open-palette
+    aria-label="Open search"
+    aria-haspopup="dialog"
+    aria-controls="cmd-overlay"
+    aria-keyshortcuts="Control+K Meta+K"
+    title="Search"
+  >
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <circle cx="11" cy="11" r="6.5" />
+      <path d="m16 16 4 4" />
+    </svg>
+  </button>
+  <ScrollToTop />
+</div>
+
+<style>
+  .floating-controls {
+    position: fixed;
+    inset-inline-end: max(
+      calc(var(--grid-gutter) + (100% - var(--grid-max-width)) / 2),
+      var(--grid-gutter),
+      env(safe-area-inset-right)
+    );
+    inset-block-end: max(var(--space-xs), env(safe-area-inset-bottom));
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    gap: var(--space-3xs);
+    padding: var(--space-3xs);
+    color: var(--foreground);
+    background: color-mix(in oklab, var(--background) 92%, transparent);
+    border: 1px solid color-mix(in oklab, var(--border) 42%, transparent);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 6px 22px rgb(0 0 0 / 0.16);
+    backdrop-filter: blur(var(--blur-sm));
+  }
+
+  .floating-controls :global([data-icon-button]) {
+    inline-size: 44px;
+    block-size: 44px;
+    color: inherit;
+  }
+
+  .floating-controls :global([data-icon-button]:focus-visible) {
+    outline: 2px solid var(--ring);
+    outline-offset: -2px;
+  }
+</style>

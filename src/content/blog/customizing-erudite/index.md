@@ -79,15 +79,9 @@ The gallery card styling mirrors the blog and project cards: border, background,
 
 A dedicated setup blog post at `/blog/my-setup` showcasing hardware and software tools, instead of a standalone `/setup` page. This keeps all content in the blog collection and makes it easier to maintain alongside other posts.
 
-## Scroll-to-top button
+## Floating quick controls
 
-A `floating` variant of `ScrollToTop.astro` that renders as a fixed-position button in the bottom-right corner on mobile. It appears after scrolling past 50% of the viewport height and uses `backdrop-filter: blur()` for a translucent background.
-
-```astro
-<ScrollToTop floating />
-```
-
-This component is used on the homepage, blog posts, and gallery detail pages.
+The shared layout places a theme picker, search button, and back-to-top link in a floating dock on every page.
 
 ## Blog and project card hover effects
 

@@ -20,6 +20,7 @@ import "@/styles/bento.css"
 
 import CircuitBackdrop from "@/components/CircuitBackdrop.astro"
 import CommandPalette from "@/components/CommandPalette.astro"
+import FloatingControls from "@/components/FloatingControls.astro"
 import Footer from "@/components/Footer.astro"
 import KeyboardShortcuts from "@/components/KeyboardShortcuts.astro"
 import MetaHead from "@/components/MetaHead.astro"
@@ -28,12 +29,11 @@ import { SITE } from "@/consts"
 
 type Props = {
   crumbs?: { label: string; href: string }[]
-  wide?: boolean
   /** Exclude this page from the Pagefind search index (e.g. 404). */
   noindex?: boolean
 }
 
-const { crumbs = [], wide = false, noindex = false } = Astro.props
+const { crumbs = [], noindex = false } = Astro.props
 ---
 
 <html lang={SITE.locale} dir={SITE.dir}>
@@ -46,7 +46,7 @@ const { crumbs = [], wide = false, noindex = false } = Astro.props
     <div class="bg-orbs" aria-hidden="true"></div>
     <CircuitBackdrop />
     <CommandPalette />
-    <page-grid>
+    <page-grid id="top">
       <page-header>
         <page-nav>
           <Sidebar><slot name="actions" slot="actions" /></Sidebar>
@@ -55,7 +55,7 @@ const { crumbs = [], wide = false, noindex = false } = Astro.props
             <page-toc><slot name="toc" /></page-toc>
           )}
       </page-header>
-      <page-content class:list={[wide && "wide"]}>
+      <page-content>
         <main id="main" data-pagefind-body>
           {crumbs.length > 0 && (
             <nav class="breadcrumbs" aria-label="Breadcrumb" data-pagefind-ignore>
@@ -72,8 +72,9 @@ const { crumbs = [], wide = false, noindex = false } = Astro.props
           )}
           <slot />
         </main>
-        <page-footer><Footer /></page-footer>
       </page-content>
+      <page-footer><Footer /></page-footer>
+      <FloatingControls><slot name="floating-actions" /></FloatingControls>
     </page-grid>
     <KeyboardShortcuts />
   </body>
@@ -145,12 +146,13 @@ const { crumbs = [], wide = false, noindex = false } = Astro.props
     isolation: isolate;
     display: grid;
     grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
-    grid-template-rows: auto 1fr;
+    grid-template-rows: auto 1fr auto;
     gap: var(--grid-gutter);
     max-width: var(--grid-max-width);
     min-height: 100svh;
     margin-inline: auto;
     padding-inline: var(--grid-gutter);
+    padding-block-end: calc(44px + 2 * var(--space-3xs) + max(var(--space-xs), env(safe-area-inset-bottom)));
 
     @media (width < 64rem) {
       grid-template-columns: 1fr;
@@ -197,7 +199,6 @@ const { crumbs = [], wide = false, noindex = false } = Astro.props
     grid-column: 1 / -1;
     grid-row: 2;
     inline-size: 100%;
-    max-inline-size: var(--measure);
     margin-inline: auto;
     min-width: 0;
 
@@ -205,19 +206,18 @@ const { crumbs = [], wide = false, noindex = false } = Astro.props
       flex: 1;
     }
 
-    page-footer {
-      display: block;
-      margin-block-start: var(--space-xl);
-    }
   }
 
-  page-content.wide {
-    max-inline-size: none;
+  page-footer {
+    display: block;
+    grid-column: 1 / -1;
+    grid-row: 3;
+    min-width: 0;
   }
 
   @media (width >= 64rem) {
     page-grid:has(page-toc) page-content {
-      grid-column: 2 / 10;
+      grid-column: 1 / 10;
     }
   }
 

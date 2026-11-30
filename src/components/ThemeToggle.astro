@@ -37,6 +37,7 @@ const validThemeIds = THEMES.map((theme) => theme.id)
     aria-haspopup="listbox"
     aria-expanded="false"
     aria-controls="theme-list"
+    title="Choose theme"
   >
     <PaletteIcon aria-hidden="true" />
     <span class="theme-trigger-dot" aria-hidden="true"></span>
@@ -93,8 +94,8 @@ const validThemeIds = THEMES.map((theme) => theme.id)
 
   #theme-list {
     position: absolute;
-    inset-block-start: calc(100% + 0.5rem);
-    inset-inline-end: 0;
+    inset-block-end: calc(100% + 0.75rem);
+    inset-inline-end: calc(-88px - 2 * var(--space-3xs));
     z-index: 50;
     inline-size: max-content;
     min-inline-size: 12rem;

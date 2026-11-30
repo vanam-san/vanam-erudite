@@ -1,7 +1,6 @@
 ---
 import GalleryGrid from "@/components/GalleryGrid.astro"
 import MetaPage from "@/components/MetaPage.astro"
-import ScrollToTop from "@/components/ScrollToTop.astro"
 import Layout from "@/layouts/Layout.astro"
 import { getGalleries } from "@/lib/content"
 import { formatDate } from "@/lib/utils"
@@ -27,7 +26,6 @@ const crumbs = [{ label: gallery.data.title, href: `/gallery/${gallery.id}` }]
     title={gallery.data.title}
     description={gallery.data.description}
   />
-  <ScrollToTop floating />
   <article>
     <header>
       <h1>{gallery.data.title}</h1>

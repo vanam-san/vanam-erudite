@@ -2,7 +2,6 @@
 import Giscus from "@/components/Giscus.astro"
 import MetaPost from "@/components/MetaPost.astro"
 import PostActions from "@/components/PostActions.astro"
-import ScrollToTop from "@/components/ScrollToTop.astro"
 import SeriesReader from "@/components/SeriesReader.astro"
 import TableOfContents from "@/components/TableOfContents.astro"
 import Layout from "@/layouts/Layout.astro"
@@ -79,8 +78,6 @@ if (isSubpost(post.id)) {
         sections={sections}
       />
     )}
-  <PostActions slot="actions" prev={prev} next={next} />
-  <ScrollToTop floating />
   {rendered.map(({ entry, Content, authors, wordCount, readingTime }, i) => (
       <article
         id={i === 0 ? undefined : subpostSlug(entry.id)}
@@ -141,6 +138,7 @@ if (isSubpost(post.id)) {
       </article>
     ))}
   {chain.length > 1 && <SeriesReader />}
+  <PostActions slot="floating-actions" prev={prev} next={next} />
   {GISCUS.repo && GISCUS.repoId && GISCUS.categoryId && <Giscus />}
 </Layout>
 

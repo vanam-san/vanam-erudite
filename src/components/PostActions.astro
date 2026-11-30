@@ -1,7 +1,6 @@
 ---
 import ArrowLeft from "@/assets/icons/arrow-left.svg"
 import ArrowRight from "@/assets/icons/arrow-right.svg"
-import ScrollToTop from "@/components/ScrollToTop.astro"
 import type { CollectionEntry } from "astro:content"
 
 type Post = CollectionEntry<"blog">
@@ -10,7 +9,7 @@ type Props = { prev?: Post; next?: Post }
 const { prev, next } = Astro.props
 ---
 
-<post-actions>
+<nav aria-label="Adjacent blog posts">
   <a
     href={prev && `/blog/${prev.id}`}
     data-icon-button
@@ -31,19 +30,19 @@ const { prev, next } = Astro.props
   >
     <ArrowRight />
   </a>
-  <ScrollToTop />
-</post-actions>
+</nav>
 
 <style>
-  post-actions {
-    display: contents;
-
-    @media (width < 64rem) {
-      display: none;
-    }
+  nav {
+    display: flex;
+    gap: var(--space-3xs);
+    padding-inline-end: var(--space-3xs);
+    border-inline-end: 1px solid color-mix(in oklab, var(--border) 42%, transparent);
   }
 
   a {
+    inline-size: 44px;
+    block-size: 44px;
     color: var(--foreground);
 
     &:not([href]) {
