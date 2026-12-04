@@ -4,7 +4,7 @@
 
 ## Technology Stack
 
-- Site package version 2.4.0
+- Site package version 2.4.1
 - Node.js requirement &gt;=22.12.0
 - Astro builds the static site and Satteri processes its Markdown.
 - Pagefind indexes the static site for search. Vercel serves the build output.

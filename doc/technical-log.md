@@ -4,6 +4,25 @@
 
 Reviewed descriptions are based on commit diffs. File statuses use Git's name-status codes.
 
+## 2026-12-04 — docs: add generated repository documentation
+
+Commit `d6774102909bd1371b6f03b72b0c075a75461396`
+
+Adopt shared engineering instructions and automate the architecture, technology, commit, and release documentation.
+
+- M · .gitattributes
+- A · .githooks/post-commit
+- M · .github/workflows/auto-tag-and-release.yml
+- A · AGENTS.md
+- M · README.md
+- A · doc/README.md
+- A · doc/architecture.md
+- A · doc/releases.md
+- A · doc/technical-log.md
+- A · doc/technology-stack.md
+- A · scripts/commit-summaries.json
+- A · scripts/update-docs.mjs
+
 ## 2026-11-30 — Unify page layout and add floating quick controls
 
 Commit `1c4d91ba238939a81586159c1703f4dfd9bc9e04`
