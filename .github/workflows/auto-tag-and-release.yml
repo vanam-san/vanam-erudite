@@ -1,17 +1,18 @@
-name: Auto Tag & Release (from package.json)
+name: Releases and repository documentation
 
 on:
   push:
-    branches:
-      - master
-      - ci/auto-release-test
+    branches: ['**']
   workflow_dispatch: {}
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   tag-and-release:
+    if: github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/master' || github.ref == 'refs/heads/ci/auto-release-test'
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     steps:
       - name: Checkout (full history, tags)
@@ -86,3 +87,40 @@ jobs:
             console.log(`Created release for ${tag}: ${res.data.html_url}`);
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  refresh-docs:
+    needs: tag-and-release
+    if: ${{ !cancelled() && github.ref_type == 'branch' }}
+    permissions:
+      contents: write
+    concurrency:
+      group: refresh-docs-${{ github.ref }}
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout current branch and tags
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Refresh generated documentation
+        run: node scripts/update-docs.mjs
+
+      - name: Commit documentation changes
+        env:
+          TARGET_REF: ${{ github.ref }}
+        run: |
+          git add -- doc/architecture.md doc/technology-stack.md doc/technical-log.md doc/releases.md
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" \
+            -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "docs: refresh generated repository documentation"
+          git push origin "HEAD:${TARGET_REF}"

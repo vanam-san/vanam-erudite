@@ -2,6 +2,8 @@
 
 An open-source developer portfolio website template built with [Astro](https://astro.build/), based on the [astro-erudite](https://github.com/jktrn/astro-erudite) theme.
 
+See the [repository documentation](doc/README.md) for the architecture, dependency versions, commit history, and release log.
+
 ## Prerequisites
 
 - [Bun](https://bun.sh/) (recommended) or Node.js ≥ 22
