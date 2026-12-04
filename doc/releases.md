@@ -2,6 +2,12 @@
 
 # Release log
 
+## v2.4.1 — 2026-12-04
+
+- Adopt shared engineering instructions and automate the architecture, technology, commit, and release documentation.
+- Centralize shared layout behavior and move quick actions into floating controls.
+- Add template discovery metadata and refine public homepage, listing, and 404 page metadata.
+
 ## v2.4.0 — 2026-11-27
 
 - Consolidate shared styles and layout while updating the weather animation and circuit backdrop.

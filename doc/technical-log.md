@@ -4,6 +4,18 @@
 
 Reviewed descriptions are based on commit diffs. File statuses use Git's name-status codes.
 
+## 2026-12-04 — chore(release): bump version to 2.4.1
+
+Commit `2536cdec267795e96ba95219e9588d2ebe41669b`
+
+Bump the package and npm lockfile metadata to 2.4.1 and regenerate the dependency inventory and technical log.
+
+- M · doc/technical-log.md
+- M · doc/technology-stack.md
+- M · package-lock.json
+- M · package.json
+- M · scripts/commit-summaries.json
+
 ## 2026-12-04 — docs: add generated repository documentation
 
 Commit `d6774102909bd1371b6f03b72b0c075a75461396`
