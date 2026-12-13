@@ -8,7 +8,7 @@ Counts come from the repository inventory. Collection groups come from the conte
 ```mermaid
 flowchart LR
   config["Astro configuration and Markdown plugins"] --> build["Astro checks and static build"]
-  routes["Astro routes and endpoints (16)"] --> build
+  routes["Astro routes and endpoints (17)"] --> build
   layouts["Layouts (1)"] --> routes
   components["Components (29)"] --> layouts
   components --> routes
@@ -19,7 +19,7 @@ flowchart LR
   collection1["blog"] --> content
   collection2["gallery"] --> content
   collection3["projects"] --> content
-  assets["Public assets (26)"] --> build
+  assets["Public assets (25)"] --> build
   build --> dist["Static output (dist/)"]
   dist --> search["Pagefind indexes static output"]
   search --> deploy["Vercel deploys the site and search index"]
