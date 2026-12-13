@@ -15,6 +15,10 @@ const [posts, galleries, projects] = await Promise.all([
 const formatShortDate = (date: Date) =>
   date.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" })
 
+// The template demo makes its title the page heading; a personal site
+// (`TEMPLATE.showcase = false`) keeps the owner's name as the heading.
+const HeroName = TEMPLATE.showcase ? "p" : "h1"
+
 const homepageUrl = new URL("/", Astro.site ?? Astro.url).href
 const templateSchema = JSON.stringify({
   "@context": "https://schema.org",
@@ -31,11 +35,15 @@ const templateSchema = JSON.stringify({
     {
       "@type": "SoftwareSourceCode",
       "@id": `${homepageUrl}#template`,
-      name: SITE.title,
+      name: TEMPLATE.title,
+      alternateName: SITE.title,
       url: homepageUrl,
       description: TEMPLATE.description,
+      keywords: TEMPLATE.keywords.join(", "),
       codeRepository: TEMPLATE.repository,
       license: "https://opensource.org/license/mit",
+      isAccessibleForFree: true,
+      programmingLanguage: ["Astro", "TypeScript"],
       runtimePlatform: "Astro",
     },
   ],
@@ -95,7 +103,7 @@ const sections = [
     <header class="hero">
       <div class="hero-copy">
         <p class="metadata">{HERO.title}</p>
-        <h1>{HERO.name}</h1>
+        <HeroName class="hero-name">{HERO.name}</HeroName>
         <p class="hero-bio">{HERO.bio}</p>
         <div class="hero-links">
           <a href="/about">About me <span aria-hidden="true">↗</span></a>
@@ -108,13 +116,14 @@ const sections = [
     {TEMPLATE.showcase && (
       <section class="editorial-section" aria-labelledby="template-title">
         <header class="section-heading">
-          <h2 id="template-title">{TEMPLATE.title}</h2>
+          <h1 id="template-title">{TEMPLATE.title}</h1>
           <a href={TEMPLATE.repository}>Get the template <span aria-hidden="true">↗</span></a>
         </header>
         <p class="template-description">
-          Build a developer portfolio, personal blog, or project showcase with this MIT-licensed
-          Astro starter. It includes Markdown posts, a photo gallery, and eight color themes.
-          Follow the <a href="/blog/setup-guide/">portfolio template setup guide</a> to make it yours.
+          Build a developer portfolio website, personal blog, or project showcase with this free,
+          MIT-licensed Astro theme. The starter template includes Markdown posts, a photo gallery,
+          full-text search, and eight color themes. Follow the
+          <a href="/blog/setup-guide/">portfolio template setup guide</a> to make it yours.
         </p>
       </section>
     )}
@@ -255,7 +264,7 @@ const sections = [
     padding-block: var(--space-l-xl);
   }
 
-  .hero h1 {
+  .hero-name {
     margin-block: var(--space-2xs) var(--space-s);
     font-family: var(--font-display);
     font-size: clamp(3rem, 8vw, 7.5rem);
@@ -323,7 +332,7 @@ const sections = [
     padding-block: var(--space-s);
   }
 
-  .section-heading h2,
+  .section-heading :is(h1, h2),
   .feature h3 {
     margin: 0;
     font-family: var(--font-display);
@@ -331,7 +340,7 @@ const sections = [
     letter-spacing: -0.035em;
   }
 
-  .section-heading h2 {
+  .section-heading :is(h1, h2) {
     font-size: var(--step-3);
   }
 

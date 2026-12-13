@@ -13,12 +13,31 @@ export const SITE = {
   defaultPostImage: "/static/1200x630.png",
 } as const
 
+// Template promotion for the demo site. Set `showcase: false` for your own
+// portfolio: the homepage heading becomes `HERO.name`, and the template
+// copy, structured data, and llms.txt section are removed.
 export const TEMPLATE = {
   showcase: true,
   title: "Astro Portfolio Template for Developers",
   description:
-    "An open-source Astro website template for developer portfolios, personal blogs, project showcases, and photo galleries.",
+    "Free, open-source Astro portfolio template and theme for developers: a personal website with blog, projects, photo gallery, search, and eight color themes.",
+  keywords: [
+    "Astro template",
+    "Astro theme",
+    "Astro portfolio template",
+    "developer portfolio",
+    "portfolio website template",
+    "personal blog template",
+    "open source",
+  ],
   repository: "https://github.com/vanam-san/vanam-erudite",
+}
+
+// Optional search engine ownership verification (Google Search Console,
+// Bing Webmaster Tools). Leave empty to omit the meta tags.
+export const SITE_VERIFICATION = {
+  google: import.meta.env.GOOGLE_SITE_VERIFICATION || "",
+  bing: import.meta.env.BING_SITE_VERIFICATION || "",
 }
 
 export const HERO = {
