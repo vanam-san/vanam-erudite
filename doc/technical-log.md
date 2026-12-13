@@ -4,6 +4,16 @@
 
 Reviewed descriptions are based on commit diffs. File statuses use Git's name-status codes.
 
+## 2026-12-04 — docs(release): record v2.4.1 release
+
+Commit `17b414599e5a8e9922791185d0076489f1687d04`
+
+Provisional summary (Git subject): docs(release): record v2.4.1 release
+
+- M · doc/releases.md
+- M · doc/technical-log.md
+- M · scripts/commit-summaries.json
+
 ## 2026-12-04 — chore(release): bump version to 2.4.1
 
 Commit `2536cdec267795e96ba95219e9588d2ebe41669b`

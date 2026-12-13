@@ -2,8 +2,9 @@
 
 # Release log
 
-## v2.4.1 — 2026-12-04
+## v2.4.1 — 2026-12-13
 
+- Provisional summary (Git subject): docs(release): record v2.4.1 release
 - Adopt shared engineering instructions and automate the architecture, technology, commit, and release documentation.
 - Centralize shared layout behavior and move quick actions into floating controls.
 - Add template discovery metadata and refine public homepage, listing, and 404 page metadata.
