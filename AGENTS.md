@@ -5,7 +5,7 @@
 Before beginning any task, retrieve and read the shared engineering instructions available
 at:
 
-<https://raw.githubusercontent.com/vanam-san/agents.md/refs/heads/codex/restore-generated-docs/AGENTS.md>
+<https://raw.githubusercontent.com/vanam-san/agents.md/refs/heads/main/AGENTS.md>
 
 Follow those instructions together with the project-specific requirements defined in this
 file.
