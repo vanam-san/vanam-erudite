@@ -4,9 +4,49 @@
 
 Reviewed descriptions are based on commit diffs. File statuses use Git's name-status codes.
 
+## 2026-12-13 — docs: update the architecture diagram for the llms.txt route
+
+Commit `22cfc9cdd0debebf4b1468add6f23ed2389c3fd3`
+
+Provisional summary (Git subject): docs: update the architecture diagram for the llms.txt route
+
+- M · doc/architecture.md
+
+## 2026-12-13 — feat(seo): target Astro template and developer portfolio searches
+
+Commit `92d673df8b5b85f6ef97024c227258fe54b6f000`
+
+Provisional summary (Git subject): feat(seo): target Astro template and developer portfolio searches
+
+- M · .env.example
+- M · README.md
+- M · package.json
+- D · public/llms.txt
+- M · src/components/MetaHead.astro
+- M · src/consts.ts
+- M · src/pages/index.astro
+- A · src/pages/llms.txt.ts
+
+## 2026-12-13 — fix(search): show Pagefind full-text results in the palette
+
+Commit `5ae03449d3da41ccfc0d5c6081d8d9b647c1b565`
+
+Provisional summary (Git subject): fix(search): show Pagefind full-text results in the palette
+
+- M · src/components/CommandPalette.astro
+
+## 2026-12-13 — docs: refresh generated repository documentation
+
+Commit `e9dd4a5806dd590fb092f5f2a6b52de3e07808d2`
+
+Regenerate the architecture, technology inventory, and Git history documentation.
+
+- M · doc/releases.md
+- M · doc/technical-log.md
+
 ## 2026-12-13 — docs: record the reviewed summary for the v2.4.1 release-log commit
 
-Commit `a29819c84e36fca39c844cf84b0d6f46d37e2fff`
+Commit `a18cf312c8c493dd29d0aaa84649db488da7919a`
 
 Provisional summary (Git subject): docs: record the reviewed summary for the v2.4.1 release-log commit
 
@@ -14,7 +54,7 @@ Provisional summary (Git subject): docs: record the reviewed summary for the v2.
 
 ## 2026-12-13 — chore(biome): match the schema URL to Biome 2.6.7
 
-Commit `06d8267f245bef221dc15271f5ac19b9eb6a6011`
+Commit `f28ccb456b067d6cbc9e8055342bb54ca010c1b9`
 
 Provisional summary (Git subject): chore(biome): match the schema URL to Biome 2.6.7
 
@@ -22,7 +62,7 @@ Provisional summary (Git subject): chore(biome): match the schema URL to Biome 2
 
 ## 2026-12-13 — ci(release): stop releasing from the auto-release test branch
 
-Commit `fd607a155464c6f4610987ba38157b1e7b39ba12`
+Commit `46562cadce8a9ed9436bc47c174f1a349bf58aa3`
 
 Provisional summary (Git subject): ci(release): stop releasing from the auto-release test branch
 
@@ -30,7 +70,7 @@ Provisional summary (Git subject): ci(release): stop releasing from the auto-rel
 
 ## 2026-12-13 — build: remove the stale npm lockfile
 
-Commit `bd2a0d41389ebc7b06f4d736bea09aaae6cc9e05`
+Commit `f1b22cc04894bd3e143398a8fd24af26dd566138`
 
 Provisional summary (Git subject): build: remove the stale npm lockfile
 
@@ -40,7 +80,7 @@ Provisional summary (Git subject): build: remove the stale npm lockfile
 
 ## 2026-12-13 — docs(agents): reference shared instructions on main
 
-Commit `2b880473d3f121de28510fa7402c660145d4172b`
+Commit `878d99e99794e5812b168f28b0219b9f245b41de`
 
 Provisional summary (Git subject): docs(agents): reference shared instructions on main
 
