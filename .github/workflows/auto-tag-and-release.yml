@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   tag-and-release:
-    if: github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/master' || github.ref == 'refs/heads/ci/auto-release-test'
+    if: github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/master'
     permissions:
       contents: write
     runs-on: ubuntu-latest
