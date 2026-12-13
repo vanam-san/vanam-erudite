@@ -6,7 +6,7 @@ Reviewed descriptions are based on commit diffs. File statuses use Git's name-st
 
 ## 2026-12-13 — docs: record the reviewed summary for the v2.4.1 release-log commit
 
-Commit `a29819c84e36fca39c844cf84b0d6f46d37e2fff`
+Commit `a18cf312c8c493dd29d0aaa84649db488da7919a`
 
 Provisional summary (Git subject): docs: record the reviewed summary for the v2.4.1 release-log commit
 
@@ -14,7 +14,7 @@ Provisional summary (Git subject): docs: record the reviewed summary for the v2.
 
 ## 2026-12-13 — chore(biome): match the schema URL to Biome 2.6.7
 
-Commit `06d8267f245bef221dc15271f5ac19b9eb6a6011`
+Commit `f28ccb456b067d6cbc9e8055342bb54ca010c1b9`
 
 Provisional summary (Git subject): chore(biome): match the schema URL to Biome 2.6.7
 
@@ -22,7 +22,7 @@ Provisional summary (Git subject): chore(biome): match the schema URL to Biome 2
 
 ## 2026-12-13 — ci(release): stop releasing from the auto-release test branch
 
-Commit `fd607a155464c6f4610987ba38157b1e7b39ba12`
+Commit `46562cadce8a9ed9436bc47c174f1a349bf58aa3`
 
 Provisional summary (Git subject): ci(release): stop releasing from the auto-release test branch
 
@@ -30,7 +30,7 @@ Provisional summary (Git subject): ci(release): stop releasing from the auto-rel
 
 ## 2026-12-13 — build: remove the stale npm lockfile
 
-Commit `bd2a0d41389ebc7b06f4d736bea09aaae6cc9e05`
+Commit `f1b22cc04894bd3e143398a8fd24af26dd566138`
 
 Provisional summary (Git subject): build: remove the stale npm lockfile
 
@@ -40,7 +40,7 @@ Provisional summary (Git subject): build: remove the stale npm lockfile
 
 ## 2026-12-13 — docs(agents): reference shared instructions on main
 
-Commit `2b880473d3f121de28510fa7402c660145d4172b`
+Commit `878d99e99794e5812b168f28b0219b9f245b41de`
 
 Provisional summary (Git subject): docs(agents): reference shared instructions on main
 
