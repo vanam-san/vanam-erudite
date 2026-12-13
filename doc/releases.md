@@ -4,7 +4,7 @@
 
 ## v2.4.1 — 2026-12-13
 
-- Provisional summary (Git subject): docs(release): record v2.4.1 release
+- Record the v2.4.1 release and the reviewed version-bump commit in the generated release and technical logs.
 - Adopt shared engineering instructions and automate the architecture, technology, commit, and release documentation.
 - Centralize shared layout behavior and move quick actions into floating controls.
 - Add template discovery metadata and refine public homepage, listing, and 404 page metadata.

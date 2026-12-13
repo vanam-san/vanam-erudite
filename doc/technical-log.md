@@ -4,11 +4,62 @@
 
 Reviewed descriptions are based on commit diffs. File statuses use Git's name-status codes.
 
+## 2026-12-13 — docs: record the reviewed summary for the v2.4.1 release-log commit
+
+Commit `a29819c84e36fca39c844cf84b0d6f46d37e2fff`
+
+Provisional summary (Git subject): docs: record the reviewed summary for the v2.4.1 release-log commit
+
+- M · scripts/commit-summaries.json
+
+## 2026-12-13 — chore(biome): match the schema URL to Biome 2.6.7
+
+Commit `06d8267f245bef221dc15271f5ac19b9eb6a6011`
+
+Provisional summary (Git subject): chore(biome): match the schema URL to Biome 2.6.7
+
+- M · biome.json
+
+## 2026-12-13 — ci(release): stop releasing from the auto-release test branch
+
+Commit `fd607a155464c6f4610987ba38157b1e7b39ba12`
+
+Provisional summary (Git subject): ci(release): stop releasing from the auto-release test branch
+
+- M · .github/workflows/auto-tag-and-release.yml
+
+## 2026-12-13 — build: remove the stale npm lockfile
+
+Commit `bd2a0d41389ebc7b06f4d736bea09aaae6cc9e05`
+
+Provisional summary (Git subject): build: remove the stale npm lockfile
+
+- M · AGENTS.md
+- M · README.md
+- D · package-lock.json
+
+## 2026-12-13 — docs(agents): reference shared instructions on main
+
+Commit `2b880473d3f121de28510fa7402c660145d4172b`
+
+Provisional summary (Git subject): docs(agents): reference shared instructions on main
+
+- M · AGENTS.md
+
+## 2026-12-13 — docs: refresh generated repository documentation
+
+Commit `0e6dc85c1cd8051fa4e5d55c5aed25dccd260bfb`
+
+Regenerate the architecture, technology inventory, and Git history documentation.
+
+- M · doc/releases.md
+- M · doc/technical-log.md
+
 ## 2026-12-04 — docs(release): record v2.4.1 release
 
 Commit `17b414599e5a8e9922791185d0076489f1687d04`
 
-Provisional summary (Git subject): docs(release): record v2.4.1 release
+Record the v2.4.1 release and the reviewed version-bump commit in the generated release and technical logs.
 
 - M · doc/releases.md
 - M · doc/technical-log.md
