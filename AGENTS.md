@@ -16,7 +16,7 @@ See also the [original reference](https://github.com/jarmos-san/agents.md) and t
 
 ## Setup and checks
 
-- Use Node.js 22.12 or newer and Bun. Install with `bun install --frozen-lockfile`. Use `bun.lock` for dependency resolution. The legacy npm lockfile is stale.
+- Use Node.js 22.12 or newer and Bun. Install with `bun install --frozen-lockfile`. Use `bun.lock` for dependency resolution. Do not add an npm lockfile.
 - Use `bun run dev` for local development and `bun run build` for Astro checks, the production build, and Pagefind indexing. Use `bun run preview` to verify production search.
 - Run `bun run format:check` for formatting. Match the existing two-space indentation, double quotes, and omitted semicolons in TypeScript and JavaScript.
 

@@ -7,7 +7,7 @@ See the [repository documentation](doc/README.md) for the architecture, dependen
 ## Prerequisites
 
 - [Bun](https://bun.sh/) (recommended) or Node.js ≥ 22
-- The search index is built with [Pagefind](https://pagefind.app/) during `bun run build` — no account or API key needed. (Must install with Bun: `package-lock.json` is stale and lacks Pagefind.)
+- The search index is built with [Pagefind](https://pagefind.app/) during `bun run build` — no account or API key needed. (Install with Bun: `bun.lock` is the only lockfile.)
 
 ## Quick Start
 
@@ -223,7 +223,7 @@ Deploy `dist/` to Vercel, Netlify, Cloudflare Pages, or any static host. Two thi
 
 | Symptom | Cause / fix |
 | ------- | ----------- |
-| `pagefind: command not found` on build | Installed with npm (stale lockfile) — use `bun install` |
+| `pagefind: command not found` on build | Dependencies not installed with Bun — run `bun install --frozen-lockfile` |
 | Search shows only titles in dev | Expected — full-text index exists only in `dist/` after build |
 | Weather unavailable | The weather provider could not return usable readings. The local clock still runs. |
 | Port already in use | `bun run dev -- --port 4322` |
