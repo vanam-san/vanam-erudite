@@ -1,7 +1,7 @@
 {
   "name": "astro-erudite",
   "type": "module",
-  "version": "2.4.1",
+  "version": "2.5.0",
   "description": "Free, open-source Astro portfolio template and theme for developers, with a blog, projects, photo gallery, and full-text search.",
   "keywords": [
     "astro",

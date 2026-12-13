@@ -4,11 +4,19 @@
 
 Reviewed descriptions are based on commit diffs. File statuses use Git's name-status codes.
 
+## 2026-12-13 — docs: refresh generated repository documentation
+
+Commit `496cea51a3637e01b6209b76193ec8737626e306`
+
+Regenerate the architecture, technology inventory, and Git history documentation.
+
+- M · doc/technical-log.md
+
 ## 2026-12-13 — docs: update the architecture diagram for the llms.txt route
 
 Commit `89f9ce348a9cc7d537e83f975cb9b53af9281b71`
 
-Provisional summary (Git subject): docs: update the architecture diagram for the llms.txt route
+Update the architecture diagram counts for the new llms.txt route and the removed static file.
 
 - M · doc/architecture.md
 
@@ -16,7 +24,7 @@ Provisional summary (Git subject): docs: update the architecture diagram for the
 
 Commit `c3827db8d8818f713ec5db896ebb9bc9d0d1dd89`
 
-Provisional summary (Git subject): feat(seo): target Astro template and developer portfolio searches
+Make the template title the showcase homepage heading, extend template structured data and copy, generate llms.txt from site settings, and add optional search engine verification tags.
 
 - M · .env.example
 - M · README.md
@@ -31,7 +39,7 @@ Provisional summary (Git subject): feat(seo): target Astro template and develope
 
 Commit `b2ef960c26df58727b5d2ccda3ca5a2020d5c12f`
 
-Provisional summary (Git subject): fix(search): show Pagefind full-text results in the palette
+Read Pagefind result titles from meta.title so full-text matches appear in the search palette, and label the homepage result Home.
 
 - M · src/components/CommandPalette.astro
 
@@ -56,7 +64,7 @@ Regenerate the architecture, technology inventory, and Git history documentation
 
 Commit `a18cf312c8c493dd29d0aaa84649db488da7919a`
 
-Provisional summary (Git subject): docs: record the reviewed summary for the v2.4.1 release-log commit
+Record the reviewed description for the v2.4.1 release-log commit.
 
 - M · scripts/commit-summaries.json
 
@@ -64,7 +72,7 @@ Provisional summary (Git subject): docs: record the reviewed summary for the v2.
 
 Commit `f28ccb456b067d6cbc9e8055342bb54ca010c1b9`
 
-Provisional summary (Git subject): chore(biome): match the schema URL to Biome 2.6.7
+Update the Biome configuration schema URL to the installed 2.6.7 release.
 
 - M · biome.json
 
@@ -72,7 +80,7 @@ Provisional summary (Git subject): chore(biome): match the schema URL to Biome 2
 
 Commit `46562cadce8a9ed9436bc47c174f1a349bf58aa3`
 
-Provisional summary (Git subject): ci(release): stop releasing from the auto-release test branch
+Limit tagging and GitHub releases to master pushes and manual runs by dropping the auto-release test branch.
 
 - M · .github/workflows/auto-tag-and-release.yml
 
@@ -80,7 +88,7 @@ Provisional summary (Git subject): ci(release): stop releasing from the auto-rel
 
 Commit `f1b22cc04894bd3e143398a8fd24af26dd566138`
 
-Provisional summary (Git subject): build: remove the stale npm lockfile
+Remove the stale npm lockfile and update the README and AGENTS.md notes so Bun is the only install path.
 
 - M · AGENTS.md
 - M · README.md
@@ -90,7 +98,7 @@ Provisional summary (Git subject): build: remove the stale npm lockfile
 
 Commit `878d99e99794e5812b168f28b0219b9f245b41de`
 
-Provisional summary (Git subject): docs(agents): reference shared instructions on main
+Point AGENTS.md at the shared engineering instructions on the main branch of vanam-san/agents.md.
 
 - M · AGENTS.md
 
