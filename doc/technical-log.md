@@ -4,6 +4,46 @@
 
 Reviewed descriptions are based on commit diffs. File statuses use Git's name-status codes.
 
+## 2026-12-13 — docs: update the architecture diagram for the llms.txt route
+
+Commit `22cfc9cdd0debebf4b1468add6f23ed2389c3fd3`
+
+Provisional summary (Git subject): docs: update the architecture diagram for the llms.txt route
+
+- M · doc/architecture.md
+
+## 2026-12-13 — feat(seo): target Astro template and developer portfolio searches
+
+Commit `92d673df8b5b85f6ef97024c227258fe54b6f000`
+
+Provisional summary (Git subject): feat(seo): target Astro template and developer portfolio searches
+
+- M · .env.example
+- M · README.md
+- M · package.json
+- D · public/llms.txt
+- M · src/components/MetaHead.astro
+- M · src/consts.ts
+- M · src/pages/index.astro
+- A · src/pages/llms.txt.ts
+
+## 2026-12-13 — fix(search): show Pagefind full-text results in the palette
+
+Commit `5ae03449d3da41ccfc0d5c6081d8d9b647c1b565`
+
+Provisional summary (Git subject): fix(search): show Pagefind full-text results in the palette
+
+- M · src/components/CommandPalette.astro
+
+## 2026-12-13 — docs: refresh generated repository documentation
+
+Commit `e9dd4a5806dd590fb092f5f2a6b52de3e07808d2`
+
+Regenerate the architecture, technology inventory, and Git history documentation.
+
+- M · doc/releases.md
+- M · doc/technical-log.md
+
 ## 2026-12-13 — docs: record the reviewed summary for the v2.4.1 release-log commit
 
 Commit `a18cf312c8c493dd29d0aaa84649db488da7919a`
