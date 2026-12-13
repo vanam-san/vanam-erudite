@@ -2,6 +2,13 @@
 
 # Release log
 
+## v2.5.0 — 2026-12-13
+
+- Update the architecture diagram counts for the new llms.txt route and the removed static file.
+- Make the template title the showcase homepage heading, extend template structured data and copy, generate llms.txt from site settings, and add optional search engine verification tags.
+- Read Pagefind result titles from meta.title so full-text matches appear in the search palette, and label the homepage result Home.
+- Record the reviewed description for the v2.4.1 release-log commit.
+
 ## v2.4.1 — 2026-12-13
 
 - Record the v2.4.1 release and the reviewed version-bump commit in the generated release and technical logs.
