@@ -6,7 +6,7 @@ Reviewed descriptions are based on commit diffs. File statuses use Git's name-st
 
 ## 2026-12-13 — docs: update the architecture diagram for the llms.txt route
 
-Commit `22cfc9cdd0debebf4b1468add6f23ed2389c3fd3`
+Commit `89f9ce348a9cc7d537e83f975cb9b53af9281b71`
 
 Provisional summary (Git subject): docs: update the architecture diagram for the llms.txt route
 
@@ -14,7 +14,7 @@ Provisional summary (Git subject): docs: update the architecture diagram for the
 
 ## 2026-12-13 — feat(seo): target Astro template and developer portfolio searches
 
-Commit `92d673df8b5b85f6ef97024c227258fe54b6f000`
+Commit `c3827db8d8818f713ec5db896ebb9bc9d0d1dd89`
 
 Provisional summary (Git subject): feat(seo): target Astro template and developer portfolio searches
 
@@ -29,11 +29,19 @@ Provisional summary (Git subject): feat(seo): target Astro template and develope
 
 ## 2026-12-13 — fix(search): show Pagefind full-text results in the palette
 
-Commit `5ae03449d3da41ccfc0d5c6081d8d9b647c1b565`
+Commit `b2ef960c26df58727b5d2ccda3ca5a2020d5c12f`
 
 Provisional summary (Git subject): fix(search): show Pagefind full-text results in the palette
 
 - M · src/components/CommandPalette.astro
+
+## 2026-12-13 — docs: refresh generated repository documentation
+
+Commit `58af41f5f75bd5191b94a0171a138d289b517ad3`
+
+Regenerate the architecture, technology inventory, and Git history documentation.
+
+- M · doc/technical-log.md
 
 ## 2026-12-13 — docs: refresh generated repository documentation
 
