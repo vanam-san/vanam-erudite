@@ -401,7 +401,10 @@ const indexJson = JSON.stringify(entries)
     type PagefindApi = {
       init: () => Promise<void>
       search: (query: string) => Promise<{
-        results: Array<{ data: () => Promise<{ url: string; title: string }> }>
+        results: Array<{
+          // Pagefind stores the page title in `meta.title`, not at the top level.
+          data: () => Promise<{ url: string; meta?: { title?: string } }>
+        }>
       }>
     }
     const PAGEFIND_URL = "/pagefind/pagefind.js"
@@ -437,11 +440,14 @@ const indexJson = JSON.stringify(entries)
         const items: ResultItem[] = []
         for (const result of response.results.slice(0, 10)) {
           const data = await result.data()
-          if (!data?.title || !data?.url) continue
+          const pageTitle = data?.meta?.title
+          if (!pageTitle || !data?.url) continue
           const href = /^https?:\/\//i.test(data.url)
             ? new URL(data.url).pathname
             : data.url
-          items.push({ title: data.title, kind: kindForHref(href), href })
+          // The homepage's first heading is the owner's name or template title.
+          const title = href === "/" ? "Home" : pageTitle
+          items.push({ title, kind: kindForHref(href), href })
         }
         return items
       } catch {
