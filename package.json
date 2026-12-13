@@ -2,6 +2,21 @@
   "name": "astro-erudite",
   "type": "module",
   "version": "2.4.1",
+  "description": "Free, open-source Astro portfolio template and theme for developers, with a blog, projects, photo gallery, and full-text search.",
+  "keywords": [
+    "astro",
+    "astro-template",
+    "astro-theme",
+    "portfolio-template",
+    "developer-portfolio",
+    "blog-template"
+  ],
+  "homepage": "https://vanam-erudite2.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vanam-san/vanam-erudite.git"
+  },
+  "license": "MIT",
   "engines": {
     "node": ">=22.12.0"
   },

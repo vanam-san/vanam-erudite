@@ -1,5 +1,5 @@
 ---
-import { SITE, UMAMI } from "@/consts"
+import { SITE, SITE_VERIFICATION, UMAMI } from "@/consts"
 import { DEFAULT_THEME_ID, THEMES, THEME_STORAGE_KEY } from "@/lib/themes"
 
 // Serialized into the pre-paint script below (inline scripts can't import).
@@ -43,6 +43,13 @@ const validThemeIds = THEMES.map((theme) => theme.id)
   <link rel="shortcut icon" href="/favicon.ico">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
+
+  {SITE_VERIFICATION.google && (
+    <meta name="google-site-verification" content={SITE_VERIFICATION.google} />
+  )}
+  {SITE_VERIFICATION.bing && (
+    <meta name="msvalidate.01" content={SITE_VERIFICATION.bing} />
+  )}
 
   <link rel="sitemap" href="/sitemap-index.xml">
   <link

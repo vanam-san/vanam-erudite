@@ -1,6 +1,6 @@
 # vanam-erudite
 
-An open-source developer portfolio website template built with [Astro](https://astro.build/), based on the [astro-erudite](https://github.com/jktrn/astro-erudite) theme.
+A free, open-source Astro theme and portfolio template for developers. Build a personal website with a blog, project showcase, photo gallery, full-text search, and eight color themes. Built with [Astro](https://astro.build/) and based on the [astro-erudite](https://github.com/jktrn/astro-erudite) theme.
 
 See the [repository documentation](doc/README.md) for the architecture, dependency versions, commit history, and release log.
 
@@ -58,7 +58,7 @@ export const SOCIALS = [
 ]
 ```
 
-`HERO` drives the homepage introduction. `NAVIGATION` renders the shared top navigation and the dropdown menu on mobile (Home is added automatically). Also set `site:` in `astro.config.ts` to your production domain — it feeds canonical URLs, sitemap, RSS, and social cards. Set `TEMPLATE.showcase` to `false` if you are using this for your own portfolio. This removes the template promotion and its homepage metadata.
+`HERO` drives the homepage introduction. `NAVIGATION` renders the shared top navigation and the dropdown menu on mobile (Home is added automatically). Also set `site:` in `astro.config.ts` to your production domain — it feeds canonical URLs, sitemap, RSS, and social cards. Set `TEMPLATE.showcase` to `false` if you are using this for your own portfolio. This removes the template promotion, its homepage metadata, and its `llms.txt` section, and makes `HERO.name` the homepage heading.
 
 ### 2. Images — `public/static/`
 
@@ -152,10 +152,14 @@ GISCUS_REPO=
 GISCUS_REPO_ID=
 GISCUS_CATEGORY=Comments
 GISCUS_CATEGORY_ID=
+GOOGLE_SITE_VERIFICATION=
+BING_SITE_VERIFICATION=
 ```
 
 - **Umami** — cookieless analytics; script only loads when the website ID is set.
 - **Giscus** — GitHub Discussions comments on posts; needs repo + category IDs from [giscus.app](https://giscus.app).
+- **Search engine verification** — the `content` value of the HTML tag that [Google Search Console](https://search.google.com/search-console) or [Bing Webmaster Tools](https://www.bing.com/webmasters) gives you. Verify the site, then submit `/sitemap-index.xml`.
+- **Search engine verification** — the `content` value of the HTML tag that [Google Search Console](https://search.google.com/search-console) or [Bing Webmaster Tools](https://www.bing.com/webmasters) gives you. Verify the site, then submit `/sitemap-index.xml`.
 
 ---
 
