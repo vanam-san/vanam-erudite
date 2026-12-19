@@ -4,6 +4,49 @@
 
 Reviewed descriptions are based on commit diffs. File statuses use Git's name-status codes.
 
+## 2026-12-19 — feat(ui): redesign layout and improve SEO across all pages
+
+Commit `3e7de6d942d37786c6d4154e312535d35c2337f6`
+
+Redesign the homepage around the template H1 and a compact identity strip, unify post, project, and gallery cards in a shared stylesheet, add Home-rooted breadcrumbs with BreadcrumbList JSON-LD, BlogPosting JSON-LD, an optional updated post date, related posts, and prev/next links, add a header search button and grouped footer, move Playground to secondary navigation, and trim Google Fonts weights.
+
+- M · README.md
+- M · doc/architecture.md
+- M · src/components/BlogCard.astro
+- M · src/components/CommandPalette.astro
+- M · src/components/Footer.astro
+- M · src/components/GalleryCard.astro
+- M · src/components/MetaHead.astro
+- M · src/components/MetaPost.astro
+- M · src/components/ProjectCard.astro
+- M · src/components/Sidebar.astro
+- M · src/consts.ts
+- M · src/content.config.ts
+- M · src/layouts/Layout.astro
+- M · src/pages/about.astro
+- M · src/pages/authors/\[...id\].astro
+- M · src/pages/authors/index.astro
+- M · src/pages/blog/\[...id\].astro
+- M · src/pages/blog/\[...page\].astro
+- M · src/pages/gallery/\[...slug\].astro
+- M · src/pages/gallery/index.astro
+- M · src/pages/index.astro
+- M · src/pages/legal.astro
+- M · src/pages/playground.astro
+- M · src/pages/projects/index.astro
+- M · src/pages/tags/\[...id\].astro
+- M · src/pages/tags/index.astro
+- A · src/styles/entry-card.css
+
+## 2026-12-13 — docs: refresh generated repository documentation
+
+Commit `a8f291bad41f8deb747e5265528569cfe4110d83`
+
+Regenerate the architecture, technology inventory, and Git history documentation.
+
+- M · doc/releases.md
+- M · doc/technical-log.md
+
 ## 2026-12-13 — chore(release): bump version to 2.5.0
 
 Commit `354df425402133b56b506cee27ba80461c6ce59f`
