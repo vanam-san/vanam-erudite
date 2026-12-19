@@ -3,7 +3,7 @@ import MetaPage from "@/components/MetaPage.astro"
 import Layout from "@/layouts/Layout.astro"
 ---
 
-<Layout>
+<Layout crumbs={[{ label: "Legal", href: "/legal" }]} backdrop={false}>
   <MetaPage
     slot="head"
     title="Legal"
@@ -16,8 +16,16 @@ import Layout from "@/layouts/Layout.astro"
     </p>
   </div>
 
-  <section class="legal-section">
-    <h2 class="legal-section-title">Privacy Policy</h2>
+  <nav class="legal-jump" aria-label="On this page">
+    <ol>
+      <li><a href="#privacy-policy">Privacy Policy</a></li>
+      <li><a href="#distribution-rights">Distribution Rights</a></li>
+      <li><a href="#terms-and-conditions">Terms and Conditions</a></li>
+    </ol>
+  </nav>
+
+  <section class="legal-section" aria-labelledby="privacy-policy">
+    <h2 class="legal-section-title" id="privacy-policy">Privacy Policy</h2>
     <prose-content>
       <p><strong>Effective Date:</strong> June 26, 2026</p>
       <p>
@@ -56,8 +64,10 @@ import Layout from "@/layouts/Layout.astro"
     </prose-content>
   </section>
 
-  <section class="legal-section">
-    <h2 class="legal-section-title">Distribution Rights</h2>
+  <section class="legal-section" aria-labelledby="distribution-rights">
+    <h2 class="legal-section-title" id="distribution-rights">
+      Distribution Rights
+    </h2>
     <prose-content>
       <p>
         All content on this website, including text, images, and code snippets,
@@ -76,8 +86,10 @@ import Layout from "@/layouts/Layout.astro"
     </prose-content>
   </section>
 
-  <section class="legal-section">
-    <h2 class="legal-section-title">Terms and Conditions</h2>
+  <section class="legal-section" aria-labelledby="terms-and-conditions">
+    <h2 class="legal-section-title" id="terms-and-conditions">
+      Terms and Conditions
+    </h2>
     <prose-content>
       <p>
         By accessing or using this website, you agree to the following terms:
@@ -139,7 +151,45 @@ import Layout from "@/layouts/Layout.astro"
 </Layout>
 
 <style>
+  .legal-jump ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: legal;
+
+    li {
+      counter-increment: legal;
+    }
+
+    a {
+      display: inline-flex;
+      gap: 0.5em;
+      padding: var(--space-3xs) var(--space-xs);
+      font-family: var(--font-mono);
+      font-size: var(--step--1);
+      color: var(--muted-foreground);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-full);
+
+      &::before {
+        content: counter(legal, decimal-leading-zero);
+        color: var(--primary);
+      }
+
+      &:hover {
+        color: var(--foreground);
+        border-color: color-mix(in oklab, var(--primary) 40%, var(--border));
+      }
+    }
+  }
+
   .legal-section {
+    max-inline-size: var(--measure);
+    scroll-margin-block-start: var(--space-l);
     display: flex;
     flex-direction: column;
     gap: var(--space-s);

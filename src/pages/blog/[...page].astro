@@ -53,7 +53,14 @@ const prevUrl =
 const nextUrl = page < totalPages ? `${basePath}${page + 1}` : undefined
 ---
 
-<Layout>
+<Layout
+  crumbs={[
+    { label: "Blog", href: basePath },
+    ...(page > 1
+      ? [{ label: `Page ${page}`, href: `${basePath}${page}` }]
+      : []),
+  ]}
+>
   <MetaPage
     slot="head"
     title={page === 1 ? "Blog" : `Blog - Page ${page}`}
@@ -67,21 +74,23 @@ const nextUrl = page < totalPages ? `${basePath}${page + 1}` : undefined
   </div>
   {pinnedByYear && pinnedByYear.size > 0 && (
     <section class="pinned-section">
-      <h2>Pinned</h2>
-      <ul class="post-list">
+      <h2 class="listing-heading">Pinned</h2>
+      <ul class="card-grid">
         {[...pinnedByYear.entries()].flatMap(([, pinned]) =>
-          pinned.map((post) => <BlogCard post={post} />)
+          pinned.map((post, i) => <BlogCard post={post} index={i} />)
         )}
       </ul>
     </section>
   )}
 
-  <div class="year-groups">
+  <div class="listing-groups">
     {[...postsByYear.entries()].map(([year, yearPosts]) => (
-      <section class="year-group">
-        <h2>{year}</h2>
-        <ul class="post-list">
-          {yearPosts.map((post) => <BlogCard post={post} />)}
+      <section>
+        <h2 class="listing-heading">{year}</h2>
+        <ul class="card-grid">
+          {yearPosts.map((post, i) => (
+            <BlogCard post={post} index={i} />
+          ))}
         </ul>
       </section>
     ))}
@@ -99,42 +108,9 @@ const nextUrl = page < totalPages ? `${basePath}${page + 1}` : undefined
 </Layout>
 
 <style>
-  .post-list {
-    display: flex;
-    flex-direction: column;
-  }
-
   .pinned-section {
     margin-block-end: var(--space-l);
-    padding-block-end: var(--space-s);
+    padding-block-end: var(--space-l);
     border-block-end: 1px solid var(--border);
-
-    h2 {
-      font-size: var(--step--1);
-      font-family: var(--font-mono);
-      font-weight: var(--font-weight-medium);
-      color: var(--muted-foreground);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-block-end: var(--space-2xs);
-    }
-  }
-
-  .year-groups {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-l);
-  }
-
-  .year-group {
-    h2 {
-      font-size: var(--step--1);
-      font-family: var(--font-mono);
-      font-weight: var(--font-weight-medium);
-      color: var(--muted-foreground);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-block-end: var(--space-2xs);
-    }
   }
 </style>

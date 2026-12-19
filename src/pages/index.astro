@@ -1,7 +1,9 @@
 ---
-import { Image } from "astro:assets"
 import { getCollection } from "astro:content"
+import BlogCard from "@/components/BlogCard.astro"
+import GalleryCard from "@/components/GalleryCard.astro"
 import MetaPage from "@/components/MetaPage.astro"
+import ProjectCard from "@/components/ProjectCard.astro"
 import { HERO, SITE, TEMPLATE } from "@/consts"
 import Layout from "@/layouts/Layout.astro"
 import { getPosts, getRecentGalleries } from "@/lib/content"
@@ -12,12 +14,21 @@ const [posts, galleries, projects] = await Promise.all([
   getCollection("projects", ({ data }) => !data.draft),
 ])
 
-const formatShortDate = (date: Date) =>
-  date.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" })
+const latestPosts = posts.slice(0, 6)
+const selectedProjects = projects
+  .sort(
+    (a, b) =>
+      (b.data.startDate?.getTime() ?? 0) - (a.data.startDate?.getTime() ?? 0),
+  )
+  .slice(0, 3)
 
-// The template demo makes its title the page heading; a personal site
-// (`TEMPLATE.showcase = false`) keeps the owner's name as the heading.
-const HeroName = TEMPLATE.showcase ? "p" : "h1"
+const FEATURES = [
+  "Markdown blog",
+  "Projects",
+  "Photo gallery",
+  "Full-text search",
+  "8 color themes",
+]
 
 const homepageUrl = new URL("/", Astro.site ?? Astro.url).href
 const templateSchema = JSON.stringify({
@@ -48,46 +59,6 @@ const templateSchema = JSON.stringify({
     },
   ],
 }).replace(/</g, "\\u003c")
-
-const sections = [
-  {
-    title: "Writing",
-    href: "/blog",
-    entries: posts.slice(0, 6).map(({ id, data }) => ({
-      title: data.title,
-      description: data.description,
-      href: `/blog/${id}`,
-      image: data.image,
-      meta: formatShortDate(data.date),
-    })),
-  },
-  {
-    title: "Selected projects",
-    href: "/projects",
-    entries: projects
-      .sort((a, b) => (b.data.startDate?.getTime() ?? 0) - (a.data.startDate?.getTime() ?? 0))
-      .slice(0, 3)
-      .map(({ data }) => ({
-        title: data.name,
-        description: data.description,
-        href: data.link,
-        image: data.image,
-        meta: data.tags?.[0],
-        external: true,
-      })),
-  },
-  {
-    title: "Photography",
-    href: "/gallery",
-    entries: galleries.map(({ id, data }) => ({
-      title: data.title,
-      description: data.description,
-      href: `/gallery/${id}`,
-      image: data.cover,
-      meta: `${data.photos.length} photos`,
-    })),
-  },
-]
 ---
 
 <Layout>
@@ -96,89 +67,129 @@ const sections = [
       title={TEMPLATE.showcase ? TEMPLATE.title : undefined}
       description={TEMPLATE.showcase ? TEMPLATE.description : undefined}
     />
-    {TEMPLATE.showcase && <script type="application/ld+json" set:html={templateSchema} />}
+    {TEMPLATE.showcase && (
+      <script type="application/ld+json" set:html={templateSchema} />
+    )}
   </Fragment>
 
   <div class="home">
-    <header class="hero">
-      <div class="hero-copy">
-        <p class="metadata">{HERO.title}</p>
-        <HeroName class="hero-name">{HERO.name}</HeroName>
-        <p class="hero-bio">{HERO.bio}</p>
-        <div class="hero-links">
-          <a href="/about">About me <span aria-hidden="true">↗</span></a>
-          <a href="/projects">View projects <span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-      <img src="/static/avatar.svg" alt="" width="240" height="240" class="portrait" />
-    </header>
-
-    {TEMPLATE.showcase && (
-      <section class="editorial-section" aria-labelledby="template-title">
-        <header class="section-heading">
-          <h1 id="template-title">{TEMPLATE.title}</h1>
-          <a href={TEMPLATE.repository}>Get the template <span aria-hidden="true">↗</span></a>
+    {TEMPLATE.showcase ? (
+      <>
+        <header class="hero hero-template">
+          <p class="metadata">Free, MIT-licensed Astro theme</p>
+          <h1 class="hero-name hero-title">{TEMPLATE.title}</h1>
+          <p class="hero-bio">
+            Build a developer portfolio website, personal blog, or project
+            showcase with this free, MIT-licensed Astro theme. The starter
+            template includes Markdown posts, a photo gallery, full-text search,
+            and eight color themes.
+          </p>
+          <div class="hero-links">
+            <a href={TEMPLATE.repository}>
+              Get the template <span aria-hidden="true">↗</span>
+            </a>
+            <a href="/blog/setup-guide/">
+              Read the setup guide <span aria-hidden="true">→</span>
+            </a>
+          </div>
+          <ul class="feature-chips" aria-label="Included features">
+            {FEATURES.map((feature) => (
+              <li>{feature}</li>
+            ))}
+          </ul>
         </header>
-        <p class="template-description">
-          Build a developer portfolio website, personal blog, or project showcase with this free,
-          MIT-licensed Astro theme. The starter template includes Markdown posts, a photo gallery,
-          full-text search, and eight color themes. Follow the
-          <a href="/blog/setup-guide/">portfolio template setup guide</a> to make it yours.
-        </p>
+
+        <section class="identity" aria-label="About the author">
+          <img
+            src="/static/avatar.svg"
+            alt=""
+            width="56"
+            height="56"
+            class="identity-avatar"
+          />
+          <div>
+            <p class="identity-name">
+              {HERO.name} <span class="metadata">· {HERO.title}</span>
+            </p>
+            <p class="identity-bio">{HERO.bio}</p>
+          </div>
+          <a href="/about" class="identity-link">
+            About me <span aria-hidden="true">→</span>
+          </a>
+        </section>
+      </>
+    ) : (
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="metadata">{HERO.title}</p>
+          <h1 class="hero-name">{HERO.name}</h1>
+          <p class="hero-bio">{HERO.bio}</p>
+          <div class="hero-links">
+            <a href="/about">
+              About me <span aria-hidden="true">→</span>
+            </a>
+            <a href="/projects">
+              View projects <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+        <img
+          src="/static/avatar.svg"
+          alt=""
+          width="240"
+          height="240"
+          class="portrait"
+        />
+      </header>
+    )}
+
+    {latestPosts.length > 0 && (
+      <section class="editorial-section" aria-labelledby="home-writing">
+        <header class="section-heading">
+          <h2 id="home-writing">Latest writing</h2>
+          <a href="/blog" aria-label="Browse all writing">
+            Browse all <span aria-hidden="true">→</span>
+          </a>
+        </header>
+        <ul class="card-grid">
+          {latestPosts.map((post, i) => (
+            <BlogCard post={post} index={i} />
+          ))}
+        </ul>
       </section>
     )}
 
-    {sections.map(({ title, href, entries: [featured, ...entries] }) => (
-      <section class="editorial-section">
+    {selectedProjects.length > 0 && (
+      <section class="editorial-section" aria-labelledby="home-projects">
         <header class="section-heading">
-          <h2>{title}</h2>
-          <a href={href} aria-label={`Browse all ${title.toLowerCase()}`}>Browse all <span aria-hidden="true">↗</span></a>
+          <h2 id="home-projects">Selected projects</h2>
+          <a href="/projects" aria-label="Browse all projects">
+            Browse all <span aria-hidden="true">→</span>
+          </a>
         </header>
-
-        {featured && (
-          <div class="section-grid">
-            <article class="feature">
-              {featured.image && (
-                <Image
-                  src={featured.image}
-                  alt=""
-                  width={Math.min(featured.image.width, 1200)}
-                  class="feature-image"
-                />
-              )}
-              <div class="feature-copy">
-                {featured.meta && <p class="metadata">{featured.meta}</p>}
-                <h3>
-                  <a
-                    href={featured.href}
-                    target={"external" in featured ? "_blank" : undefined}
-                    rel={"external" in featured ? "noopener noreferrer" : undefined}
-                  >{featured.title}</a>
-                </h3>
-                <p>{featured.description}</p>
-              </div>
-            </article>
-
-            {entries.length > 0 && (
-              <ul class="entry-list">
-                {entries.map((entry) => (
-                  <li>
-                    <a
-                      href={entry.href}
-                      target={"external" in entry ? "_blank" : undefined}
-                      rel={"external" in entry ? "noopener noreferrer" : undefined}
-                    >
-                      <span>{entry.title}</span>
-                      {entry.meta && <span class="metadata">{entry.meta}</span>}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-        )}
+        <ul class="card-grid">
+          {selectedProjects.map((project, i) => (
+            <ProjectCard project={project} index={i} />
+          ))}
+        </ul>
       </section>
-    ))}
+    )}
+
+    {galleries.length > 0 && (
+      <section class="editorial-section" aria-labelledby="home-photography">
+        <header class="section-heading">
+          <h2 id="home-photography">Photography</h2>
+          <a href="/gallery" aria-label="Browse all photography">
+            Browse all <span aria-hidden="true">→</span>
+          </a>
+        </header>
+        <ul class="card-grid">
+          {galleries.map((gallery, i) => (
+            <GalleryCard gallery={gallery} index={i} />
+          ))}
+        </ul>
+      </section>
+    )}
 
     <!-- LOCAL / WEATHER -->
     <section
@@ -188,13 +199,19 @@ const sections = [
       <header class="bento-tile-header">
         <div>
           <h2 class="bento-tile-title">
-            <span class="bento-weather-icon" id="weather-icon" aria-hidden="true"></span>
+            <span
+              class="bento-weather-icon"
+              id="weather-icon"
+              aria-hidden="true"
+            ></span>
             Here &amp; now
           </h2>
         </div>
         <span class="bento-weather-temp" id="weather-temp">--°C</span>
       </header>
-      <p class="metadata" id="weather-status" role="status">Weather updates require JavaScript.</p>
+      <p class="metadata" id="weather-status" role="status">
+        Weather updates require JavaScript.
+      </p>
       <div class="bento-weather-rows">
         <div class="bento-weather-row">
           <span class="bento-weather-item"
@@ -344,75 +361,6 @@ const sections = [
     font-size: var(--step-3);
   }
 
-  .template-description {
-    max-inline-size: var(--measure);
-    color: var(--muted-foreground);
-  }
-
-  .template-description a {
-    color: var(--foreground);
-    text-decoration-color: var(--primary);
-  }
-
-  .section-grid {
-    display: grid;
-    gap: var(--space-m);
-  }
-
-  .section-grid:has(.entry-list) {
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-  }
-
-  .feature {
-    position: relative;
-    overflow: hidden;
-    border: 1px solid var(--border);
-    background: color-mix(in oklab, var(--background) 92%, var(--primary));
-  }
-
-  .feature:focus-within {
-    outline: 2px solid var(--ring);
-    outline-offset: 3px;
-  }
-
-  .feature-image {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 7;
-    object-fit: cover;
-  }
-
-  .feature-copy {
-    display: grid;
-    align-content: start;
-    gap: var(--space-2xs);
-    padding: var(--space-s-m);
-  }
-
-  .feature h3 {
-    font-size: var(--step-2);
-  }
-
-  .feature p {
-    margin: 0;
-    color: var(--muted-foreground);
-  }
-
-  .feature a,
-  .entry-list a {
-    color: var(--foreground);
-    text-decoration: none;
-  }
-
-  .feature a::after {
-    position: absolute;
-    inset: 0;
-    content: "";
-  }
-
-  .feature a:hover,
-  .entry-list a:hover,
   .section-heading a:hover {
     color: var(--primary);
   }
@@ -423,27 +371,85 @@ const sections = [
     font-size: var(--step--1);
   }
 
-  .entry-list {
-    margin: 0;
+  /* Template showcase hero: the H1 leads the page. */
+  .hero-template {
+    display: block;
+    min-height: auto;
+    padding-block: var(--space-xl) var(--space-m);
+  }
+
+  .hero-title {
+    max-inline-size: 16ch;
+    font-size: clamp(2.5rem, 6.5vw, 5rem);
+    line-height: 1;
+    letter-spacing: -0.05em;
+  }
+
+  .hero-template .hero-bio {
+    max-width: 60ch;
+  }
+
+  .feature-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs);
+    margin: var(--space-m) 0 0;
     padding: 0;
     list-style: none;
-    border-block-start: 1px solid var(--border);
+
+    li {
+      padding: var(--space-3xs) var(--space-xs);
+      font-family: var(--font-mono);
+      font-size: var(--step--2);
+      color: var(--muted-foreground);
+      background: color-mix(in oklab, var(--primary) 8%, transparent);
+      border: 1px solid color-mix(in oklab, var(--primary) 30%, var(--border));
+      border-radius: var(--radius-full);
+    }
   }
 
-  .entry-list li {
-    border-block-end: 1px solid var(--border);
-  }
-
-  .entry-list a {
+  .identity {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: baseline;
-    gap: var(--space-2xs) var(--space-s);
-    padding-block: var(--space-xs);
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-s);
+    padding: var(--space-s);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+
+    p {
+      margin: 0;
+    }
   }
 
-  .entry-list a span:first-child {
-    overflow-wrap: anywhere;
+  .identity-avatar {
+    inline-size: 3.5rem;
+    block-size: 3.5rem;
+    background: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-full);
+  }
+
+  .identity-name {
+    font-family: var(--font-display);
+    font-weight: var(--font-weight-medium);
+
+    .metadata {
+      font-family: var(--font-mono);
+      font-weight: 400;
+    }
+  }
+
+  .identity-bio {
+    font-size: var(--step--1);
+    color: var(--muted-foreground);
+  }
+
+  .identity-link {
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    color: var(--foreground);
+    white-space: nowrap;
   }
 
   @media (width < 42rem) {
@@ -457,8 +463,12 @@ const sections = [
       max-width: 10rem;
     }
 
-    .section-grid:has(.entry-list) {
-      grid-template-columns: 1fr;
+    .identity {
+      grid-template-columns: auto minmax(0, 1fr);
+
+      .identity-link {
+        grid-column: 1 / -1;
+      }
     }
   }
 </style>
@@ -504,7 +514,10 @@ const sections = [
   }
 
   function formatReading(value: unknown, unit: string) {
-    if (typeof value === "number" || (typeof value === "string" && value.trim())) {
+    if (
+      typeof value === "number" ||
+      (typeof value === "string" && value.trim())
+    ) {
       const reading = Number(value)
       if (Number.isFinite(reading)) return `${reading}${unit}`
     }
@@ -527,7 +540,8 @@ const sections = [
       const astronomy = data.weather?.[0]?.astronomy?.[0]
 
       const temp = formatReading(current?.temp_C, "°C")
-      if (temp === "—") throw new Error("Weather response is missing the temperature")
+      if (temp === "—")
+        throw new Error("Weather response is missing the temperature")
 
       const desc = current.weatherDesc?.[0]?.value
       const city = data.nearest_area?.[0]?.areaName?.[0]?.value
@@ -541,7 +555,8 @@ const sections = [
         ["176", "263", "266", "293", "296", "299", "353", "356"].includes(code)
       )
         icon = "(_) ///"
-      else if (["200", "386", "389", "392", "395"].includes(code)) icon = "(_) /Z/"
+      else if (["200", "386", "389", "392", "395"].includes(code))
+        icon = "(_) /Z/"
       else if (
         [
           "227",
@@ -565,10 +580,15 @@ const sections = [
       setText("weather-humidity", formatReading(current.humidity, "%"))
       setText("weather-rise", astronomy?.sunrise || "—")
       setText("weather-set", astronomy?.sunset || "—")
-      const summary = [city, desc].filter((value) => typeof value === "string" && value.trim())
+      const summary = [city, desc].filter(
+        (value) => typeof value === "string" && value.trim(),
+      )
       setText("weather-status", summary.join(" · ") || "Current conditions")
     } catch {
-      setText("weather-status", "Weather unavailable. Local time is shown below.")
+      setText(
+        "weather-status",
+        "Weather unavailable. Local time is shown below.",
+      )
     } finally {
       clearTimeout(timeout)
     }

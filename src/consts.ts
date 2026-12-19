@@ -49,9 +49,16 @@ export const HERO = {
 export const NAVIGATION = [
   { href: "/about", label: "About" },
   { href: "/blog", label: "Blog" },
-  { href: "/gallery", label: "Gallery" },
   { href: "/projects", label: "Projects" },
+  { href: "/gallery", label: "Gallery" },
+]
+
+// Secondary pages: linked from the footer and the search palette only.
+export const SECONDARY_NAVIGATION = [
   { href: "/playground", label: "Playground" },
+  { href: "/authors", label: "Authors" },
+  { href: "/tags", label: "Tags" },
+  { href: "/legal", label: "Legal" },
 ]
 
 export const SOCIALS: { href: string; label: string; icon: SvgComponent }[] = [

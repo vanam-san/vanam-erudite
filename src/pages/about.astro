@@ -4,10 +4,24 @@ import Layout from "@/layouts/Layout.astro"
 import { HERO } from "@/consts"
 ---
 
-<Layout>
-  <MetaPage slot="head" title="About" />
-  <div class="page-header">
-    <h1 class="page-title">About Me</h1>
+<Layout crumbs={[{ label: "About", href: "/about" }]}>
+  <MetaPage
+    slot="head"
+    title="About"
+    description={`About ${HERO.name}: ${HERO.bio}`}
+  />
+  <div class="page-header about-header">
+    <img
+      src="/static/avatar.svg"
+      alt=""
+      width="72"
+      height="72"
+      class="about-avatar"
+    >
+    <div>
+      <h1 class="page-title">About Me</h1>
+      <p class="page-description">{HERO.title}</p>
+    </div>
   </div>
   <section class="prose">
     <p class="mt-0">Hi, I'm <strong>{HERO.name}</strong>.</p>
@@ -41,7 +55,23 @@ import { HERO } from "@/consts"
 </Layout>
 
 <style>
+  .about-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-s);
+  }
+
+  .about-avatar {
+    flex-shrink: 0;
+    inline-size: 4.5rem;
+    block-size: 4.5rem;
+    background: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-full);
+  }
+
   .prose {
+    max-inline-size: var(--measure);
     display: flex;
     flex-direction: column;
     gap: var(--space-s);

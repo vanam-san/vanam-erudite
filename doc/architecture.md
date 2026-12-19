@@ -12,7 +12,7 @@ flowchart LR
   layouts["Layouts (1)"] --> routes
   components["Components (29)"] --> layouts
   components --> routes
-  styles["Styles (18)"] --> layouts
+  styles["Styles (19)"] --> layouts
   content["Astro content collections"] --> routes
   schema["Collection loaders and schemas"] --> content
   collection0["authors"] --> content

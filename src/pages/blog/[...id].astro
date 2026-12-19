@@ -1,4 +1,5 @@
 ---
+import BlogCard from "@/components/BlogCard.astro"
 import Giscus from "@/components/Giscus.astro"
 import MetaPost from "@/components/MetaPost.astro"
 import PostActions from "@/components/PostActions.astro"
@@ -59,13 +60,39 @@ const sections = rendered.map(({ entry, headings }, i) => ({
 const hasToc =
   sections.length > 1 || sections.some(({ headings }) => headings.length > 0)
 
-const crumbs = [{ label: parent.data.title, href: `/blog/${parent.id}` }]
+// Up to three other posts that share the most tags with this series.
+const seriesTags = new Set(
+  chain
+    .flatMap((entry) => entry.data.tags ?? [])
+    .map((tag) => tag.toLowerCase()),
+)
+const related = (await getPosts())
+  .filter((candidate) => candidate.id !== parent.id)
+  .map((candidate) => ({
+    candidate,
+    score: (candidate.data.tags ?? []).filter((tag) =>
+      seriesTags.has(tag.toLowerCase()),
+    ).length,
+  }))
+  .filter(({ score }) => score > 0)
+  .sort(
+    (a, b) =>
+      b.score - a.score ||
+      b.candidate.data.date.getTime() - a.candidate.data.date.getTime(),
+  )
+  .slice(0, 3)
+  .map(({ candidate }) => candidate)
+
+const crumbs = [
+  { label: "Blog", href: "/blog" },
+  { label: parent.data.title, href: `/blog/${parent.id}` },
+]
 if (isSubpost(post.id)) {
   crumbs.push({ label: post.data.title, href: `/blog/${post.id}` })
 }
 ---
 
-<Layout crumbs={crumbs}>
+<Layout crumbs={crumbs} backdrop={false}>
   <MetaPost
     slot="head"
     post={post}
@@ -110,11 +137,18 @@ if (isSubpost(post.id)) {
             <time datetime={entry.data.date.toISOString()}
               >{formatDate(entry.data.date)}</time
             >
+            {entry.data.updated && (
+              <post-updated>
+                Updated <time datetime={entry.data.updated.toISOString()}
+                  >{formatDate(entry.data.updated)}</time
+                >
+              </post-updated>
+            )}
             <post-reading-time>{wordCount} words · {readingTime} min read</post-reading-time>
             {entry.data.tags && (
               <post-tags>
                 {entry.data.tags.map((tag) => (
-                  <a href={`/tags/${tag}`}>#{tag}</a>
+                  <a href={`/tags/${tag.toLowerCase()}`}>#{tag}</a>
                 ))}
               </post-tags>
             )}
@@ -137,6 +171,32 @@ if (isSubpost(post.id)) {
         </prose-content>
       </article>
     ))}
+  {(prev || next) && (
+    <nav class="post-nav" aria-label="More posts" data-pagefind-ignore>
+      {prev && (
+        <a href={`/blog/${prev.id}`} rel="prev" class="post-nav-prev">
+          <span class="post-nav-label">← Previous</span>
+          <span class="post-nav-title">{prev.data.title}</span>
+        </a>
+      )}
+      {next && (
+        <a href={`/blog/${next.id}`} rel="next" class="post-nav-next">
+          <span class="post-nav-label">Next →</span>
+          <span class="post-nav-title">{next.data.title}</span>
+        </a>
+      )}
+    </nav>
+  )}
+  {related.length > 0 && (
+    <section class="related" aria-labelledby="related-heading" data-pagefind-ignore>
+      <h2 class="listing-heading" id="related-heading">Related posts</h2>
+      <ul class="card-grid">
+        {related.map((post, i) => (
+          <BlogCard post={post} index={i} />
+        ))}
+      </ul>
+    </section>
+  )}
   {chain.length > 1 && <SeriesReader />}
   <PostActions slot="floating-actions" prev={prev} next={next} />
   {GISCUS.repo && GISCUS.repoId && GISCUS.categoryId && <Giscus />}
@@ -199,9 +259,15 @@ if (isSubpost(post.id)) {
         margin-inline-end: var(--space-3xs);
       }
 
-      time ~ post-reading-time::before {
+      time ~ post-reading-time::before,
+      time ~ post-updated::before {
         content: "·";
         margin-inline-end: var(--space-3xs);
+      }
+
+      post-updated {
+        white-space: nowrap;
+        color: var(--foreground);
       }
 
       post-reading-time {
@@ -246,6 +312,55 @@ if (isSubpost(post.id)) {
       font-size: var(--step--1);
       color: var(--muted-foreground);
     }
+  }
+
+  .post-nav {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: var(--space-s);
+    margin-block-start: var(--space-xl);
+    padding-block-start: var(--space-l);
+    border-block-start: 1px solid var(--border);
+
+    a {
+      display: grid;
+      gap: var(--space-3xs);
+      padding: var(--space-xs) var(--space-s);
+      color: var(--foreground);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      transition: border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+
+      &:hover {
+        border-color: color-mix(in oklab, var(--primary) 45%, var(--border));
+
+        .post-nav-title {
+          color: var(--primary);
+        }
+      }
+    }
+
+    .post-nav-next {
+      grid-column: -2;
+      text-align: end;
+    }
+
+    .post-nav-label {
+      font-family: var(--font-mono);
+      font-size: var(--step--2);
+      color: var(--muted-foreground);
+    }
+
+    .post-nav-title {
+      font-family: var(--font-display);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.25;
+    }
+  }
+
+  .related {
+    margin-block-start: var(--space-l);
   }
 
   post-banner {

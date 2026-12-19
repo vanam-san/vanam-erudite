@@ -3,7 +3,14 @@ import MetaPage from "@/components/MetaPage.astro"
 import Layout from "@/layouts/Layout.astro"
 import { getAllTags } from "@/lib/content"
 
-const tags = await getAllTags()
+type Group = { blog: unknown[]; gallery: unknown[]; projects: unknown[] }
+const count = (group: Group) =>
+  group.blog.length + group.gallery.length + group.projects.length
+
+// Most-used tags first, then alphabetical.
+const tags = [...(await getAllTags())].sort(
+  ([a, ga], [b, gb]) => count(gb) - count(ga) || a.localeCompare(b),
+)
 ---
 
 <Layout crumbs={[{ label: "Tags", href: "/tags" }]}>
@@ -15,13 +22,13 @@ const tags = await getAllTags()
     </p>
   </div>
   <ul>
-    {[...tags].map(([tag, group], i) => {
-      const count = group.blog.length + group.gallery.length + group.projects.length
+    {tags.map(([tag, group], i) => {
+      const total = count(group)
       return (
         <li class:list={["animate-in", `animate-in-delay-${Math.min(i + 1, 8)}`]}>
           <a href={`/tags/${tag}`}>
             #{tag}
-            <tag-count>{count}</tag-count>
+            <tag-count>{total}</tag-count>
           </a>
         </li>
       )

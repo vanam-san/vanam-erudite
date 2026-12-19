@@ -9,8 +9,12 @@ import Starfield from "@/components/bento/Starfield.astro"
 import WaveInterference from "@/components/bento/WaveInterference.astro"
 ---
 
-<Layout>
-  <MetaPage slot="head" title="Experimental Bento Cards" />
+<Layout crumbs={[{ label: "Playground", href: "/playground" }]}>
+  <MetaPage
+    slot="head"
+    title="Experimental Bento Cards"
+    description="A playground of experimental bento cards: live data feeds and generative visuals built with Astro."
+  />
 
   <div class="page-header">
     <h1 class="page-title">Experimental Bento Cards</h1>

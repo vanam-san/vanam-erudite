@@ -17,6 +17,7 @@ import "@/styles/bar.css"
 import "@/styles/shape.css"
 import "@/styles/gallery.css"
 import "@/styles/bento.css"
+import "@/styles/entry-card.css"
 
 import CircuitBackdrop from "@/components/CircuitBackdrop.astro"
 import CommandPalette from "@/components/CommandPalette.astro"
@@ -28,23 +29,47 @@ import Sidebar from "@/components/Sidebar.astro"
 import { SITE } from "@/consts"
 
 type Props = {
+  /** Trail after Home; Home is prepended automatically. */
   crumbs?: { label: string; href: string }[]
   /** Exclude this page from the Pagefind search index (e.g. 404). */
   noindex?: boolean
+  /** Draw the animated circuit backdrop. Reading pages turn it off. */
+  backdrop?: boolean
 }
 
-const { crumbs = [], noindex = false } = Astro.props
+const { crumbs = [], noindex = false, backdrop = true } = Astro.props
+const trail = crumbs.length > 0 ? [{ label: "Home", href: "/" }, ...crumbs] : []
+const base = Astro.site ?? new URL(Astro.url.origin)
+// Match the trailing-slash form of canonical URLs (static build output).
+const withSlash = (href: string) =>
+  href.endsWith("/") || /\.[a-z0-9]+$/i.test(href) ? href : `${href}/`
+const breadcrumbSchema =
+  trail.length > 0 && !noindex
+    ? JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: trail.map(({ label, href }, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name: label,
+          item: new URL(withSlash(href), base).href,
+        })),
+      }).replace(/</g, "\\u003c")
+    : undefined
 ---
 
 <html lang={SITE.locale} dir={SITE.dir}>
   <MetaHead>
     <slot name="head" />
+    {breadcrumbSchema && (
+      <script type="application/ld+json" set:html={breadcrumbSchema} />
+    )}
   </MetaHead>
   <body data-pagefind-ignore={noindex || undefined}>
     <a href="#main" class="skip-link">Skip to content</a>
-    <div class="bg-noise" aria-hidden="true"></div>
+    {backdrop && <div class="bg-noise" aria-hidden="true"></div>}
     <div class="bg-orbs" aria-hidden="true"></div>
-    <CircuitBackdrop />
+    {backdrop && <CircuitBackdrop />}
     <CommandPalette />
     <page-grid id="top">
       <page-header>
@@ -57,12 +82,12 @@ const { crumbs = [], noindex = false } = Astro.props
       </page-header>
       <page-content>
         <main id="main" data-pagefind-body>
-          {crumbs.length > 0 && (
+          {trail.length > 0 && (
             <nav class="breadcrumbs" aria-label="Breadcrumb" data-pagefind-ignore>
               <ol>
-                {crumbs.map(({ label, href }, index) => (
+                {trail.map(({ label, href }, index) => (
                   <li>
-                    {index === crumbs.length - 1
+                    {index === trail.length - 1
                       ? <span aria-current="page">{label}</span>
                       : <a href={href}>{label}</a>}
                   </li>

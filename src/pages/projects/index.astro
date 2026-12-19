@@ -27,7 +27,7 @@ function getProjectsByYear(
 const projectsByYear = getProjectsByYear(projects)
 ---
 
-<Layout>
+<Layout crumbs={[{ label: "Projects", href: "/projects" }]}>
   <MetaPage slot="head" title="Projects" description="Browse software projects, source repositories, and the tools behind them." />
 
   <div class="page-header">
@@ -38,39 +38,16 @@ const projectsByYear = getProjectsByYear(projects)
     </p>
   </div>
 
-  <div class="year-groups">
+  <div class="listing-groups">
     {[...projectsByYear.entries()].map(([year, yearProjects]) => (
-      <section class="year-group">
-        <h2>{year}</h2>
-        <ul class="project-list">
-          {yearProjects.map((project) => <ProjectCard project={project} />)}
+      <section>
+        <h2 class="listing-heading">{year === 0 ? "Undated" : year}</h2>
+        <ul class="card-grid">
+          {yearProjects.map((project, i) => (
+            <ProjectCard project={project} index={i} />
+          ))}
         </ul>
       </section>
     ))}
   </div>
 </Layout>
-
-<style>
-  .project-list {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .year-groups {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-l);
-  }
-
-  .year-group {
-    h2 {
-      font-size: var(--step--1);
-      font-family: var(--font-mono);
-      font-weight: var(--font-weight-medium);
-      color: var(--muted-foreground);
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      margin-block-end: var(--space-2xs);
-    }
-  }
-</style>
