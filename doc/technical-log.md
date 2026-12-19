@@ -4,6 +4,25 @@
 
 Reviewed descriptions are based on commit diffs. File statuses use Git's name-status codes.
 
+## 2026-12-19 — chore(release): bump version to 2.6.0
+
+Commit `f856b9b48ae148ff122cd4f36893b677bd96b36b`
+
+Provisional summary (Git subject): chore(release): bump version to 2.6.0
+
+- M · doc/technical-log.md
+- M · doc/technology-stack.md
+- M · package.json
+- M · scripts/commit-summaries.json
+
+## 2026-12-19 — docs: refresh generated repository documentation
+
+Commit `7adae8b5a2cb6bc843cdd688f04a9c555b603503`
+
+Regenerate the architecture, technology inventory, and Git history documentation.
+
+- M · doc/technical-log.md
+
 ## 2026-12-19 — docs: record the redesign commit in the technical log
 
 Commit `37a1c97549dfbec4e3c893d35ea2d68e9071b3b4`
