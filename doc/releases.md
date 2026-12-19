@@ -2,6 +2,11 @@
 
 # Release log
 
+## v2.6.0 — 2026-12-19
+
+- Provisional summary (Git subject): docs: record the redesign commit in the technical log
+- Provisional summary (Git subject): feat(ui): redesign layout and improve SEO across all pages
+
 ## v2.5.0 — 2026-12-13
 
 - Update the architecture diagram counts for the new llms.txt route and the removed static file.

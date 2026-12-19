@@ -6,7 +6,7 @@ Reviewed descriptions are based on commit diffs. File statuses use Git's name-st
 
 ## 2026-12-19 — chore(release): bump version to 2.6.0
 
-Commit `f856b9b48ae148ff122cd4f36893b677bd96b36b`
+Commit `08d5e4b3fc207c9a09b410e99e865906d97c5293`
 
 Provisional summary (Git subject): chore(release): bump version to 2.6.0
 
@@ -17,7 +17,7 @@ Provisional summary (Git subject): chore(release): bump version to 2.6.0
 
 ## 2026-12-19 — docs: refresh generated repository documentation
 
-Commit `7adae8b5a2cb6bc843cdd688f04a9c555b603503`
+Commit `c3df290563a18d0f147b6f82b9ab34ded1901dc4`
 
 Regenerate the architecture, technology inventory, and Git history documentation.
 
@@ -25,18 +25,18 @@ Regenerate the architecture, technology inventory, and Git history documentation
 
 ## 2026-12-19 — docs: record the redesign commit in the technical log
 
-Commit `37a1c97549dfbec4e3c893d35ea2d68e9071b3b4`
+Commit `c86e341728410a4aef0f4f8afe950aadee14e155`
 
-Record the reviewed description for the redesign commit and regenerate the technical log.
+Provisional summary (Git subject): docs: record the redesign commit in the technical log
 
 - M · doc/technical-log.md
 - M · scripts/commit-summaries.json
 
 ## 2026-12-19 — feat(ui): redesign layout and improve SEO across all pages
 
-Commit `3e7de6d942d37786c6d4154e312535d35c2337f6`
+Commit `6d975b169694ab16870279e9ab547fce9ce24939`
 
-Redesign the homepage around the template H1 and a compact identity strip, unify post, project, and gallery cards in a shared stylesheet, add Home-rooted breadcrumbs with BreadcrumbList JSON-LD, BlogPosting JSON-LD, an optional updated post date, related posts, and prev/next links, add a header search button and grouped footer, move Playground to secondary navigation, and trim Google Fonts weights.
+Provisional summary (Git subject): feat(ui): redesign layout and improve SEO across all pages
 
 - M · README.md
 - M · doc/architecture.md
