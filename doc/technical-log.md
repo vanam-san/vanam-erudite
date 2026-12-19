@@ -8,7 +8,7 @@ Reviewed descriptions are based on commit diffs. File statuses use Git's name-st
 
 Commit `37a1c97549dfbec4e3c893d35ea2d68e9071b3b4`
 
-Provisional summary (Git subject): docs: record the redesign commit in the technical log
+Record the reviewed description for the redesign commit and regenerate the technical log.
 
 - M · doc/technical-log.md
 - M · scripts/commit-summaries.json
