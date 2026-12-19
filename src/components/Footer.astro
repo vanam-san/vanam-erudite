@@ -1,82 +1,148 @@
 ---
 import SocialIcons from "@/components/SocialIcons.astro"
 import { SITE, SOCIALS } from "@/consts"
+
+// Grouped, crawlable site links. Keep in step with NAVIGATION and
+// SECONDARY_NAVIGATION in `src/consts.ts`.
+const GROUPS = [
+  {
+    title: "Writing",
+    links: [
+      { href: "/blog", label: "Blog" },
+      { href: "/tags", label: "Tags" },
+      { href: "/authors", label: "Authors" },
+      { href: "/rss.xml", label: "RSS feed" },
+    ],
+  },
+  {
+    title: "Work",
+    links: [
+      { href: "/projects", label: "Projects" },
+      { href: "/gallery", label: "Gallery" },
+      { href: "/playground", label: "Playground" },
+    ],
+  },
+  {
+    title: "Site",
+    links: [
+      { href: "/", label: "Home" },
+      { href: "/about", label: "About" },
+      { href: "/legal", label: "Legal" },
+    ],
+  },
+]
 ---
 
 <footer>
-  <div class="footer-row">
+  <div class="footer-brand">
+    <a href="/" class="footer-title">{SITE.title}</a>
+    <p class="footer-desc">{SITE.description}</p>
+    <SocialIcons links={SOCIALS} class="footer-socials" />
+  </div>
+
+  <nav class="footer-groups" aria-label="Footer">
+    {GROUPS.map(({ title, links }) => (
+      <div class="footer-group">
+        <h2 class="footer-group-title">{title}</h2>
+        <ul>
+          {links.map(({ href, label }) => (
+            <li>
+              <a href={href}>{label}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </nav>
+
+  <div class="footer-bottom">
     <span class="footer-copy">
       &copy; {new Date().getFullYear()}
       {SITE.title}
     </span>
-    <nav class="footer-nav" aria-label="Footer">
-      <a href="/">Home</a>
-      <span class="footer-sep" aria-hidden="true">·</span>
-      <a href="/tags">Tags</a>
-      <span class="footer-sep" aria-hidden="true">·</span>
-      <a href="/legal">Legal</a>
-      <span class="footer-sep" aria-hidden="true">·</span>
-      <button type="button" data-open-shortcuts aria-haspopup="dialog" aria-controls="shortcuts-dialog" aria-keyshortcuts="Control+Shift+/ Meta+Shift+/">Keyboard shortcuts</button>
-    </nav>
+    <button
+      type="button"
+      data-open-shortcuts
+      aria-haspopup="dialog"
+      aria-controls="shortcuts-dialog"
+      aria-keyshortcuts="Control+Shift+/ Meta+Shift+/"
+    >
+      Keyboard shortcuts
+    </button>
   </div>
-  <div class="footer-row">
-    <span class="footer-attr">
-      <a href="/rss.xml">RSS</a>
-    </span>
-  </div>
-  <SocialIcons links={SOCIALS} class="footer-socials" />
 </footer>
 
 <style>
   footer {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: var(--space-2xs);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+    gap: var(--space-l);
     min-width: 0;
     max-inline-size: 100%;
     margin-block: var(--space-xl) var(--page-offset-bottom);
-    padding-block-start: var(--space-m);
-    background: none;
-    border: none;
-    border-block-start: 2px solid var(--border);
-    border-radius: 0;
-    box-shadow: none;
+    padding-block-start: var(--space-l);
+    border-block-start: 1px solid var(--border);
 
     @media (width < 40rem) {
+      grid-template-columns: 1fr;
+      gap: var(--space-m);
       overflow-x: clip;
     }
   }
 
-  .footer-row {
+  .footer-brand {
     display: flex;
-    flex-flow: column wrap;
-    align-items: center;
+    flex-direction: column;
+    align-items: flex-start;
     gap: var(--space-2xs);
+    min-width: 0;
+  }
 
-    @media (width >= 40rem) {
-      flex-direction: row;
-      gap: var(--space-s);
+  .footer-title {
+    font-family: var(--font-display);
+    font-weight: var(--font-weight-medium);
+    color: var(--foreground);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--primary);
     }
   }
 
-  .footer-copy {
-    font-family: var(--font-mono);
-    font-size: var(--step--2);
+  .footer-desc {
+    margin: 0;
+    max-inline-size: 32ch;
+    font-size: var(--step--1);
     color: var(--muted-foreground);
   }
 
-  .footer-nav {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: var(--space-2xs);
+  .footer-groups {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-s);
+  }
 
-    a, button {
-      font-family: var(--font-mono);
-      font-size: var(--step--2);
-      color: var(--muted-foreground);
+  .footer-group-title {
+    margin: 0 0 var(--space-2xs);
+    font-family: var(--font-mono);
+    font-size: var(--step--2);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+  }
+
+  .footer-group ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3xs);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    a {
+      font-size: var(--step--1);
+      color: var(--foreground);
       text-decoration: none;
       transition: color 0.2s ease;
 
@@ -84,27 +150,30 @@ import { SITE, SOCIALS } from "@/consts"
         color: var(--primary);
       }
     }
-
-    button {
-      text-decoration: underline;
-      cursor: pointer;
-    }
   }
 
-  .footer-sep {
-    font-size: var(--step--3);
-    color: var(--border);
-  }
-
-  .footer-attr {
+  .footer-bottom {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2xs) var(--space-s);
+    padding-block-start: var(--space-s);
+    border-block-start: 1px solid
+      color-mix(in oklab, var(--border) 60%, transparent);
     font-family: var(--font-mono);
-    font-size: var(--step--3);
+    font-size: var(--step--2);
     color: var(--muted-foreground);
 
-    a {
-      color: var(--muted-foreground);
-      text-decoration: none;
-      transition: color 0.2s ease;
+    button {
+      padding: 0;
+      font: inherit;
+      color: inherit;
+      text-decoration: underline;
+      background: none;
+      border: 0;
+      cursor: pointer;
 
       &:hover {
         color: var(--primary);
@@ -116,11 +185,10 @@ import { SITE, SOCIALS } from "@/consts"
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: center;
     gap: var(--space-3xs) var(--space-2xs);
     min-width: 0;
     max-inline-size: 100%;
-    margin: 0;
+    margin: 0 0 0 -0.75rem;
     padding: 0;
     list-style: none;
 

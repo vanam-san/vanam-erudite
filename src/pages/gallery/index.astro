@@ -8,7 +8,7 @@ const galleries = await getGalleries()
 const galleriesByYear = getGalleriesByYear(galleries)
 ---
 
-<Layout>
+<Layout crumbs={[{ label: "Gallery", href: "/gallery" }]}>
   <MetaPage slot="head" title="Gallery" description="Explore photo collections with cover images and full-size galleries." />
   <div class="page-header animate-in">
     <h1 class="page-title">Gallery</h1>
@@ -16,39 +16,14 @@ const galleriesByYear = getGalleriesByYear(galleries)
       A collection of photography and visual work, organized by year.
     </p>
   </div>
-  <div class="year-groups">
+  <div class="listing-groups">
     {[...galleriesByYear.entries()].map(([year, yearGalleries]) => (
-      <section class="year-group animate-in">
-        <h2>{year}</h2>
-        <ul class="gallery-list">
+      <section>
+        <h2 class="listing-heading">{year}</h2>
+        <ul class="card-grid">
           {yearGalleries.map((gallery, i) => <GalleryCard gallery={gallery} index={i} />)}
         </ul>
       </section>
     ))}
   </div>
 </Layout>
-
-<style>
-  .gallery-list {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .year-groups {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-l);
-  }
-
-  .year-group {
-    h2 {
-      font-size: var(--step--1);
-      font-family: var(--font-mono);
-      font-weight: var(--font-weight-medium);
-      color: var(--muted-foreground);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-block-end: var(--space-2xs);
-    }
-  }
-</style>

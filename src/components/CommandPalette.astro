@@ -1,19 +1,17 @@
 ---
 import { getCollection } from "astro:content"
-import { NAVIGATION } from "@/consts"
+import { NAVIGATION, SECONDARY_NAVIGATION } from "@/consts"
 
 type ResultKind = "page" | "blog" | "gallery" | "project"
 type IndexEntry = { title: string; kind: ResultKind; href: string }
 
 const staticEntries: IndexEntry[] = [
   { title: "Home", kind: "page", href: "/" },
-  ...NAVIGATION.map((item) => ({
+  ...[...NAVIGATION, ...SECONDARY_NAVIGATION].map((item) => ({
     title: item.label,
     kind: "page" as const,
     href: item.href,
   })),
-  { title: "Tags", kind: "page", href: "/tags" },
-  { title: "Legal", kind: "page", href: "/legal" },
 ]
 
 const posts = await getCollection("blog", ({ data }) => !data.draft)

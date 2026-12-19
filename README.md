@@ -45,9 +45,15 @@ export const HERO = {
 export const NAVIGATION = [
   { href: "/about", label: "About" },
   { href: "/blog", label: "Blog" },
-  { href: "/gallery", label: "Gallery" },
   { href: "/projects", label: "Projects" },
+  { href: "/gallery", label: "Gallery" },
+]
+
+export const SECONDARY_NAVIGATION = [
   { href: "/playground", label: "Playground" },
+  { href: "/authors", label: "Authors" },
+  { href: "/tags", label: "Tags" },
+  { href: "/legal", label: "Legal" },
 ]
 
 export const SOCIALS = [
@@ -58,7 +64,7 @@ export const SOCIALS = [
 ]
 ```
 
-`HERO` drives the homepage introduction. `NAVIGATION` renders the shared top navigation and the dropdown menu on mobile (Home is added automatically). Also set `site:` in `astro.config.ts` to your production domain — it feeds canonical URLs, sitemap, RSS, and social cards. Set `TEMPLATE.showcase` to `false` if you are using this for your own portfolio. This removes the template promotion, its homepage metadata, and its `llms.txt` section, and makes `HERO.name` the homepage heading.
+`HERO` drives the homepage introduction. `NAVIGATION` renders the shared top navigation and the dropdown menu on mobile (Home is added automatically). `SECONDARY_NAVIGATION` pages stay out of the header but appear in the search palette; the grouped footer links live in `src/components/Footer.astro`. Blog posts accept an optional `updated` date in their frontmatter, shown as "Updated" and sent to search engines as `dateModified`. Also set `site:` in `astro.config.ts` to your production domain — it feeds canonical URLs, sitemap, RSS, and social cards. Set `TEMPLATE.showcase` to `false` if you are using this for your own portfolio. This removes the template promotion, its homepage metadata, and its `llms.txt` section, and makes `HERO.name` the homepage heading.
 
 ### 2. Images — `public/static/`
 
