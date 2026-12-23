@@ -1,0 +1,38 @@
+---
+import { Image } from "astro:assets"
+import { getCover } from "@/lib/content"
+import type { CollectionEntry } from "astro:content"
+
+type Props = {
+  gallery: CollectionEntry<"gallery">
+  span: string
+  height: number
+  /** First panel on the page: load it straight away. */
+  first?: boolean
+}
+
+const { gallery, span, height, first = false } = Astro.props
+const cover = getCover(gallery)
+const count = gallery.data.photos.length
+const columns = Number(/c(\d+)/.exec(span)?.[1] ?? 12)
+---
+
+<a
+  class:list={["t pic cv", span]}
+  style={`min-height:${height}px`}
+  href={`/gallery/${gallery.id}/`}
+>
+  <Image
+    src={cover.src}
+    alt={cover.alt}
+    width={1280}
+    widths={[480, 800, 1280]}
+    sizes={`(max-width: 860px) 100vw, (max-width: 1264px) ${Math.round((columns / 12) * 100)}vw, ${Math.round((columns / 12) * 1216)}px`}
+    loading={first ? "eager" : "lazy"}
+    fetchpriority={first ? "high" : undefined}
+  />
+  <div class="ca2">
+    <h3>{gallery.data.title}</h3>
+    <span class="mo">{count} {count === 1 ? "photograph" : "photographs"}</span>
+  </div>
+</a>

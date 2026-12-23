@@ -1,42 +1,43 @@
 ---
+import regular from "@/assets/fonts/ibm-plex-sans-latin-400-normal.woff2?url"
+import semibold from "@/assets/fonts/ibm-plex-sans-latin-600-normal.woff2?url"
 import { SITE, SITE_VERIFICATION, UMAMI } from "@/consts"
-import { DEFAULT_THEME_ID, THEMES, THEME_STORAGE_KEY } from "@/lib/themes"
+import { DEFAULT_PALETTE, PALETTES, PALETTE_STORAGE_KEY } from "@/lib/themes"
 
 // Serialized into the pre-paint script below (inline scripts can't import).
-const themeModes: Record<string, string> = Object.fromEntries(
-  THEMES.map((theme) => [theme.id, theme.mode]),
+const palettes = Object.fromEntries(
+  PALETTES.map(({ id, mode, background }) => [id, [mode, background]]),
 )
-const validThemeIds = THEMES.map((theme) => theme.id)
 ---
 
 <head>
   <meta charset="utf-8">
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0, user-scalable=yes"
-  >
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="generator" content={Astro.generator}>
-
-  <meta name="HandheldFriendly" content="True">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content={SITE.title}>
   <meta
     name="format-detection"
     content="telephone=no,date=no,address=no,email=no,url=no"
   >
+  <meta name="theme-color" content={DEFAULT_PALETTE.background}>
 
-  <meta
-    name="theme-color"
-    content="#0b1120"
-    media="(prefers-color-scheme: dark)"
-  >
-  <meta
-    name="theme-color"
-    content="#f0f4f8"
-    media="(prefers-color-scheme: light)"
-  >
+  <!-- Restore the saved palette before first paint, so it never flashes. -->
+  <script is:inline define:vars={{ palettes, storageKey: PALETTE_STORAGE_KEY }}>
+    try {
+      const id = localStorage.getItem(storageKey)
+      if (Object.hasOwn(palettes, id)) {
+        document.documentElement.dataset.palette = id
+        document.documentElement.dataset.theme = palettes[id][0]
+        document
+          .querySelector('meta[name="theme-color"]')
+          .setAttribute("content", palettes[id][1])
+      }
+    } catch {}
+  </script>
+
+  <link rel="preload" href={regular} as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href={semibold} as="font" type="font/woff2" crossorigin>
 
   <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -58,47 +59,6 @@ const validThemeIds = THEMES.map((theme) => theme.id)
     title={SITE.title}
     href={new URL("rss.xml", Astro.site)}
   >
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..700;1,14..32,400..700&family=JetBrains+Mono:ital,wght@0,400..700;1,400&family=Space+Grotesk:wght@400..700&display=swap"
-    rel="stylesheet"
-  >
-
-  <!-- Restore the saved palette before first paint (avoids a theme flash).
-    Mirrors the palette's designed mode to `data-theme` for legacy CSS. -->
-  <script
-    is:inline
-    define:vars={{
-      themeModes,
-      validThemeIds,
-      storageKey: THEME_STORAGE_KEY,
-      defaultId: DEFAULT_THEME_ID,
-    }}
-  >
-    try {
-      var stored = localStorage.getItem(storageKey)
-      var id = validThemeIds.indexOf(stored) !== -1 ? stored : defaultId
-      var mode = themeModes[id]
-      var root = document.documentElement
-      root.dataset.palette = id
-      if (mode === "light" || mode === "dark") {
-        root.dataset.theme = mode
-      } else {
-        // System palette (Ocean Depths): honor an explicit legacy choice,
-        // otherwise leave `data-theme` unset for the OS default.
-        var legacy = localStorage.getItem("theme")
-        if (legacy === "light" || legacy === "dark") {
-          root.dataset.theme = legacy
-        } else {
-          delete root.dataset.theme
-        }
-      }
-    } catch (e) {
-      // Storage unavailable — defaults from CSS apply.
-    }
-  </script>
 
   {UMAMI.websiteId && (
     <script

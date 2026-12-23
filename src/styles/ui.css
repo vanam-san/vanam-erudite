@@ -1,0 +1,273 @@
+/* Skip link, search palette, shortcuts dialog and photo viewer. */
+.skip {
+  position: fixed;
+  left: 12px;
+  top: 12px;
+  z-index: 10001;
+  padding: 10px 16px;
+  border-radius: 3px;
+  background: var(--ac);
+  color: var(--bg);
+  transform: translateY(-300%);
+}
+.skip:focus-visible {
+  transform: none;
+}
+::selection {
+  background: color-mix(in oklab, var(--ac) 34%, var(--bg));
+}
+
+/* Search */
+.cmd-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 14vh 12px 0;
+  background: color-mix(in oklab, var(--bg) 78%, transparent);
+  color: var(--fg);
+  font: 400 17px/1.5 var(--sans);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.15s,
+    visibility 0.15s;
+}
+/* Visible at once: a box that is still hidden cannot take the focus. */
+.cmd-overlay[data-open="true"] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.15s;
+}
+:root:has(.cmd-overlay[data-open="true"], dialog[open]) {
+  overflow: hidden;
+}
+.cmd-modal {
+  width: 100%;
+  max-width: 600px;
+  overflow: hidden;
+  border: 1px solid color-mix(in oklab, var(--fg) 34%, var(--bg));
+  border-radius: 4px;
+  background: var(--bg);
+}
+.cmd-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 18px;
+  border-bottom: 1px solid var(--ln);
+}
+.cmd-input-icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--mu);
+}
+.cmd-input {
+  flex: 1;
+  min-width: 0;
+  min-height: 56px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--fg);
+  font: inherit;
+}
+.cmd-input::placeholder {
+  color: var(--mu);
+  opacity: 1;
+}
+.cmd-input-wrap:has(:focus-visible) {
+  border-color: var(--ac);
+}
+.cmd-results {
+  max-height: 52vh;
+  padding: 6px;
+  overflow-y: auto;
+}
+.cmd-empty {
+  padding: 22px 12px;
+  color: var(--mu);
+}
+.cmd-group {
+  padding: 12px 12px 4px;
+  color: var(--mu);
+  font: 400 14.5px/1.5 var(--mono);
+}
+.cmd-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: 3px;
+  line-height: 1.35;
+}
+.cmd-item:hover,
+.cmd-item[data-active="true"] {
+  background: var(--su);
+  color: var(--ac);
+}
+.cmd-highlight {
+  background: none;
+  color: var(--ac);
+  font-weight: 600;
+}
+.cmd-item-arrow {
+  opacity: 0;
+}
+.cmd-item[data-active="true"] .cmd-item-arrow {
+  opacity: 1;
+}
+.cmd-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  padding: 10px 18px;
+  border-top: 1px solid var(--ln);
+  color: var(--mu);
+  font: 400 14.5px/1.5 var(--mono);
+}
+.cmd-footer kbd {
+  font: inherit;
+}
+
+/* Shortcuts */
+.keys {
+  width: calc(100% - 24px);
+  max-width: 460px;
+  padding: 24px 26px;
+  border: 1px solid color-mix(in oklab, var(--fg) 34%, var(--bg));
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--fg);
+  font: 400 17px/1.5 var(--sans);
+}
+.keys::backdrop {
+  background: color-mix(in oklab, var(--bg) 78%, transparent);
+}
+.keys h2 {
+  font-size: 21px;
+}
+.keys li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--ln);
+}
+.keys li span:last-child {
+  color: var(--mu);
+  text-align: right;
+}
+.keys label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin: 10px 0;
+}
+.keys input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--ac);
+}
+.keys input:focus-visible {
+  outline: 2px solid var(--ac);
+  outline-offset: 4px;
+}
+
+/* Photo viewer */
+.mas button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: var(--su);
+  cursor: zoom-in;
+}
+.mas img {
+  height: auto;
+}
+.view {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 400 17px/1.5 var(--sans);
+}
+.view[open] {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+.view img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.view .bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 24px;
+  padding: 14px 24px;
+  border-top: 1px solid var(--ln);
+}
+.view .bar p {
+  flex: 1 1 240px;
+}
+
+/* Playground */
+.demo {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 330px;
+}
+.demo > canvas,
+.demo > .screen {
+  flex: 1;
+  width: 100%;
+  min-height: 170px;
+  margin-top: auto;
+  border: 1px solid var(--ln);
+  border-radius: 4px;
+  background: var(--su);
+}
+/* A fixed basis: otherwise the size of the canvas bitmap, which `canvas.ts` sets
+   from the size on screen, would feed back into the height. */
+.demo > canvas {
+  flex: 1 0 170px;
+}
+.demo > .screen {
+  display: grid;
+  place-content: center;
+  text-align: center;
+}
+.demo .time {
+  font: 500 38px/1.2 var(--mono);
+  color: var(--ac);
+}
+.demo .rates {
+  width: 100%;
+  padding: 12px 18px;
+  place-content: stretch;
+}
+.demo .rates li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 0;
+}
+.demo .rates li + li {
+  border-top: 1px solid var(--ln);
+}

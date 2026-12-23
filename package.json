@@ -1,5 +1,5 @@
 {
-  "name": "astro-erudite",
+  "name": "vanam-erudite",
   "type": "module",
   "version": "2.6.0",
   "description": "Free, open-source Astro portfolio template and theme for developers, with a blog, projects, photo gallery, and full-text search.",
@@ -26,7 +26,8 @@
     "preview": "astro preview",
     "astro": "astro",
     "format": "biome format --write .",
-    "format:check": "biome format ."
+    "format:check": "biome format .",
+    "check:seo": "node scripts/check-seo.mjs"
   },
   "overrides": {
     "@types/hast": "3.0.5"

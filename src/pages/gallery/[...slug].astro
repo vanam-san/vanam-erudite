@@ -1,10 +1,13 @@
 ---
 import GalleryGrid from "@/components/GalleryGrid.astro"
 import MetaPage from "@/components/MetaPage.astro"
+import More from "@/components/More.astro"
+import PageHeading from "@/components/PageHeading.astro"
+import Panel from "@/components/Panel.astro"
 import Layout from "@/layouts/Layout.astro"
-import { getGalleries } from "@/lib/content"
-import { formatDate } from "@/lib/utils"
-import { render } from "astro:content"
+import { getGalleries, getPhotos } from "@/lib/content"
+import { formatDate, tagHref } from "@/lib/utils"
+import { render, type CollectionEntry } from "astro:content"
 
 export async function getStaticPaths() {
   const galleries = await getGalleries()
@@ -14,73 +17,51 @@ export async function getStaticPaths() {
   }))
 }
 
-const { gallery } = Astro.props
-const { Content } = await render(gallery)
+type Props = { gallery: CollectionEntry<"gallery"> }
 
-const crumbs = [
-  { label: "Gallery", href: "/gallery" },
-  { label: gallery.data.title, href: `/gallery/${gallery.id}` },
-]
+const { gallery } = Astro.props
+const { title, seoTitle, description, date, tags } = gallery.data
+const { Content } = await render(gallery)
+const photos = getPhotos(gallery)
 ---
 
-<Layout crumbs={crumbs}>
+<Layout
+  crumbs={[
+    { label: "Gallery", href: "/gallery/" },
+    { label: title, href: `/gallery/${gallery.id}/` },
+  ]}
+>
   <MetaPage
     slot="head"
-    title={gallery.data.title}
-    description={gallery.data.description}
+    type="ImageGallery"
+    title={seoTitle ?? title}
+    description={description}
+    schema={{ datePublished: date.toISOString() }}
   />
-  <article>
-    <header>
-      <h1>{gallery.data.title}</h1>
-      <post-meta>
-        <time datetime={gallery.data.date.toISOString()}>
-          {formatDate(gallery.data.date)}
-        </time>
-        <post-count>
-          {gallery.data.photos.length}
-          photo{gallery.data.photos.length === 1 ? "" : "s"}
-        </post-count>
-      </post-meta>
-      <p>{gallery.data.description}</p>
-    </header>
-    <GalleryGrid photos={gallery.data.photos} title={gallery.data.title} />
-    <prose-content>
-      <Content />
-    </prose-content>
-  </article>
+  <PageHeading model="lens" title={title} description={description}>
+    <p class="mo" style="margin-top:14px">
+      <time datetime={date.toISOString()}>{formatDate(date)}</time>
+    </p>
+  </PageHeading>
+  <Panel title="Photographs">
+    <More slot="more" href="/gallery/">All galleries</More>
+    <GalleryGrid photos={photos} />
+    <div class="prose note"><Content /></div>
+  </Panel>
+  {tags && tags.length > 0 && (
+    <Panel title="Filed under">
+      <div class="tg">
+        {tags.map((tag) => (
+          <a href={tagHref(tag)}>{tag}</a>
+        ))}
+      </div>
+    </Panel>
+  )}
 </Layout>
 
 <style>
-  header {
-    margin-block-end: var(--space-m);
-
-    h1 {
-      font-size: var(--step-3);
-      line-height: calc(var(--leading-offset) + 1em);
-      font-weight: var(--font-weight-medium);
-    }
-
-    post-meta {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: var(--space-3xs);
-      margin-block-start: var(--space-3xs);
-      font-size: var(--step--1);
-      color: var(--muted-foreground);
-
-      post-count {
-        &::before {
-          content: "·";
-          margin-inline-end: var(--space-3xs);
-        }
-      }
-    }
-
-    > p {
-      margin-block-start: var(--space-2xs);
-      font-size: var(--step--1);
-      color: var(--muted-foreground);
-    }
+  .note {
+    color: var(--mu);
+    font-size: 17px;
   }
 </style>

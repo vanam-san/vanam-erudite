@@ -1,4 +1,5 @@
-import { SITE } from "@/consts"
+import { NAVIGATION, SITE } from "@/consts"
+import type { ImageMetadata } from "astro"
 import { getCollection, type CollectionEntry } from "astro:content"
 import { isSubpost } from "@/lib/utils"
 
@@ -25,27 +26,33 @@ export async function getGalleries(): Promise<CollectionEntry<"gallery">[]> {
   return galleries.sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
 }
 
-export function getGalleriesByYear(
-  galleries: CollectionEntry<"gallery">[],
-): Map<number, CollectionEntry<"gallery">[]> {
-  const grouped = new Map<number, CollectionEntry<"gallery">[]>()
-  for (const gallery of galleries) {
-    const year = gallery.data.date.getFullYear()
-    const group = grouped.get(year)
-    if (group) group.push(gallery)
-    else grouped.set(year, [gallery])
-  }
-  return new Map([...grouped].sort(([a], [b]) => b - a))
+export type Photo = { src: ImageMetadata; alt: string; caption?: string }
+
+/** Photos with their descriptions. Plain paths get a numbered fallback. */
+export function getPhotos({ data }: CollectionEntry<"gallery">): Photo[] {
+  return data.photos.map((photo, i) =>
+    "alt" in photo
+      ? photo
+      : {
+          src: photo,
+          alt: `${data.title}, photo ${i + 1} of ${data.photos.length}`,
+        },
+  )
 }
 
-export async function getRecentGalleries(
-  count: number,
-): Promise<CollectionEntry<"gallery">[]> {
-  const galleries = await getGalleries()
-  return galleries.slice(0, count)
+/** The cover, described by the matching photo in the gallery. */
+export function getCover(gallery: CollectionEntry<"gallery">): Photo {
+  const { cover, title } = gallery.data
+  // Compare the objects: reading `src.src` would publish the original file.
+  const photo = getPhotos(gallery).find(({ src }) => src === cover)
+  return photo ?? { src: cover, alt: `Cover photo of ${title}` }
 }
 
-export const pageTitle = (title: string) => `${title} | ${SITE.title}`
+/** Adds the site name while the result still fits in a search listing. */
+export const pageTitle = (title: string) => {
+  const full = `${title} | ${SITE.title}`
+  return full.length <= 60 ? full : title
+}
 
 export async function getPosts(): Promise<CollectionEntry<"blog">[]> {
   const posts = await getCollection("blog", ({ data }) => !data.draft)
@@ -69,8 +76,12 @@ export async function getSubposts(): Promise<
   return Map.groupBy(posts, (post) => post.id.split("/")[0])
 }
 
+/** Newest first. */
 export async function getProjects(): Promise<CollectionEntry<"projects">[]> {
-  return getCollection("projects", ({ data }) => !data.draft)
+  const projects = await getCollection("projects", ({ data }) => !data.draft)
+  const start = (project: CollectionEntry<"projects">) =>
+    project.data.startDate?.getTime() ?? 0
+  return projects.sort((a, b) => start(b) - start(a))
 }
 
 export type TagGroup = {
@@ -127,10 +138,10 @@ export async function getAllTags(): Promise<Map<string, TagGroup>> {
   )
 }
 
-/** @deprecated Use getAllTags instead */
-export async function getTags(): Promise<
-  Map<string, CollectionEntry<"blog">[]>
-> {
-  const allTags = await getAllTags()
-  return new Map([...allTags].map(([tag, group]) => [tag, group.blog]))
+/** Main navigation, without the gallery while there are no galleries. */
+export async function getNavigation() {
+  const galleries = await getGalleries()
+  return NAVIGATION.filter(
+    ({ href }) => href !== "/gallery/" || galleries.length > 0,
+  )
 }

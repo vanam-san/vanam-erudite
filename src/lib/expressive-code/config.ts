@@ -7,7 +7,10 @@ import {
 
 export const ecOptions: SatteriExpressiveCodeOptions = {
   themes: ["github-light", "github-dark"],
-  useDarkModeMediaQuery: true,
+  useDarkModeMediaQuery: false,
+  // Code sits on the palette surface, which is darker than the theme's own white.
+  // 7 to 1 on white keeps every light palette above 4.5 to 1.
+  minSyntaxHighlightingColorContrast: 7,
   themeCssSelector: (theme) => `[data-theme="${theme.type}"]`,
   plugins: [pluginCollapsibleSections(), pluginLineNumbers()],
   defaultProps: {
@@ -22,17 +25,17 @@ export const ecOptions: SatteriExpressiveCodeOptions = {
     },
   },
   styleOverrides: {
-    codeFontSize: "var(--step--1)",
-    codeFontFamily: "var(--font-mono)",
-    codeBackground: "color-mix(in oklab, var(--muted) 25%, transparent)",
-    borderColor: "var(--border)",
-    borderRadius: "0",
-    uiFontFamily: "var(--font-sans)",
+    codeFontSize: "14.5px",
+    codeFontFamily: "var(--mono)",
+    codeBackground: "var(--su)",
+    borderColor: "var(--ln)",
+    borderRadius: "4px",
+    uiFontFamily: "var(--sans)",
     lineNumbers: {
-      foreground: "var(--muted-foreground)",
+      foreground: "var(--mu)",
     },
     frames: {
-      editorActiveTabForeground: "var(--muted-foreground)",
+      editorActiveTabForeground: "var(--mu)",
       editorActiveTabBackground: "transparent",
       editorActiveTabIndicatorBottomColor: "transparent",
       editorActiveTabIndicatorTopColor: "transparent",
@@ -40,19 +43,19 @@ export const ecOptions: SatteriExpressiveCodeOptions = {
       editorTabBarBackground: "transparent",
       editorTabBarBorderBottomColor: "transparent",
       frameBoxShadowCssValue: "none",
-      terminalBackground: "color-mix(in oklab, var(--muted) 25%, transparent)",
+      terminalBackground: "var(--su)",
       terminalTitlebarBackground: "transparent",
       terminalTitlebarBorderBottomColor: "transparent",
-      terminalTitlebarForeground: "var(--muted-foreground)",
+      terminalTitlebarForeground: "var(--mu)",
     },
     textMarkers: {
       backgroundOpacity: "25%",
       borderOpacity: "25%",
       defaultChroma: "50",
-      lineMarkerLabelColor: "var(--foreground)",
+      lineMarkerLabelColor: "var(--fg)",
     },
     collapsibleSections: {
-      closedFontFamily: "var(--font-sans)",
+      closedFontFamily: "var(--sans)",
     },
   },
 }

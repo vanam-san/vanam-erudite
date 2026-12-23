@@ -1,74 +1,79 @@
 ---
 import MetaPage from "@/components/MetaPage.astro"
+import PageHeading from "@/components/PageHeading.astro"
+import TableOfContents from "@/components/TableOfContents.astro"
+import { CONTACT, GISCUS, UMAMI } from "@/consts"
 import Layout from "@/layouts/Layout.astro"
 ---
 
-<Layout crumbs={[{ label: "Legal", href: "/legal" }]} backdrop={false}>
+<Layout crumbs={[{ label: "Legal", href: "/legal/" }]}>
   <MetaPage
     slot="head"
-    title="Legal"
-    description="Legal information, privacy policy, and terms of use."
+    title="Legal: Privacy Policy and Terms"
+    description="The privacy policy, distribution rights, and terms for this website: what is stored in your browser and when an outside service is contacted."
   />
-  <div class="page-header">
-    <h1 class="page-title">Legal</h1>
-    <p class="page-description">
-      Legal information regarding the use of this website.
-    </p>
-  </div>
-
-  <nav class="legal-jump" aria-label="On this page">
-    <ol>
-      <li><a href="#privacy-policy">Privacy Policy</a></li>
-      <li><a href="#distribution-rights">Distribution Rights</a></li>
-      <li><a href="#terms-and-conditions">Terms and Conditions</a></li>
-    </ol>
-  </nav>
-
-  <section class="legal-section" aria-labelledby="privacy-policy">
-    <h2 class="legal-section-title" id="privacy-policy">Privacy Policy</h2>
-    <prose-content>
-      <p><strong>Effective Date:</strong> June 26, 2026</p>
+  <PageHeading
+    model="guard"
+    title="Legal"
+    description="Legal information regarding the use of this website."
+  />
+  <TableOfContents
+    items={[
+      { id: "privacy-policy", label: "Privacy Policy" },
+      { id: "distribution-rights", label: "Distribution Rights" },
+      { id: "terms-and-conditions", label: "Terms and Conditions" },
+    ]}
+  />
+  <div class="t txt">
+    <article class="prose">
+      <h2 id="privacy-policy">Privacy Policy</h2>
+      <p><strong>Effective Date:</strong> December 23, 2026</p>
       <p>
         Your privacy is important. This website is designed to respect your
         privacy:
       </p>
       <ul>
         <li>No personal data is collected by this site.</li>
+        {UMAMI.websiteId && (
+          <li>
+            Web analytics are performed using <strong>Umami</strong>, a
+            cookieless analytics tool. Any data collected (e.g., page views,
+            referrers, browser info) is anonymous and cannot identify individual
+            users.
+          </li>
+        )}
+        {GISCUS.repo && (
+          <li>
+            <strong>Comments:</strong> Comments under posts load from{" "}
+            <a href="https://giscus.app/">Giscus</a>, which stores them in
+            GitHub Discussions. Both services see your IP address when you open
+            a post.
+          </li>
+        )}
         <li>
-          Web analytics are performed using <strong>Umami</strong>, a cookieless
-          analytics tool. Any data collected (e.g., page views, referrers,
-          browser info) is anonymous and cannot identify individual users.
+          <strong>Palette:</strong>
+          The palette you pick is saved in your browser's local storage. It is
+          never sent to a server.
         </li>
         <li>
-          <strong>Theme preference:</strong> The theme picker saves your selected
-          palette in your browser's local storage.
-        </li>
-        <li>
-          <strong>Weather:</strong> When the homepage loads with JavaScript
-          enabled, your browser requests current conditions from
-          <a href="https://github.com/chubin/wttr.in#usage">wttr.in</a>.
-          The service uses your IP address to estimate a location. The widget
-          shows the location reported by the service and uses your browser's
-          time zone separately for the local clock.
+          <strong>Exchange rates:</strong>
+          The currency card in the playground requests rates from
+          <a href="https://frankfurter.dev/">Frankfurter</a>
+          only when you press its button. That service then sees your IP
+          address.
         </li>
         <li>
           <strong>Contact:</strong>
           If you have questions about privacy, you can reach us at
-          <a href="mailto:your@email.com">your@email.com</a>.
+          <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>.
         </li>
       </ul>
       <p>
         By using this website, you agree to the practices described in this
         Privacy Policy.
       </p>
-    </prose-content>
-  </section>
 
-  <section class="legal-section" aria-labelledby="distribution-rights">
-    <h2 class="legal-section-title" id="distribution-rights">
-      Distribution Rights
-    </h2>
-    <prose-content>
+      <h2 id="distribution-rights">Distribution Rights</h2>
       <p>
         All content on this website, including text, images, and code snippets,
         is authored by the website owner unless otherwise noted.
@@ -80,17 +85,11 @@ import Layout from "@/layouts/Layout.astro"
         </li>
         <li>
           For questions regarding content use, contact the website owner at
-          <a href="mailto:your@email.com">your@email.com</a>.
+          <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>.
         </li>
       </ul>
-    </prose-content>
-  </section>
 
-  <section class="legal-section" aria-labelledby="terms-and-conditions">
-    <h2 class="legal-section-title" id="terms-and-conditions">
-      Terms and Conditions
-    </h2>
-    <prose-content>
+      <h2 id="terms-and-conditions">Terms and Conditions</h2>
       <p>
         By accessing or using this website, you agree to the following terms:
       </p>
@@ -130,15 +129,15 @@ import Layout from "@/layouts/Layout.astro"
 
       <h3>Governing Law</h3>
       <p>
-        These terms are governed by the laws of India. Any disputes arising from
-        the use of this website shall be subject to the exclusive jurisdiction
-        of the courts in India.
+        These terms are governed by the laws of [your jurisdiction]. Any
+        disputes arising from the use of this website shall be subject to the
+        exclusive jurisdiction of its courts.
       </p>
 
       <p>
         <strong>Contact:</strong>
         For questions regarding these legal statements, please reach out at
-        <a href="mailto:your@email.com">your@email.com</a>.
+        <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>.
       </p>
       <p>
         <em>
@@ -146,62 +145,6 @@ import Layout from "@/layouts/Layout.astro"
           assistance of large language models (LLMs).
         </em>
       </p>
-    </prose-content>
-  </section>
+    </article>
+  </div>
 </Layout>
-
-<style>
-  .legal-jump ol {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2xs);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    counter-reset: legal;
-
-    li {
-      counter-increment: legal;
-    }
-
-    a {
-      display: inline-flex;
-      gap: 0.5em;
-      padding: var(--space-3xs) var(--space-xs);
-      font-family: var(--font-mono);
-      font-size: var(--step--1);
-      color: var(--muted-foreground);
-      text-decoration: none;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-full);
-
-      &::before {
-        content: counter(legal, decimal-leading-zero);
-        color: var(--primary);
-      }
-
-      &:hover {
-        color: var(--foreground);
-        border-color: color-mix(in oklab, var(--primary) 40%, var(--border));
-      }
-    }
-  }
-
-  .legal-section {
-    max-inline-size: var(--measure);
-    scroll-margin-block-start: var(--space-l);
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-s);
-    margin-block-start: var(--space-l);
-    padding-block-start: var(--space-s);
-    border-block-start: 1px solid var(--border);
-  }
-
-  .legal-section-title {
-    font-family: var(--font-display);
-    font-size: var(--step-2);
-    letter-spacing: -0.035em;
-    line-height: 1.1;
-  }
-</style>

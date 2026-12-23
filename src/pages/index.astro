@@ -1,600 +1,223 @@
 ---
-import { getCollection } from "astro:content"
-import BlogCard from "@/components/BlogCard.astro"
-import GalleryCard from "@/components/GalleryCard.astro"
+import ContactStrip from "@/components/ContactStrip.astro"
+import GalleryPanel from "@/components/GalleryPanel.astro"
 import MetaPage from "@/components/MetaPage.astro"
-import ProjectCard from "@/components/ProjectCard.astro"
-import { HERO, SITE, TEMPLATE } from "@/consts"
+import More from "@/components/More.astro"
+import Pause from "@/components/Pause.astro"
+import PostRows from "@/components/PostRows.astro"
+import ProjectPanel from "@/components/ProjectPanel.astro"
+import { FIGURES, HERO, SITE, TEMPLATE } from "@/consts"
 import Layout from "@/layouts/Layout.astro"
-import { getPosts, getRecentGalleries } from "@/lib/content"
+import { getGalleries, getPosts, getProjects } from "@/lib/content"
+import { jsonLd } from "@/lib/utils"
 
-const [posts, galleries, projects] = await Promise.all([
+const [posts, allGalleries, allProjects] = await Promise.all([
   getPosts(),
-  getRecentGalleries(3),
-  getCollection("projects", ({ data }) => !data.draft),
+  getGalleries(),
+  getProjects(),
 ])
+const latest = posts.slice(0, 6)
+const projects = allProjects.slice(0, 3)
+const galleries = allGalleries.slice(0, 3)
 
-const latestPosts = posts.slice(0, 6)
-const selectedProjects = projects
-  .sort(
-    (a, b) =>
-      (b.data.startDate?.getTime() ?? 0) - (a.data.startDate?.getTime() ?? 0),
-  )
-  .slice(0, 3)
-
-const FEATURES = [
-  "Markdown blog",
-  "Projects",
-  "Photo gallery",
-  "Full-text search",
-  "8 color themes",
+// Fewer items take wider panels, so every row stays full.
+const figureSpan = ["", "c12", "c6", "c4", "c3"][FIGURES.length] ?? "c3"
+const projectSpan = ["", "c12", "c6", "c4"][projects.length]
+const gallerySpans = [[], ["c12"], ["c6", "c6"], ["c6", "c3", "c3"]][
+  galleries.length
 ]
 
-const homepageUrl = new URL("/", Astro.site ?? Astro.url).href
-const templateSchema = JSON.stringify({
-  "@context": "https://schema.org",
+const INCLUDED = [
+  ["Blog", "Markdown posts and series", "with math and callouts"],
+  ["Search", "Full-text search", "built with Pagefind"],
+  [
+    "Gallery",
+    "Photo collections",
+    `${allGalleries.length} sample ${allGalleries.length === 1 ? "set" : "sets"}`,
+  ],
+  ["Feeds", "RSS, sitemap and llms.txt", "generated on build"],
+]
+
+const home = new URL("/", Astro.site ?? Astro.url).href
+const description = TEMPLATE.showcase ? TEMPLATE.description : HERO.bio
+const schema = jsonLd({
   "@graph": [
     {
       "@type": "WebSite",
-      "@id": `${homepageUrl}#website`,
-      url: homepageUrl,
+      "@id": `${home}#website`,
+      url: home,
       name: SITE.title,
-      description: TEMPLATE.description,
+      description,
       inLanguage: SITE.locale,
-      about: { "@id": `${homepageUrl}#template` },
+      ...(TEMPLATE.showcase && { about: { "@id": `${home}#template` } }),
     },
-    {
-      "@type": "SoftwareSourceCode",
-      "@id": `${homepageUrl}#template`,
-      name: TEMPLATE.title,
-      alternateName: SITE.title,
-      url: homepageUrl,
-      description: TEMPLATE.description,
-      keywords: TEMPLATE.keywords.join(", "),
-      codeRepository: TEMPLATE.repository,
-      license: "https://opensource.org/license/mit",
-      isAccessibleForFree: true,
-      programmingLanguage: ["Astro", "TypeScript"],
-      runtimePlatform: "Astro",
-    },
+    TEMPLATE.showcase
+      ? {
+          "@type": "SoftwareSourceCode",
+          "@id": `${home}#template`,
+          name: TEMPLATE.title,
+          alternateName: SITE.title,
+          url: home,
+          description: TEMPLATE.description,
+          keywords: TEMPLATE.keywords.join(", "),
+          codeRepository: TEMPLATE.repository,
+          license: "https://opensource.org/license/mit",
+          isAccessibleForFree: true,
+          programmingLanguage: ["Astro", "TypeScript"],
+          runtimePlatform: "Astro",
+        }
+      : { "@type": "Person", name: HERO.name, jobTitle: HERO.title, url: home },
   ],
-}).replace(/</g, "\\u003c")
+})
 ---
 
 <Layout>
   <Fragment slot="head">
     <MetaPage
-      title={TEMPLATE.showcase ? TEMPLATE.title : undefined}
-      description={TEMPLATE.showcase ? TEMPLATE.description : undefined}
+      title={TEMPLATE.showcase ? TEMPLATE.title : `${HERO.name}, ${HERO.title}`}
+      description={description}
+      type={false}
     />
-    {TEMPLATE.showcase && (
-      <script type="application/ld+json" set:html={templateSchema} />
-    )}
+    <script type="application/ld+json" set:html={schema} />
   </Fragment>
 
-  <div class="home">
+  <section class="t c8 intro">
     {TEMPLATE.showcase ? (
       <>
-        <header class="hero hero-template">
-          <p class="metadata">Free, MIT-licensed Astro theme</p>
-          <h1 class="hero-name hero-title">{TEMPLATE.title}</h1>
-          <p class="hero-bio">
-            Build a developer portfolio website, personal blog, or project
-            showcase with this free, MIT-licensed Astro theme. The starter
-            template includes Markdown posts, a photo gallery, full-text search,
-            and eight color themes.
+        <div>
+          <h1>
+            Astro Portfolio Template <em>for Developers</em>
+          </h1>
+          <p>
+            Build a <strong>developer portfolio website</strong>,{" "}
+            <strong>personal blog</strong>, or <strong>project showcase</strong>{" "}
+            with this free, MIT-licensed Astro theme.
           </p>
-          <div class="hero-links">
-            <a href={TEMPLATE.repository}>
-              Get the template <span aria-hidden="true">↗</span>
-            </a>
-            <a href="/blog/setup-guide/">
-              Read the setup guide <span aria-hidden="true">→</span>
-            </a>
-          </div>
-          <ul class="feature-chips" aria-label="Included features">
-            {FEATURES.map((feature) => (
-              <li>{feature}</li>
-            ))}
-          </ul>
-        </header>
-
-        <section class="identity" aria-label="About the author">
-          <img
-            src="/static/avatar.svg"
-            alt=""
-            width="56"
-            height="56"
-            class="identity-avatar"
-          />
-          <div>
-            <p class="identity-name">
-              {HERO.name} <span class="metadata">· {HERO.title}</span>
-            </p>
-            <p class="identity-bio">{HERO.bio}</p>
-          </div>
-          <a href="/about" class="identity-link">
-            About me <span aria-hidden="true">→</span>
+        </div>
+        <div class="btns">
+          <a
+            class="b p"
+            href={TEMPLATE.repository}
+            target="_blank"
+            rel="noopener"
+          >
+            Get the template
           </a>
-        </section>
+          <a class="b" href="/blog/setup-guide/">
+            Read the setup guide
+          </a>
+        </div>
       </>
     ) : (
-      <header class="hero">
-        <div class="hero-copy">
-          <p class="metadata">{HERO.title}</p>
-          <h1 class="hero-name">{HERO.name}</h1>
-          <p class="hero-bio">{HERO.bio}</p>
-          <div class="hero-links">
-            <a href="/about">
-              About me <span aria-hidden="true">→</span>
-            </a>
-            <a href="/projects">
-              View projects <span aria-hidden="true">→</span>
-            </a>
-          </div>
-        </div>
-        <img
-          src="/static/avatar.svg"
-          alt=""
-          width="240"
-          height="240"
-          class="portrait"
-        />
-      </header>
-    )}
-
-    {latestPosts.length > 0 && (
-      <section class="editorial-section" aria-labelledby="home-writing">
-        <header class="section-heading">
-          <h2 id="home-writing">Latest writing</h2>
-          <a href="/blog" aria-label="Browse all writing">
-            Browse all <span aria-hidden="true">→</span>
-          </a>
-        </header>
-        <ul class="card-grid">
-          {latestPosts.map((post, i) => (
-            <BlogCard post={post} index={i} />
-          ))}
-        </ul>
-      </section>
-    )}
-
-    {selectedProjects.length > 0 && (
-      <section class="editorial-section" aria-labelledby="home-projects">
-        <header class="section-heading">
-          <h2 id="home-projects">Selected projects</h2>
-          <a href="/projects" aria-label="Browse all projects">
-            Browse all <span aria-hidden="true">→</span>
-          </a>
-        </header>
-        <ul class="card-grid">
-          {selectedProjects.map((project, i) => (
-            <ProjectCard project={project} index={i} />
-          ))}
-        </ul>
-      </section>
-    )}
-
-    {galleries.length > 0 && (
-      <section class="editorial-section" aria-labelledby="home-photography">
-        <header class="section-heading">
-          <h2 id="home-photography">Photography</h2>
-          <a href="/gallery" aria-label="Browse all photography">
-            Browse all <span aria-hidden="true">→</span>
-          </a>
-        </header>
-        <ul class="card-grid">
-          {galleries.map((gallery, i) => (
-            <GalleryCard gallery={gallery} index={i} />
-          ))}
-        </ul>
-      </section>
-    )}
-
-    <!-- LOCAL / WEATHER -->
-    <section
-      class="bento-tile bento-weather"
-      aria-label="Local time and weather"
-    >
-      <header class="bento-tile-header">
+      <>
         <div>
-          <h2 class="bento-tile-title">
-            <span
-              class="bento-weather-icon"
-              id="weather-icon"
-              aria-hidden="true"
-            ></span>
-            Here &amp; now
-          </h2>
+          <h1>
+            {HERO.name}, <em>{HERO.title}</em>
+          </h1>
+          <p>{HERO.bio}</p>
         </div>
-        <span class="bento-weather-temp" id="weather-temp">--°C</span>
-      </header>
-      <p class="metadata" id="weather-status" role="status">
-        Weather updates require JavaScript.
-      </p>
-      <div class="bento-weather-rows">
-        <div class="bento-weather-row">
-          <span class="bento-weather-item"
-            ><span class="bento-weather-label">Time</span>
-            <span class="bento-weather-value" id="split-time">--:--</span></span
-          >
-          <span class="bento-weather-item"
-            ><span class="bento-weather-label">Date</span>
-            <span class="bento-weather-value" id="split-date">---</span></span
-          >
-          <span class="bento-weather-item"
-            ><span class="bento-weather-label">Feels</span>
-            <span class="bento-weather-value" id="weather-feels"
-              >--°C</span
-            ></span
-          >
-          <span class="bento-weather-item"
-            ><span class="bento-weather-label">Wind</span>
-            <span class="bento-weather-value" id="weather-wind">--</span></span
-          >
+        <div class="btns">
+          <a class="b p" href="/projects/">
+            View projects
+          </a>
+          <a class="b" href="/contact/">
+            Get in touch
+          </a>
         </div>
-        <div class="bento-weather-row">
-          <span class="bento-weather-item"
-            ><span class="bento-weather-label">Humidity</span>
-            <span class="bento-weather-value" id="weather-humidity"
-              >--%</span
-            ></span
-          >
-          <span class="bento-weather-item"
-            ><span class="bento-weather-label">Rise</span>
-            <span class="bento-weather-value" id="weather-rise">--</span></span
-          >
-          <span class="bento-weather-item"
-            ><span class="bento-weather-label">Set</span>
-            <span class="bento-weather-value" id="weather-set">--</span></span
-          >
-          <span class="bento-weather-item"
-            ><span class="bento-weather-label">TZ</span>
-            <span class="bento-weather-value" id="split-tz">UTC</span></span
-          >
-        </div>
-      </div>
-    </section>
+      </>
+    )}
+  </section>
+  <h2 class="vh">Overview</h2>
+  <a class="t c4 pic me ava" style="min-height:430px" href="/about/">
+    <img
+      class="pt"
+      src={HERO.portrait}
+      alt={HERO.portraitAlt}
+      width="96"
+      height="96"
+    >
+    <div class="ca2">
+      <h3>About me</h3>
+      <span class="mo">{HERO.name}, {HERO.title}</span>
+    </div>
+  </a>
+
+  {FIGURES.slice(0, 4).map(({ value, unit, label }) => (
+    <div class:list={["t n", figureSpan]}>
+      <b>
+        {value}
+        {unit && <s set:text={unit} />}
+      </b>
+      <span class="lb">{label}</span>
+    </div>
+  ))}
+
+  {projects.length > 0 && <h2 class="vh">Projects</h2>}
+  {projects.map((project) => (
+    <ProjectPanel project={project} span={projectSpan} />
+  ))}
+
+  <section class="t c8">
+    <div class="sh">
+      <h2>Latest writing</h2>
+      <More href="/blog/">All writing</More>
+    </div>
+    {latest.length > 0 ? (
+      <PostRows posts={latest} />
+    ) : (
+      <p class="mut">No posts yet.</p>
+    )}
+  </section>
+  <div class="t c4 ob stage" data-pagefind-ignore>
+    <i class="rg anim spin" aria-hidden="true"></i>
+    <Pause />
   </div>
+
+  {TEMPLATE.showcase && (
+    <>
+      <section class="t c5 col tight">
+        <p class="say">
+          A minimal, <em>opinionated</em> blogging template.
+        </p>
+        <p class="mut">
+          Out of the box it gives you a blog, projects, an about page, and a
+          photo gallery. A separate post covers everything added on top of that
+          foundation.
+        </p>
+        <More href="/blog/customizing-erudite/">What was added</More>
+      </section>
+      <section class="t c7 tight">
+        <div class="sh">
+          <h2>What's included</h2>
+          <More href="/blog/setup-guide/">Setup guide</More>
+        </div>
+        <table class="prod">
+          <thead>
+            <tr>
+              <th scope="col">Area</th>
+              <th scope="col">Feature</th>
+              <th scope="col">Detail</th>
+            </tr>
+          </thead>
+          <tbody>
+            {INCLUDED.map(([area, feature, detail]) => (
+              <tr>
+                <td>{area}</td>
+                <td>{feature}</td>
+                <td>
+                  <span>{detail}</span>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+    </>
+  )}
+
+  {galleries.length > 0 && <h2 class="vh">Photo gallery</h2>}
+  {galleries.map((gallery, i) => (
+    <GalleryPanel gallery={gallery} span={gallerySpans[i]} height={340} />
+  ))}
+  <ContactStrip />
 </Layout>
-
-<style>
-  .home {
-    display: grid;
-    gap: var(--space-xl-2xl);
-  }
-
-  .home .bento-weather {
-    grid-area: auto;
-  }
-
-  #weather-status {
-    margin-block: 0 var(--space-2xs);
-  }
-
-  .hero {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) clamp(10rem, 24vw, 17rem);
-    align-items: center;
-    gap: var(--space-l-xl);
-    min-height: 24rem;
-    padding-block: var(--space-l-xl);
-  }
-
-  .hero-name {
-    margin-block: var(--space-2xs) var(--space-s);
-    font-family: var(--font-display);
-    font-size: clamp(3rem, 8vw, 7.5rem);
-    line-height: 0.94;
-    letter-spacing: -0.065em;
-    overflow-wrap: anywhere;
-  }
-
-  .hero-bio {
-    max-width: 42ch;
-    color: var(--muted-foreground);
-    font-size: var(--step-1);
-  }
-
-  .hero-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2xs) var(--space-s);
-    margin-block-start: var(--space-m);
-  }
-
-  .hero-links a,
-  .section-heading a {
-    color: var(--foreground);
-    font-family: var(--font-mono);
-    font-size: var(--step--1);
-    text-underline-offset: 0.25em;
-  }
-
-  .hero-links a:first-child {
-    padding: var(--space-2xs) var(--space-s);
-    color: var(--foreground);
-    background: var(--background);
-    border: 1px solid var(--primary);
-    text-decoration: none;
-  }
-
-  .hero-links a:first-child:hover {
-    text-decoration: underline;
-  }
-
-  .hero-links a + a {
-    align-self: center;
-  }
-
-  .portrait {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 1;
-    object-fit: cover;
-    background: var(--muted);
-    border: 1px solid var(--border);
-  }
-
-  .editorial-section {
-    border-block-start: 1px solid var(--border);
-  }
-
-  .section-heading {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: var(--space-2xs) var(--space-s);
-    padding-block: var(--space-s);
-  }
-
-  .section-heading :is(h1, h2),
-  .feature h3 {
-    margin: 0;
-    font-family: var(--font-display);
-    line-height: 1.1;
-    letter-spacing: -0.035em;
-  }
-
-  .section-heading :is(h1, h2) {
-    font-size: var(--step-3);
-  }
-
-  .section-heading a:hover {
-    color: var(--primary);
-  }
-
-  .metadata {
-    color: var(--muted-foreground);
-    font-family: var(--font-mono);
-    font-size: var(--step--1);
-  }
-
-  /* Template showcase hero: the H1 leads the page. */
-  .hero-template {
-    display: block;
-    min-height: auto;
-    padding-block: var(--space-xl) var(--space-m);
-  }
-
-  .hero-title {
-    max-inline-size: 16ch;
-    font-size: clamp(2.5rem, 6.5vw, 5rem);
-    line-height: 1;
-    letter-spacing: -0.05em;
-  }
-
-  .hero-template .hero-bio {
-    max-width: 60ch;
-  }
-
-  .feature-chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2xs);
-    margin: var(--space-m) 0 0;
-    padding: 0;
-    list-style: none;
-
-    li {
-      padding: var(--space-3xs) var(--space-xs);
-      font-family: var(--font-mono);
-      font-size: var(--step--2);
-      color: var(--muted-foreground);
-      background: color-mix(in oklab, var(--primary) 8%, transparent);
-      border: 1px solid color-mix(in oklab, var(--primary) 30%, var(--border));
-      border-radius: var(--radius-full);
-    }
-  }
-
-  .identity {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    align-items: center;
-    gap: var(--space-s);
-    padding: var(--space-s);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-
-    p {
-      margin: 0;
-    }
-  }
-
-  .identity-avatar {
-    inline-size: 3.5rem;
-    block-size: 3.5rem;
-    background: var(--muted);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-full);
-  }
-
-  .identity-name {
-    font-family: var(--font-display);
-    font-weight: var(--font-weight-medium);
-
-    .metadata {
-      font-family: var(--font-mono);
-      font-weight: 400;
-    }
-  }
-
-  .identity-bio {
-    font-size: var(--step--1);
-    color: var(--muted-foreground);
-  }
-
-  .identity-link {
-    font-family: var(--font-mono);
-    font-size: var(--step--1);
-    color: var(--foreground);
-    white-space: nowrap;
-  }
-
-  @media (width < 42rem) {
-    .hero {
-      grid-template-columns: 1fr;
-      min-height: auto;
-    }
-
-    .portrait {
-      grid-row: 1;
-      max-width: 10rem;
-    }
-
-    .identity {
-      grid-template-columns: auto minmax(0, 1fr);
-
-      .identity-link {
-        grid-column: 1 / -1;
-      }
-    }
-  }
-</style>
-
-<script>
-  function updateTime() {
-    const now = new Date()
-
-    const timeEl = document.getElementById("split-time")
-    if (timeEl) {
-      timeEl.textContent = now.toLocaleTimeString("en-US", {
-        hour: "2-digit",
-        minute: "2-digit",
-        hour12: true,
-      })
-    }
-
-    const dateEl = document.getElementById("split-date")
-    if (dateEl) {
-      dateEl.textContent = now.toLocaleDateString("en-US", {
-        weekday: "short",
-        month: "short",
-        day: "numeric",
-      })
-    }
-
-    const tzEl = document.getElementById("split-tz")
-    if (tzEl) {
-      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone
-      const offset = now.getTimezoneOffset()
-      const offsetHours = Math.floor(Math.abs(offset) / 60)
-      const offsetMinutes = Math.abs(offset) % 60
-      const offsetSign = offset <= 0 ? "+" : "-"
-      const short = tz.split("/").pop()?.replace(/_/g, " ") ?? tz
-      tzEl.textContent = `${short} UTC${offsetSign}${offsetHours}:${offsetMinutes.toString().padStart(2, "0")}`
-      tzEl.title = tz
-    }
-  }
-
-  function setText(id: string, value: string) {
-    const el = document.getElementById(id)
-    if (el) el.textContent = value
-  }
-
-  function formatReading(value: unknown, unit: string) {
-    if (
-      typeof value === "number" ||
-      (typeof value === "string" && value.trim())
-    ) {
-      const reading = Number(value)
-      if (Number.isFinite(reading)) return `${reading}${unit}`
-    }
-
-    return "—"
-  }
-
-  async function fetchWeather() {
-    setText("weather-status", "Loading weather…")
-    const controller = new AbortController()
-    const timeout = setTimeout(() => controller.abort(), 8000)
-    try {
-      const res = await fetch("https://wttr.in/?format=j1", {
-        signal: controller.signal,
-      })
-      if (!res.ok) throw new Error(`Weather request failed (${res.status})`)
-
-      const data = await res.json()
-      const current = data?.current_condition?.[0]
-      const astronomy = data.weather?.[0]?.astronomy?.[0]
-
-      const temp = formatReading(current?.temp_C, "°C")
-      if (temp === "—")
-        throw new Error("Weather response is missing the temperature")
-
-      const desc = current.weatherDesc?.[0]?.value
-      const city = data.nearest_area?.[0]?.areaName?.[0]?.value
-      const code = String(current.weatherCode)
-
-      let icon = ""
-      if (code === "113") icon = "\\|/ (o) /|\\"
-      else if (code === "116") icon = "(o) (_)~"
-      else if (code === "119" || code === "122") icon = "(_)~(_)"
-      else if (
-        ["176", "263", "266", "293", "296", "299", "353", "356"].includes(code)
-      )
-        icon = "(_) ///"
-      else if (["200", "386", "389", "392", "395"].includes(code))
-        icon = "(_) /Z/"
-      else if (
-        [
-          "227",
-          "230",
-          "320",
-          "326",
-          "329",
-          "332",
-          "338",
-          "368",
-          "371",
-        ].includes(code)
-      )
-        icon = "(_) *.*"
-      else if (["248", "260"].includes(code)) icon = "~ === ~"
-
-      setText("weather-temp", temp)
-      setText("weather-icon", icon)
-      setText("weather-feels", formatReading(current.FeelsLikeC, "°C"))
-      setText("weather-wind", formatReading(current.windspeedKmph, " km/h"))
-      setText("weather-humidity", formatReading(current.humidity, "%"))
-      setText("weather-rise", astronomy?.sunrise || "—")
-      setText("weather-set", astronomy?.sunset || "—")
-      const summary = [city, desc].filter(
-        (value) => typeof value === "string" && value.trim(),
-      )
-      setText("weather-status", summary.join(" · ") || "Current conditions")
-    } catch {
-      setText(
-        "weather-status",
-        "Weather unavailable. Local time is shown below.",
-      )
-    } finally {
-      clearTimeout(timeout)
-    }
-  }
-
-  updateTime()
-  setInterval(updateTime, 1000)
-  fetchWeather()
-</script>

@@ -1,53 +1,33 @@
 ---
+import ContactStrip from "@/components/ContactStrip.astro"
 import MetaPage from "@/components/MetaPage.astro"
-import ProjectCard from "@/components/ProjectCard.astro"
+import PageHeading from "@/components/PageHeading.astro"
+import ProjectPanel from "@/components/ProjectPanel.astro"
+import { TEMPLATE } from "@/consts"
 import Layout from "@/layouts/Layout.astro"
-import { getCollection } from "astro:content"
+import { getProjects } from "@/lib/content"
 
-const projects = (
-  await getCollection("projects", ({ data }) => !data.draft)
-).sort(
-  (a, b) =>
-    (b.data.startDate?.getTime() ?? 0) - (a.data.startDate?.getTime() ?? 0),
-)
-
-function getProjectsByYear(
-  projects: Awaited<ReturnType<typeof getCollection<"projects">>>,
-) {
-  const grouped = new Map<number, typeof projects>()
-  for (const project of projects) {
-    const year = project.data.startDate?.getFullYear() ?? 0
-    const group = grouped.get(year)
-    if (group) group.push(project)
-    else grouped.set(year, [project])
-  }
-  return new Map([...grouped].sort(([a], [b]) => b - a))
-}
-
-const projectsByYear = getProjectsByYear(projects)
+const projects = await getProjects()
+// The newest project takes a full row when the count is odd.
+const odd = projects.length % 2 === 1
 ---
 
-<Layout crumbs={[{ label: "Projects", href: "/projects" }]}>
-  <MetaPage slot="head" title="Projects" description="Browse software projects, source repositories, and the tools behind them." />
-
-  <div class="page-header">
-    <h1 class="page-title">Projects</h1>
-    <p class="page-description">
-      A selection of open source and personal projects I've built or contributed
-      to.
-    </p>
-  </div>
-
-  <div class="listing-groups">
-    {[...projectsByYear.entries()].map(([year, yearProjects]) => (
-      <section>
-        <h2 class="listing-heading">{year === 0 ? "Undated" : year}</h2>
-        <ul class="card-grid">
-          {yearProjects.map((project, i) => (
-            <ProjectCard project={project} index={i} />
-          ))}
-        </ul>
-      </section>
-    ))}
-  </div>
+<Layout crumbs={[{ label: "Projects", href: "/projects/" }]}>
+  <MetaPage
+    slot="head"
+    type="CollectionPage"
+    title={TEMPLATE.showcase ? "Developer Portfolio Projects" : "Projects"}
+    description={TEMPLATE.showcase
+      ? "Browse example software projects laid out as portfolio case studies, each with its dates, results, tools, and a link to the source."
+      : "Open source and personal projects I have built or contributed to, each with its dates, results, tools, and a link to see more."}
+  />
+  <PageHeading
+    title="Projects"
+    description="A selection of open source and personal projects I've built or contributed to."
+  />
+  <h2 class="vh">All projects</h2>
+  {projects.map((project, i) => (
+    <ProjectPanel project={project} span={odd && i === 0 ? "c12" : "c6"} />
+  ))}
+  <ContactStrip />
 </Layout>

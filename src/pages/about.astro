@@ -1,103 +1,154 @@
 ---
 import MetaPage from "@/components/MetaPage.astro"
+import PageHeading from "@/components/PageHeading.astro"
+import Panel from "@/components/Panel.astro"
+import { HERO, TEMPLATE } from "@/consts"
 import Layout from "@/layouts/Layout.astro"
-import { HERO } from "@/consts"
 ---
 
-<Layout crumbs={[{ label: "About", href: "/about" }]}>
+<Layout crumbs={[{ label: "About", href: "/about/" }]}>
   <MetaPage
     slot="head"
-    title="About"
-    description={`About ${HERO.name}: ${HERO.bio}`}
+    type="AboutPage"
+    title={TEMPLATE.showcase
+      ? "About This Astro Portfolio Template"
+      : `About ${HERO.name}`}
+    description={TEMPLATE.showcase
+      ? "What the template is built with, how it handles privacy, and how its search works, with a ready-made About page to make your own."
+      : `About ${HERO.name}: ${HERO.bio}`}
   />
-  <div class="page-header about-header">
+  <PageHeading
+    model="gimbal"
+    title="About Me"
+    description={`Hi, I'm ${HERO.name}. This is the place for a short introduction: what you do, who you do it for, and what you care about in your work.`}
+  >
+    <div class="btns" style="margin-top:24px">
+      <a class="b p" href="/projects/">View projects</a>
+      <a class="b" href="/contact/">Get in touch</a>
+    </div>
+  </PageHeading>
+
+  <Panel title="My story" span="c8">
+    <div class="prose full">
+      <p>
+        Use this panel for the longer version: how you started, what changed
+        your mind along the way, and what you are learning now. Two or three
+        short paragraphs read comfortably beside a photo.
+      </p>
+      <p>
+        Share only what you would tell a stranger at an event. A portfolio works
+        without your home address, phone number, birthday, or the names of
+        people who haven't agreed to appear.
+      </p>
+    </div>
+  </Panel>
+  <div class="t c4 pic me ava" style="min-height:340px">
     <img
-      src="/static/avatar.svg"
-      alt=""
-      width="72"
-      height="72"
-      class="about-avatar"
+      class="pt"
+      src={HERO.portrait}
+      alt={HERO.portraitAlt}
+      width="96"
+      height="96"
     >
-    <div>
-      <h1 class="page-title">About Me</h1>
-      <p class="page-description">{HERO.title}</p>
+    <div class="ca2">
+      <h3>{HERO.name}</h3>
+      <span class="mo">{HERO.title}</span>
     </div>
   </div>
-  <section class="prose">
-    <p class="mt-0">Hi, I'm <strong>{HERO.name}</strong>.</p>
-    <p>
-      {HERO.bio}
-    </p>
-    <p>
-      This is your about page. Customize it to tell visitors about yourself,
-      your background, interests, and what you do. You can edit this page by
-      modifying
-      <code>src/pages/about.astro</code>.
-    </p>
-    <p>
-      You can write about your experience, skills, what you're currently working
-      on, or anything else you'd like to share. This is your space to make a
-      personal connection with your visitors.
-    </p>
-    <h2>What I Do</h2>
-    <p>
-      Add sections about your work, hobbies, or projects. You can include links
-      to your social profiles, current projects, or anything else you'd like to
-      highlight.
-    </p>
-    <h2>Get in Touch</h2>
-    <p>
-      Feel free to reach out through any of the social links in the footer, or
-      leave a comment on a blog post. I'm always happy to connect with new
-      people.
-    </p>
-  </section>
+
+  <Panel title="What I'm doing now">
+    <div class="tb two">
+      <div>
+        <h3>Working on</h3>
+        <p>
+          Name one or two things that have your attention this season. A visitor
+          who sees current work knows the site is looked after.
+        </p>
+      </div>
+      <div>
+        <h3>Learning</h3>
+        <p>
+          Mention a skill, a book, or a tool you are still getting to grips
+          with. It gives people an easy way to start a conversation.
+        </p>
+      </div>
+      <div>
+        <h3>Open to</h3>
+        <p>
+          Say what you would like to hear about, such as new work, feedback, or
+          a project to join, and link to the contact page.
+        </p>
+      </div>
+      <div>
+        <h3>Not right now</h3>
+        <p>
+          Say what you can't take on at the moment. It saves everyone an email,
+          and you can change it whenever your plans do.
+        </p>
+      </div>
+    </div>
+  </Panel>
+
+  {TEMPLATE.showcase && (
+    <>
+      <h2 class="vh">How the template is built</h2>
+      <section class="t c4 tb">
+        <h3>Framework</h3>
+        <p>Astro and TypeScript, built to static files that run on any host.</p>
+      </section>
+      <section class="t c4 tb">
+        <h3>Writing</h3>
+        <p>
+          Markdown with callouts, math, highlighted code, and multi-part series.
+        </p>
+      </section>
+      <section class="t c4 tb">
+        <h3>Search</h3>
+        <p>Pagefind, indexed during the build and run in the browser.</p>
+      </section>
+      <section class="t c6 tb">
+        <h3>Privacy</h3>
+        <p>
+          No cookies and no outside fonts. Comments and analytics stay off until
+          you turn them on.
+        </p>
+      </section>
+      <section class="t c6 tb">
+        <h3>Tooling</h3>
+        <p>
+          Bun for installs, Biome for formatting, and Astro's own checks before
+          every build.
+        </p>
+      </section>
+    </>
+  )}
+
+  <Panel title="What I Do" span="c6">
+    <div class="tb stk">
+      <div>
+        <h3>The main thing</h3>
+        <p>
+          Describe the work you want more of. Name the kind of problem, not only
+          the job title.
+        </p>
+      </div>
+      <div>
+        <h3>The other thing</h3>
+        <p>
+          Add a second area if you have one: teaching, open source, or a craft
+          away from the screen.
+        </p>
+      </div>
+    </div>
+  </Panel>
+  <Panel title="How I Work" span="c6">
+    <div class="dots">
+      <ul style="margin:0">
+        <li>A habit people can expect from you</li>
+        <li>How you like to start a project</li>
+        <li>What you say no to</li>
+        <li>How people can follow along while you build</li>
+      </ul>
+    </div>
+  </Panel>
 </Layout>
-
-<style>
-  .about-header {
-    display: flex;
-    align-items: center;
-    gap: var(--space-s);
-  }
-
-  .about-avatar {
-    flex-shrink: 0;
-    inline-size: 4.5rem;
-    block-size: 4.5rem;
-    background: var(--muted);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-full);
-  }
-
-  .prose {
-    max-inline-size: var(--measure);
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-s);
-  }
-
-  .prose p {
-    color: var(--muted-foreground);
-    line-height: 1.7;
-  }
-
-  .prose strong {
-    color: var(--foreground);
-    font-weight: var(--font-weight-medium);
-  }
-
-  .prose h2 {
-    font-size: var(--step-1);
-    font-weight: var(--font-weight-medium);
-    margin-block-start: var(--space-m);
-    margin-block-end: var(--space-xs);
-  }
-
-  .prose code {
-    font-size: var(--step--1);
-    background-color: var(--muted);
-    padding: 0.15em 0.4em;
-    border-radius: var(--radius-md);
-  }
-</style>

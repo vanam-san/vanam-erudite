@@ -1,29 +1,43 @@
 ---
-import GalleryCard from "@/components/GalleryCard.astro"
+import GalleryPanel from "@/components/GalleryPanel.astro"
 import MetaPage from "@/components/MetaPage.astro"
+import PageHeading from "@/components/PageHeading.astro"
+import { TEMPLATE } from "@/consts"
 import Layout from "@/layouts/Layout.astro"
-import { getGalleries, getGalleriesByYear } from "@/lib/content"
+import { getGalleries } from "@/lib/content"
+import { galleryLayout } from "@/lib/gallery-layout"
 
 const galleries = await getGalleries()
-const galleriesByYear = getGalleriesByYear(galleries)
+const layout = galleryLayout(galleries.length)
+const empty = galleries.length === 0
 ---
 
-<Layout crumbs={[{ label: "Gallery", href: "/gallery" }]}>
-  <MetaPage slot="head" title="Gallery" description="Explore photo collections with cover images and full-size galleries." />
-  <div class="page-header animate-in">
-    <h1 class="page-title">Gallery</h1>
-    <p class="page-description">
-      A collection of photography and visual work, organized by year.
-    </p>
-  </div>
-  <div class="listing-groups">
-    {[...galleriesByYear.entries()].map(([year, yearGalleries]) => (
-      <section>
-        <h2 class="listing-heading">{year}</h2>
-        <ul class="card-grid">
-          {yearGalleries.map((gallery, i) => <GalleryCard gallery={gallery} index={i} />)}
-        </ul>
-      </section>
-    ))}
-  </div>
+<Layout crumbs={[{ label: "Gallery", href: "/gallery/" }]} noindex={empty}>
+  <MetaPage
+    slot="head"
+    type="CollectionPage"
+    title={TEMPLATE.showcase
+      ? "Photo Gallery for an Astro Portfolio"
+      : "Photo Gallery"}
+    description={TEMPLATE.showcase
+      ? "Browse urban and nature photo collections in a fast Astro gallery with captions, a full-screen viewer, and keyboard controls."
+      : "Browse my photo collections, newest first. Every photo has a description and opens full screen, with keyboard controls to move around."}
+    noindex={empty}
+  />
+  <PageHeading
+    model="lens"
+    title="Gallery"
+    description={empty
+      ? "There are no galleries yet."
+      : "A collection of photography and visual work."}
+  />
+  {!empty && <h2 class="vh">Collections</h2>}
+  {galleries.map((gallery, i) => (
+    <GalleryPanel
+      gallery={gallery}
+      span={`gal ${layout[i][0]}`}
+      height={layout[i][1]}
+      first={i === 0}
+    />
+  ))}
 </Layout>

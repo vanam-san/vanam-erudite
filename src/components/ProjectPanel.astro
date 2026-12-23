@@ -1,0 +1,35 @@
+---
+import More from "@/components/More.astro"
+import { formatMonth } from "@/lib/utils"
+import type { CollectionEntry } from "astro:content"
+
+type Props = { project: CollectionEntry<"projects">; span: string }
+
+const { project, span } = Astro.props
+const { name, description, results, tags, link, startDate, endDate } =
+  project.data
+const period =
+  startDate &&
+  (endDate
+    ? `${formatMonth(startDate)} – ${formatMonth(endDate)}`
+    : `${startDate.getUTCFullYear()} – now`)
+---
+
+<section class:list={["t wkt", span]}>
+  <article class="wk">
+    {period && <span class="yr">{period}</span>}
+    <div>
+      <h3>{name}</h3>
+      <p>{description}</p>
+      {results && (
+        <ul>
+          {results.map((result) => (
+            <li>{result}</li>
+          ))}
+        </ul>
+      )}
+      {tags && <p class="tech">{tags.join(", ")}</p>}
+      <More href={link} label={`View project: ${name}`}>View project</More>
+    </div>
+  </article>
+</section>

@@ -1,0 +1,103 @@
+/* Which 3D model file each class shows. `--mv` is the moving loop and `--ps` its
+   still frame. `--art` is the still of the large homepage model. `--af` is a
+   filter: the loops are rendered with one accent per mode, so palettes with
+   another accent show them in grey. `panels.ts` reads `--mv` to load a loop. */
+:root {
+  --art: url(../assets/models/stack-dark-still.webp);
+  --mv: url(../assets/models/stack-dark.webp);
+  --ps: url(../assets/models/stack-dark-still.webp);
+  --af: none;
+}
+:root[data-palette="carboncopy"],
+:root[data-palette="verdigris"] {
+  --af: grayscale(1);
+}
+:root[data-theme="light"] {
+  --art: url(../assets/models/stack-light-still.webp);
+  --mv: url(../assets/models/stack-light.webp);
+  --ps: url(../assets/models/stack-light-still.webp);
+}
+:root[data-palette="blueprint"],
+:root[data-palette="manila"] {
+  --af: grayscale(1);
+}
+.m-pages {
+  --mv: url(../assets/models/pages-dark.webp);
+  --ps: url(../assets/models/pages-dark-still.webp);
+}
+:root[data-theme="light"] .m-pages {
+  --mv: url(../assets/models/pages-light.webp);
+  --ps: url(../assets/models/pages-light-still.webp);
+}
+.m-steps {
+  --mv: url(../assets/models/steps-dark.webp);
+  --ps: url(../assets/models/steps-dark-still.webp);
+}
+:root[data-theme="light"] .m-steps {
+  --mv: url(../assets/models/steps-light.webp);
+  --ps: url(../assets/models/steps-light-still.webp);
+}
+.m-lens {
+  --mv: url(../assets/models/lens-dark.webp);
+  --ps: url(../assets/models/lens-dark-still.webp);
+}
+:root[data-theme="light"] .m-lens {
+  --mv: url(../assets/models/lens-light.webp);
+  --ps: url(../assets/models/lens-light-still.webp);
+}
+.m-links {
+  --mv: url(../assets/models/links-dark.webp);
+  --ps: url(../assets/models/links-dark-still.webp);
+}
+:root[data-theme="light"] .m-links {
+  --mv: url(../assets/models/links-light.webp);
+  --ps: url(../assets/models/links-light-still.webp);
+}
+.m-grid {
+  --mv: url(../assets/models/grid-dark.webp);
+  --ps: url(../assets/models/grid-dark-still.webp);
+}
+:root[data-theme="light"] .m-grid {
+  --mv: url(../assets/models/grid-light.webp);
+  --ps: url(../assets/models/grid-light-still.webp);
+}
+.m-slices {
+  --mv: url(../assets/models/slices-dark.webp);
+  --ps: url(../assets/models/slices-dark-still.webp);
+}
+:root[data-theme="light"] .m-slices {
+  --mv: url(../assets/models/slices-light.webp);
+  --ps: url(../assets/models/slices-light-still.webp);
+}
+.m-guard {
+  --mv: url(../assets/models/guard-dark.webp);
+  --ps: url(../assets/models/guard-dark-still.webp);
+}
+:root[data-theme="light"] .m-guard {
+  --mv: url(../assets/models/guard-light.webp);
+  --ps: url(../assets/models/guard-light-still.webp);
+}
+.m-gap {
+  --mv: url(../assets/models/gap-dark.webp);
+  --ps: url(../assets/models/gap-dark-still.webp);
+}
+:root[data-theme="light"] .m-gap {
+  --mv: url(../assets/models/gap-light.webp);
+  --ps: url(../assets/models/gap-light-still.webp);
+}
+.m-gimbal {
+  --mv: url(../assets/models/gimbal-dark.webp);
+  --ps: url(../assets/models/gimbal-dark-still.webp);
+}
+:root[data-theme="light"] .m-gimbal {
+  --mv: url(../assets/models/gimbal-light.webp);
+  --ps: url(../assets/models/gimbal-light-still.webp);
+}
+.m-rack {
+  --mv: url(../assets/models/rack-dark.webp);
+  --ps: url(../assets/models/rack-dark-still.webp);
+}
+:root[data-theme="light"] .m-rack {
+  --mv: url(../assets/models/rack-light.webp);
+  --ps: url(../assets/models/rack-light-still.webp);
+}

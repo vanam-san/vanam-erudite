@@ -9,7 +9,6 @@ const authors = defineCollection({
   }),
   schema: z.object({
     name: z.string(),
-    pronouns: z.string().optional(),
     avatar: z.url().or(z.string().startsWith("/")),
     bio: z.string().optional(),
     mail: z.email().optional(),
@@ -43,17 +42,17 @@ const projects = defineCollection({
     pattern: "**/[^_]*.md",
     base: "./src/content/projects",
   }),
-  schema: ({ image }) =>
-    z.object({
-      name: z.string(),
-      description: z.string(),
-      link: z.url(),
-      tags: z.array(z.string()).optional(),
-      image: image().optional(),
-      startDate: z.coerce.date().optional(),
-      endDate: z.coerce.date().optional(),
-      draft: z.boolean().optional(),
-    }),
+  schema: z.object({
+    name: z.string(),
+    description: z.string(),
+    link: z.url(),
+    /** Up to three short results, listed under the description. */
+    results: z.array(z.string()).max(3).optional(),
+    tags: z.array(z.string()).optional(),
+    startDate: z.coerce.date().optional(),
+    endDate: z.coerce.date().optional(),
+    draft: z.boolean().optional(),
+  }),
 })
 
 const gallery = defineCollection({
@@ -67,7 +66,19 @@ const gallery = defineCollection({
       description: z.string(),
       date: z.coerce.date(),
       cover: image(),
-      photos: z.array(image()),
+      /** Search result title. The page heading stays `title`. */
+      seoTitle: z.string().optional(),
+      /** A path, or a path with the text that says what the photo shows. */
+      photos: z.array(
+        z.union([
+          image(),
+          z.object({
+            src: image(),
+            alt: z.string(),
+            caption: z.string().optional(),
+          }),
+        ]),
+      ),
       tags: z.array(z.string()).optional(),
       draft: z.boolean().optional(),
     }),

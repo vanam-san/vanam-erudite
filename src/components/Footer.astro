@@ -1,225 +1,57 @@
 ---
-import SocialIcons from "@/components/SocialIcons.astro"
-import { SITE, SOCIALS } from "@/consts"
+import { CREDIT, SECONDARY_NAVIGATION, SITE } from "@/consts"
 
-// Grouped, crawlable site links. Keep in step with NAVIGATION and
-// SECONDARY_NAVIGATION in `src/consts.ts`.
-const GROUPS = [
-  {
-    title: "Writing",
-    links: [
-      { href: "/blog", label: "Blog" },
-      { href: "/tags", label: "Tags" },
-      { href: "/authors", label: "Authors" },
-      { href: "/rss.xml", label: "RSS feed" },
-    ],
-  },
-  {
-    title: "Work",
-    links: [
-      { href: "/projects", label: "Projects" },
-      { href: "/gallery", label: "Gallery" },
-      { href: "/playground", label: "Playground" },
-    ],
-  },
-  {
-    title: "Site",
-    links: [
-      { href: "/", label: "Home" },
-      { href: "/about", label: "About" },
-      { href: "/legal", label: "Legal" },
-    ],
-  },
-]
+// Built as one string, so no space can slip in before the comma.
+const owner = `© ${new Date().getFullYear()} ${SITE.title}`
+const line = CREDIT.show ? `${owner}, made by` : owner
 ---
 
-<footer>
-  <div class="footer-brand">
-    <a href="/" class="footer-title">{SITE.title}</a>
-    <p class="footer-desc">{SITE.description}</p>
-    <SocialIcons links={SOCIALS} class="footer-socials" />
-  </div>
-
-  <nav class="footer-groups" aria-label="Footer">
-    {GROUPS.map(({ title, links }) => (
-      <div class="footer-group">
-        <h2 class="footer-group-title">{title}</h2>
-        <ul>
-          {links.map(({ href, label }) => (
-            <li>
-              <a href={href}>{label}</a>
-            </li>
-          ))}
-        </ul>
-      </div>
-    ))}
-  </nav>
-
-  <div class="footer-bottom">
-    <span class="footer-copy">
-      &copy; {new Date().getFullYear()}
-      {SITE.title}
+<div class="foot">
+  <footer class="ft">
+    <span>
+      {line}
+      {CREDIT.show && (
+        <a
+          class="by"
+          href={CREDIT.url}
+          target="_blank"
+          rel="noopener"
+          set:text={CREDIT.name}
+        />
+      )}
     </span>
-    <button
-      type="button"
-      data-open-shortcuts
-      aria-haspopup="dialog"
-      aria-controls="shortcuts-dialog"
-      aria-keyshortcuts="Control+Shift+/ Meta+Shift+/"
-    >
-      Keyboard shortcuts
-    </button>
-  </div>
-</footer>
+    <nav aria-label="Footer">
+      {SECONDARY_NAVIGATION.map(({ href, label }) => (
+        <a href={href}>{label}</a>
+      ))}
+      <a href="/rss.xml">RSS</a>
+      <button
+        type="button"
+        data-open-shortcuts
+        aria-haspopup="dialog"
+        aria-controls="shortcuts-dialog"
+        aria-keyshortcuts="Control+Shift+/ Meta+Shift+/"
+      >
+        Shortcuts
+      </button>
+    </nav>
+  </footer>
+</div>
 
 <style>
-  footer {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
-    gap: var(--space-l);
-    min-width: 0;
-    max-inline-size: 100%;
-    margin-block: var(--space-xl) var(--page-offset-bottom);
-    padding-block-start: var(--space-l);
-    border-block-start: 1px solid var(--border);
-
-    @media (width < 40rem) {
-      grid-template-columns: 1fr;
-      gap: var(--space-m);
-      overflow-x: clip;
-    }
+  .by {
+    color: var(--fg);
   }
 
-  .footer-brand {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-2xs);
-    min-width: 0;
-  }
-
-  .footer-title {
-    font-family: var(--font-display);
-    font-weight: var(--font-weight-medium);
-    color: var(--foreground);
-    text-decoration: none;
-
-    &:hover {
-      color: var(--primary);
-    }
-  }
-
-  .footer-desc {
-    margin: 0;
-    max-inline-size: 32ch;
-    font-size: var(--step--1);
-    color: var(--muted-foreground);
-  }
-
-  .footer-groups {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-s);
-  }
-
-  .footer-group-title {
-    margin: 0 0 var(--space-2xs);
-    font-family: var(--font-mono);
-    font-size: var(--step--2);
-    font-weight: var(--font-weight-medium);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--muted-foreground);
-  }
-
-  .footer-group ul {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3xs);
-    margin: 0;
+  button {
+    min-height: 40px;
     padding: 0;
-    list-style: none;
-
-    a {
-      font-size: var(--step--1);
-      color: var(--foreground);
-      text-decoration: none;
-      transition: color 0.2s ease;
-
-      &:hover {
-        color: var(--primary);
-      }
-    }
+    border: 0;
+    background: none;
+    color: inherit;
   }
 
-  .footer-bottom {
-    grid-column: 1 / -1;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-2xs) var(--space-s);
-    padding-block-start: var(--space-s);
-    border-block-start: 1px solid
-      color-mix(in oklab, var(--border) 60%, transparent);
-    font-family: var(--font-mono);
-    font-size: var(--step--2);
-    color: var(--muted-foreground);
-
-    button {
-      padding: 0;
-      font: inherit;
-      color: inherit;
-      text-decoration: underline;
-      background: none;
-      border: 0;
-      cursor: pointer;
-
-      &:hover {
-        color: var(--primary);
-      }
-    }
-  }
-
-  .footer-socials {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-3xs) var(--space-2xs);
-    min-width: 0;
-    max-inline-size: 100%;
-    margin: 0 0 0 -0.75rem;
-    padding: 0;
-    list-style: none;
-
-    :global(li) {
-      min-width: 0;
-    }
-
-    :global(li a) {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 2.75rem;
-      min-height: 2.75rem;
-      color: var(--muted-foreground);
-      text-decoration: none;
-      transition: color 0.2s ease;
-
-      &:hover,
-      &:focus-visible {
-        color: var(--primary);
-      }
-
-      :global(svg) {
-        width: 1rem;
-        height: 1rem;
-      }
-
-      @media (width < 30rem) {
-        min-width: 2.5rem;
-        min-height: 2.5rem;
-      }
-    }
+  button:hover {
+    color: var(--ac);
   }
 </style>

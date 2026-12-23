@@ -1,0 +1,46 @@
+---
+import { TEMPLATE } from "@/consts"
+---
+
+<section class="t c12" data-pagefind-ignore>
+  <div class="cta">
+    <i class="mdl anim m-links" aria-hidden="true"></i>
+    {TEMPLATE.showcase ? (
+      <>
+        <p class="say">
+          Free, open-source, <em>MIT-licensed.</em>
+        </p>
+        <div class="btns">
+          <a
+            class="b p"
+            href={TEMPLATE.repository}
+            target="_blank"
+            rel="noopener"
+          >
+            Get the template
+          </a>
+          <a class="b" href="/blog/setup-guide/">
+            Setup guide
+          </a>
+          <a class="b" href="/contact/">
+            Get in touch
+          </a>
+        </div>
+      </>
+    ) : (
+      <>
+        <p class="say">
+          Have a question? <em>Send a message.</em>
+        </p>
+        <div class="btns">
+          <a class="b p" href="/contact/">
+            Get in touch
+          </a>
+          <a class="b" href="/projects/">
+            View projects
+          </a>
+        </div>
+      </>
+    )}
+  </div>
+</section>
