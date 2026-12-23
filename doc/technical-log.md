@@ -4,6 +4,227 @@
 
 Reviewed descriptions are based on commit diffs. File statuses use Git's name-status codes.
 
+## 2026-12-23 — feat(ui): redesign the site with the Panels design
+
+Commit `4f8a50fc446e09667447e29afd8fbab70062f57f`
+
+Provisional summary (Git subject): feat(ui): redesign the site with the Panels design
+
+- A · .github/screenshots/gallery.webp
+- A · .github/screenshots/home.webp
+- A · .github/screenshots/post.webp
+- A · .github/screenshots/projects-light.webp
+- M · README.md
+- M · astro.config.ts
+- M · doc/architecture.md
+- M · package.json
+- M · public/site.webmanifest
+- M · public/static/avatar.svg
+- M · public/static/opengraph-image.png
+- D · public/static/pic.png
+- D · public/static/profile.png
+- A · scripts/check-seo.mjs
+- M · scripts/commit-summaries.json
+- A · src/assets/fonts/IBM-Plex-LICENSE.txt
+- A · src/assets/fonts/ibm-plex-mono-latin-400-normal.woff2
+- A · src/assets/fonts/ibm-plex-mono-latin-500-normal.woff2
+- A · src/assets/fonts/ibm-plex-sans-latin-400-italic.woff2
+- A · src/assets/fonts/ibm-plex-sans-latin-400-normal.woff2
+- A · src/assets/fonts/ibm-plex-sans-latin-500-italic.woff2
+- A · src/assets/fonts/ibm-plex-sans-latin-500-normal.woff2
+- A · src/assets/fonts/ibm-plex-sans-latin-600-normal.woff2
+- D · src/assets/icons/arrow-left.svg
+- D · src/assets/icons/arrow-right.svg
+- D · src/assets/icons/arrow-up.svg
+- D · src/assets/icons/bluesky.svg
+- D · src/assets/icons/check.svg
+- D · src/assets/icons/discord.svg
+- D · src/assets/icons/email.svg
+- D · src/assets/icons/github.svg
+- D · src/assets/icons/globe.svg
+- D · src/assets/icons/instagram.svg
+- D · src/assets/icons/link.svg
+- D · src/assets/icons/mastodon.svg
+- D · src/assets/icons/palette.svg
+- D · src/assets/icons/rss.svg
+- D · src/assets/icons/twitter.svg
+- D · src/assets/logo.svg
+- A · src/assets/models/gap-dark-still.webp
+- A · src/assets/models/gap-dark.webp
+- A · src/assets/models/gap-light-still.webp
+- A · src/assets/models/gap-light.webp
+- A · src/assets/models/gimbal-dark-still.webp
+- A · src/assets/models/gimbal-dark.webp
+- A · src/assets/models/gimbal-light-still.webp
+- A · src/assets/models/gimbal-light.webp
+- A · src/assets/models/grid-dark-still.webp
+- A · src/assets/models/grid-dark.webp
+- A · src/assets/models/grid-light-still.webp
+- A · src/assets/models/grid-light.webp
+- A · src/assets/models/guard-dark-still.webp
+- A · src/assets/models/guard-dark.webp
+- A · src/assets/models/guard-light-still.webp
+- A · src/assets/models/guard-light.webp
+- A · src/assets/models/lens-dark-still.webp
+- A · src/assets/models/lens-dark.webp
+- A · src/assets/models/lens-light-still.webp
+- A · src/assets/models/lens-light.webp
+- A · src/assets/models/links-dark-still.webp
+- A · src/assets/models/links-dark.webp
+- A · src/assets/models/links-light-still.webp
+- A · src/assets/models/links-light.webp
+- A · src/assets/models/pages-dark-still.webp
+- A · src/assets/models/pages-dark.webp
+- A · src/assets/models/pages-light-still.webp
+- A · src/assets/models/pages-light.webp
+- A · src/assets/models/rack-dark-still.webp
+- A · src/assets/models/rack-dark.webp
+- A · src/assets/models/rack-light-still.webp
+- A · src/assets/models/rack-light.webp
+- A · src/assets/models/slices-dark-still.webp
+- A · src/assets/models/slices-dark.webp
+- A · src/assets/models/slices-light-still.webp
+- A · src/assets/models/slices-light.webp
+- A · src/assets/models/stack-dark-still.webp
+- A · src/assets/models/stack-dark.webp
+- A · src/assets/models/stack-light-still.webp
+- A · src/assets/models/stack-light.webp
+- A · src/assets/models/steps-dark-still.webp
+- A · src/assets/models/steps-dark.webp
+- A · src/assets/models/steps-light-still.webp
+- A · src/assets/models/steps-light.webp
+- A · src/components/Arrow.astro
+- D · src/components/AuthorCard.astro
+- A · src/components/AuthorProfile.astro
+- D · src/components/BentoCard.astro
+- D · src/components/BlogCard.astro
+- D · src/components/CircuitBackdrop.astro
+- M · src/components/CommandPalette.astro
+- A · src/components/ContactStrip.astro
+- D · src/components/FloatingControls.astro
+- M · src/components/Footer.astro
+- D · src/components/GalleryCard.astro
+- M · src/components/GalleryGrid.astro
+- A · src/components/GalleryPanel.astro
+- M · src/components/Giscus.astro
+- A · src/components/Header.astro
+- M · src/components/KeyboardShortcuts.astro
+- M · src/components/MetaHead.astro
+- M · src/components/MetaPage.astro
+- M · src/components/MetaPost.astro
+- A · src/components/More.astro
+- A · src/components/PageHeading.astro
+- M · src/components/Pagination.astro
+- A · src/components/Panel.astro
+- A · src/components/Pause.astro
+- D · src/components/PostActions.astro
+- A · src/components/PostRows.astro
+- D · src/components/ProjectCard.astro
+- A · src/components/ProjectPanel.astro
+- D · src/components/ScrollToTop.astro
+- M · src/components/SeriesReader.astro
+- D · src/components/Sidebar.astro
+- D · src/components/SocialIcons.astro
+- M · src/components/TableOfContents.astro
+- D · src/components/ThemeToggle.astro
+- M · src/components/bento/BouncingSquare.astro
+- M · src/components/bento/CRTClock.astro
+- M · src/components/bento/CurrencyTracker.astro
+- A · src/components/bento/DemoCard.astro
+- M · src/components/bento/MatrixRain.astro
+- M · src/components/bento/Starfield.astro
+- M · src/components/bento/WaveInterference.astro
+- M · src/consts.ts
+- M · src/content.config.ts
+- M · src/content/authors/opencode.md
+- M · src/content/authors/vanam.md
+- A · src/content/blog/astro-seo-checklist/index.md
+- A · src/content/blog/choosing-a-palette/index.md
+- M · src/content/blog/customizing-erudite/index.md
+- M · src/content/blog/my-setup/index.md
+- A · src/content/blog/post-series/callouts.md
+- A · src/content/blog/post-series/index.md
+- A · src/content/blog/post-series/subpost.md
+- M · src/content/blog/setup-guide/index.md
+- D · src/content/blog/test-blog/assets/cover.jpg
+- D · src/content/blog/test-blog/callouts.md
+- D · src/content/blog/test-blog/index.md
+- D · src/content/blog/test-blog/subpost.md
+- A · src/content/blog/write-your-first-post/index.md
+- M · src/content/gallery/nature-photos/index.md
+- M · src/content/gallery/urban-photos/index.md
+- D · src/content/projects/placeholder.png
+- M · src/content/projects/project-a.md
+- M · src/content/projects/project-b.md
+- M · src/content/projects/project-c.md
+- M · src/content/projects/vanam-erudite.md
+- M · src/layouts/Layout.astro
+- M · src/lib/content.ts
+- M · src/lib/expressive-code/config.ts
+- A · src/lib/gallery-layout.ts
+- A · src/lib/lastmod.ts
+- M · src/lib/themes.ts
+- M · src/lib/utils.ts
+- M · src/pages/404.astro
+- M · src/pages/about.astro
+- M · src/pages/authors/\[...id\].astro
+- M · src/pages/authors/index.astro
+- M · src/pages/blog/\[...id\].astro
+- M · src/pages/blog/\[...page\].astro
+- A · src/pages/contact.astro
+- M · src/pages/gallery/\[...slug\].astro
+- M · src/pages/gallery/index.astro
+- M · src/pages/index.astro
+- M · src/pages/legal.astro
+- M · src/pages/playground.astro
+- M · src/pages/projects/index.astro
+- M · src/pages/tags/\[...id\].astro
+- M · src/pages/tags/index.astro
+- A · src/scripts/canvas.ts
+- A · src/scripts/panels.ts
+- D · src/styles/bar.css
+- D · src/styles/bento.css
+- D · src/styles/callout.css
+- D · src/styles/color.css
+- D · src/styles/entry-card.css
+- M · src/styles/fonts.css
+- D · src/styles/gallery.css
+- D · src/styles/icon-button.css
+- D · src/styles/layout.css
+- A · src/styles/math.css
+- A · src/styles/models.css
+- A · src/styles/prose.css
+- D · src/styles/reset.css
+- D · src/styles/shape.css
+- A · src/styles/site.css
+- M · src/styles/themes.css
+- D · src/styles/typography-block.css
+- D · src/styles/typography-headings.css
+- D · src/styles/typography-inline.css
+- D · src/styles/typography-lists.css
+- D · src/styles/typography-math.css
+- D · src/styles/typography-tables.css
+- D · src/styles/typography.css
+- A · src/styles/ui.css
+- M · vercel.json
+
+## 2026-12-19 — docs: refresh generated repository documentation
+
+Commit `c5b5b9c082cfe9ce6d73135abdab2634463fff66`
+
+Regenerate the architecture, technology inventory, and Git history documentation.
+
+- M · doc/releases.md
+- M · doc/technical-log.md
+
+## 2026-12-19 — docs: refresh generated repository documentation
+
+Commit `a133e000c3af99f980f77358b58920f9121da0bb`
+
+Regenerate the architecture, technology inventory, and Git history documentation.
+
+- M · doc/technical-log.md
+
 ## 2026-12-19 — chore(release): bump version to 2.6.0
 
 Commit `08d5e4b3fc207c9a09b410e99e865906d97c5293`
@@ -79,7 +300,7 @@ Regenerate the architecture, technology inventory, and Git history documentation
 
 Commit `354df425402133b56b506cee27ba80461c6ce59f`
 
-Provisional summary (Git subject): chore(release): bump version to 2.5.0
+Set the package version to 2.5.0, record reviewed descriptions, and regenerate the technology and technical log pages.
 
 - M · doc/technical-log.md
 - M · doc/technology-stack.md
