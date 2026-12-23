@@ -6,7 +6,7 @@ Reviewed descriptions are based on commit diffs. File statuses use Git's name-st
 
 ## 2026-12-23 — feat(ui): redesign the site with the Panels design
 
-Commit `4f8a50fc446e09667447e29afd8fbab70062f57f`
+Commit `8f27b383fff4b97cc17ce190845e8a46728a6e5b`
 
 Provisional summary (Git subject): feat(ui): redesign the site with the Panels design
 
