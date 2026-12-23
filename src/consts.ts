@@ -1,26 +1,35 @@
-import type { SvgComponent } from "astro/types"
-import Email from "@/assets/icons/email.svg"
-import GitHub from "@/assets/icons/github.svg"
-import RSS from "@/assets/icons/rss.svg"
-import Twitter from "@/assets/icons/twitter.svg"
-
 export const SITE = {
-  title: "Vanam Erudite",
-  description: "An open-source Astro portfolio, blog, and gallery.",
+  title: "vanam-erudite",
+  description:
+    "A free, open-source Astro template for a developer portfolio, blog, and photo gallery.",
   locale: "en-US",
   dir: "ltr",
   defaultPageImage: "/static/opengraph-image.png",
-  defaultPostImage: "/static/1200x630.png",
+  defaultPostImage: "/static/opengraph-image.png",
 } as const
+
+// Footer credit: "made by <name>". Change it to your own name and site, or set
+// `show` to false to remove it.
+export const CREDIT = {
+  show: true,
+  name: "vanam-san",
+  url: "https://vanam.dev",
+}
 
 // Template promotion for the demo site. Set `showcase: false` for your own
 // portfolio: the homepage heading becomes `HERO.name`, and the template
 // copy, structured data, and llms.txt section are removed.
-export const TEMPLATE = {
+export const TEMPLATE: {
+  showcase: boolean
+  title: string
+  description: string
+  keywords: string[]
+  repository: string
+} = {
   showcase: true,
   title: "Astro Portfolio Template for Developers",
   description:
-    "Free, open-source Astro portfolio template and theme for developers: a personal website with blog, projects, photo gallery, search, and eight color themes.",
+    "Free, open-source Astro portfolio template for developers. Includes a Markdown blog, projects, photo gallery, full-text search, and six color palettes.",
   keywords: [
     "Astro template",
     "Astro theme",
@@ -44,28 +53,57 @@ export const HERO = {
   name: "Your Name",
   title: "Your Title",
   bio: "A short bio about yourself. Tell visitors what you do and what you're passionate about.",
+  portrait: "/static/avatar.svg",
+  // Read out by screen readers. Once you add your photo, say what it shows.
+  portraitAlt: "Profile photo placeholder",
 } as const
 
+// Up to four figures for the homepage row. Use numbers you can support, or
+// leave the list empty to remove the row.
+export const FIGURES: { value: string; unit?: string; label: string }[] = [
+  { value: "6", label: "Color palettes, three dark and three light" },
+  { value: "7", label: "Steps to customize, from site identity to content" },
+  {
+    value: "2",
+    label: "Optional integrations: Umami analytics, Giscus comments",
+  },
+  { value: "0", label: "Accounts or API keys needed for search" },
+]
+
+// The contact page opens the visitor's own email app. `topics` fill in the
+// subject line, and `links` sit beside the email button.
+export const CONTACT = {
+  email: "your@email.com",
+  topics: [
+    "A question about the template",
+    "A bug or a broken page",
+    "A feature idea",
+    "A question about a post",
+    "Working together",
+    "Something else",
+  ],
+  links: [
+    { href: "https://github.com/vanam-san", label: "GitHub" },
+    { href: "https://vanam.dev", label: "vanam.dev" },
+  ],
+}
+
+// Every page address ends with a slash. The gallery link is hidden while there
+// are no galleries.
 export const NAVIGATION = [
-  { href: "/about", label: "About" },
-  { href: "/blog", label: "Blog" },
-  { href: "/projects", label: "Projects" },
-  { href: "/gallery", label: "Gallery" },
+  { href: "/about/", label: "About" },
+  { href: "/blog/", label: "Blog" },
+  { href: "/projects/", label: "Projects" },
+  { href: "/gallery/", label: "Gallery" },
+  { href: "/contact/", label: "Contact" },
 ]
 
 // Secondary pages: linked from the footer and the search palette only.
 export const SECONDARY_NAVIGATION = [
-  { href: "/playground", label: "Playground" },
-  { href: "/authors", label: "Authors" },
-  { href: "/tags", label: "Tags" },
-  { href: "/legal", label: "Legal" },
-]
-
-export const SOCIALS: { href: string; label: string; icon: SvgComponent }[] = [
-  { href: "https://github.com/yourusername", label: "GitHub", icon: GitHub },
-  { href: "https://twitter.com/yourusername", label: "Twitter", icon: Twitter },
-  { href: "mailto:your@email.com", label: "Email", icon: Email },
-  { href: "/rss.xml", label: "RSS", icon: RSS },
+  { href: "/playground/", label: "Playground" },
+  { href: "/tags/", label: "Tags" },
+  { href: "/authors/", label: "Authors" },
+  { href: "/legal/", label: "Legal" },
 ]
 
 export const UMAMI = {

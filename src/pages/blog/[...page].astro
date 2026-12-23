@@ -1,116 +1,130 @@
 ---
-import BlogCard from "@/components/BlogCard.astro"
 import MetaPage from "@/components/MetaPage.astro"
+import PageHeading from "@/components/PageHeading.astro"
 import Pagination from "@/components/Pagination.astro"
+import Panel from "@/components/Panel.astro"
+import PostRows from "@/components/PostRows.astro"
+import { TEMPLATE } from "@/consts"
 import Layout from "@/layouts/Layout.astro"
-import { getPosts, getPinnedPosts, getPostsByYear } from "@/lib/content"
+import { getPinnedPosts, getPosts, getPostsByYear } from "@/lib/content"
 
 export async function getStaticPaths() {
   const POSTS_PER_PAGE = 20
-  const allPosts = await getPosts()
-  const pinnedPosts = await getPinnedPosts()
-
-  const pinnedIds = new Set(pinnedPosts.map((p) => p.id))
-  const regularPosts = allPosts.filter((post) => !pinnedIds.has(post.id))
-
-  const totalPages = Math.ceil(regularPosts.length / POSTS_PER_PAGE)
-
-  const paths = []
-
-  for (let page = 1; page <= totalPages; page++) {
-    const start = (page - 1) * POSTS_PER_PAGE
-    const end = start + POSTS_PER_PAGE
-    const pagePosts = regularPosts.slice(start, end)
-
-    paths.push({
-      params: { page: page === 1 ? undefined : String(page) },
-      props: {
-        page,
-        totalPages,
-        posts: pagePosts,
-        pinnedPosts: page === 1 ? pinnedPosts : [],
-      },
-    })
-  }
-
-  return paths
+  const posts = await getPosts()
+  const totalPages = Math.max(1, Math.ceil(posts.length / POSTS_PER_PAGE))
+  return Array.from({ length: totalPages }, (_, i) => ({
+    params: { page: i === 0 ? undefined : String(i + 1) },
+    props: {
+      page: i + 1,
+      totalPages,
+      posts: posts.slice(i * POSTS_PER_PAGE, (i + 1) * POSTS_PER_PAGE),
+    },
+  }))
 }
 
 type Props = {
   page: number
   totalPages: number
   posts: Awaited<ReturnType<typeof getPosts>>
-  pinnedPosts: Awaited<ReturnType<typeof getPinnedPosts>>
 }
 
-const { page, totalPages, posts, pinnedPosts } = Astro.props
-const postsByYear = getPostsByYear(posts)
-const pinnedByYear = pinnedPosts.length > 0 ? getPostsByYear(pinnedPosts) : null
+const { page, totalPages, posts } = Astro.props
+const pinned = page === 1 ? await getPinnedPosts() : []
 
-const basePath = "/blog/"
-const prevUrl =
-  page > 1 ? (page === 2 ? basePath : `${basePath}${page - 1}`) : undefined
-const nextUrl = page < totalPages ? `${basePath}${page + 1}` : undefined
+// Tags on this page, most used first.
+const counts = new Map<string, number>()
+for (const { data } of posts)
+  for (const tag of new Set(data.tags?.map((tag) => tag.toLowerCase())))
+    counts.set(tag, (counts.get(tag) ?? 0) + 1)
+const tags = [...counts].sort(([a, x], [b, y]) => y - x || a.localeCompare(b))
+
+const title = TEMPLATE.showcase
+  ? "Astro Blog: Setup, SEO, and Writing Guides"
+  : "Blog"
+const description = TEMPLATE.showcase
+  ? "Practical guides to building a developer portfolio and blog with Astro: setup, Markdown posts, color themes, SEO, and customization."
+  : "Notes and guides on software, technology, and the projects I am working on, newest first, with a feed you can subscribe to."
 ---
 
 <Layout
   crumbs={[
-    { label: "Blog", href: basePath },
-    ...(page > 1
-      ? [{ label: `Page ${page}`, href: `${basePath}${page}` }]
-      : []),
+    { label: "Blog", href: "/blog/" },
+    ...(page > 1 ? [{ label: `Page ${page}`, href: `/blog/${page}/` }] : []),
   ]}
 >
   <MetaPage
     slot="head"
-    title={page === 1 ? "Blog" : `Blog - Page ${page}`}
-    description="Astro setup and customization guides, technical notes, and developer workflows."
+    type="Blog"
+    title={page === 1 ? title : `Blog, page ${page}`}
+    description={page === 1 ? description : `Page ${page}. ${description}`}
   />
-  <div class="page-header">
-    <h1 class="page-title">Blog</h1>
-    <p class="page-description">
-      Writing on software, technology, and things I find interesting.
-    </p>
-  </div>
-  {pinnedByYear && pinnedByYear.size > 0 && (
-    <section class="pinned-section">
-      <h2 class="listing-heading">Pinned</h2>
-      <ul class="card-grid">
-        {[...pinnedByYear.entries()].flatMap(([, pinned]) =>
-          pinned.map((post, i) => <BlogCard post={post} index={i} />)
-        )}
-      </ul>
-    </section>
+  <PageHeading
+    model="pages"
+    title="Blog"
+    description="Writing on software, technology, and things I find interesting."
+  />
+  {pinned.length > 0 && (
+    <Panel title="Start here">
+      <div
+        class="start"
+        style={pinned.length === 1 ? "grid-template-columns:1fr" : undefined}
+      >
+        {pinned.map(({ id, data }) => (
+          <a href={`/blog/${id}/`}>
+            <span class="q">Pinned</span>
+            <strong>{data.title}</strong>
+          </a>
+        ))}
+      </div>
+    </Panel>
   )}
-
-  <div class="listing-groups">
-    {[...postsByYear.entries()].map(([year, yearPosts]) => (
-      <section>
-        <h2 class="listing-heading">{year}</h2>
-        <ul class="card-grid">
-          {yearPosts.map((post, i) => (
-            <BlogCard post={post} index={i} />
-          ))}
-        </ul>
-      </section>
-    ))}
-  </div>
-
-  {totalPages > 1 && (
-    <Pagination
-      prevUrl={prevUrl}
-      nextUrl={nextUrl}
-      currentPage={page}
-      totalPages={totalPages}
-      basePath={basePath}
-    />
+  {tags.length > 1 && (
+    <Panel title="Filter" id="filter" hidden>
+      <div class="filt" role="radiogroup" aria-label="Filter by tag">
+        <label>
+          <input type="radio" name="tag" value="" checked autocomplete="off" />
+          <span>
+            All <b>{posts.length}</b>
+          </span>
+        </label>
+        {tags.map(([tag, count]) => (
+          <label>
+            <input type="radio" name="tag" value={tag} autocomplete="off" />
+            <span>
+              {tag} <b>{count}</b>
+            </span>
+          </label>
+        ))}
+      </div>
+    </Panel>
   )}
+  {posts.length === 0 && (
+    <Panel title="Posts">
+      <p class="mut">No posts yet.</p>
+    </Panel>
+  )}
+  {[...getPostsByYear(posts)].map(([year, yearPosts]) => (
+    <Panel title={String(year)} class="year">
+      <PostRows posts={yearPosts} descriptions />
+    </Panel>
+  ))}
+  {totalPages > 1 && <Pagination page={page} totalPages={totalPages} />}
 </Layout>
 
-<style>
-  .pinned-section {
-    margin-block-end: var(--space-l);
-    padding-block-end: var(--space-l);
-    border-block-end: 1px solid var(--border);
+<script>
+  // The filter needs script, so it stays hidden without it.
+  const filter = document.querySelector<HTMLElement>("#filter")
+  if (filter) {
+    filter.hidden = false
+    filter.addEventListener("change", (event) => {
+      const { value } = event.target as HTMLInputElement
+      for (const year of document.querySelectorAll<HTMLElement>(".year")) {
+        const posts = [...year.querySelectorAll<HTMLElement>(".post")]
+        for (const post of posts)
+          post.hidden =
+            value !== "" && !post.dataset.tags?.split("|").includes(value)
+        year.hidden = posts.every((post) => post.hidden)
+      }
+    })
   }
-</style>
+</script>

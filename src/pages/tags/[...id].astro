@@ -1,10 +1,15 @@
 ---
-import BlogCard from "@/components/BlogCard.astro"
-import GalleryCard from "@/components/GalleryCard.astro"
-import ProjectCard from "@/components/ProjectCard.astro"
+import GalleryPanel from "@/components/GalleryPanel.astro"
 import MetaPage from "@/components/MetaPage.astro"
+import More from "@/components/More.astro"
+import PageHeading from "@/components/PageHeading.astro"
+import Panel from "@/components/Panel.astro"
+import PostRows from "@/components/PostRows.astro"
+import ProjectPanel from "@/components/ProjectPanel.astro"
 import Layout from "@/layouts/Layout.astro"
-import { getAllTags } from "@/lib/content"
+import { getAllTags, type TagGroup } from "@/lib/content"
+import { galleryLayout } from "@/lib/gallery-layout"
+import { tagHref } from "@/lib/utils"
 
 export async function getStaticPaths() {
   const tags = await getAllTags()
@@ -14,85 +19,54 @@ export async function getStaticPaths() {
   }))
 }
 
-type Props = {
-  tag: string
-  group: {
-    blog: import("astro:content").CollectionEntry<"blog">[]
-    gallery: import("astro:content").CollectionEntry<"gallery">[]
-    projects: import("astro:content").CollectionEntry<"projects">[]
-  }
-}
+type Props = { tag: string; group: TagGroup }
 
 const { tag, group } = Astro.props
-const totalCount =
-  group.blog.length + group.gallery.length + group.projects.length
+const plural = (count: number, one: string, many = `${one}s`) =>
+  count > 0 ? [`${count} ${count === 1 ? one : many}`] : []
+const summary = [
+  ...plural(group.blog.length, "post"),
+  ...plural(group.gallery.length, "gallery", "galleries"),
+  ...plural(group.projects.length, "project"),
+].join(", ")
+const layout = galleryLayout(group.gallery.length)
+const odd = group.projects.length % 2 === 1
 ---
 
 <Layout
   crumbs={[
-    { label: "Tags", href: "/tags" },
-    { label: `#${tag}`, href: `/tags/${tag}` },
+    { label: "Tags", href: "/tags/" },
+    { label: tag, href: tagHref(tag) },
   ]}
 >
   <MetaPage
     slot="head"
     title={`Tagged "${tag}"`}
-    description={`Content tagged with ${tag}.`}
+    description={`Everything on this site filed under the tag "${tag}": ${summary}.`}
     noindex
   />
-  <div class="page-header animate-in">
-    <h1 class="page-title">#{tag}</h1>
-    <p class="page-description">
-      {totalCount}
-      item{totalCount === 1 ? "" : "s"}
-      across blog, gallery, and projects.
-    </p>
-  </div>
-
-  <div class="listing-groups">
-    {group.blog.length > 0 && (
-      <section>
-        <h2 class="listing-heading">Blog · {group.blog.length}</h2>
-        <ul class="card-grid">
-          {group.blog.map((post, i) => (
-            <BlogCard post={post} index={i} />
-          ))}
-        </ul>
-      </section>
-    )}
-
-    {group.gallery.length > 0 && (
-      <section>
-        <h2 class="listing-heading">Gallery · {group.gallery.length}</h2>
-        <ul class="card-grid">
-          {group.gallery.map((gallery, i) => (
-            <GalleryCard gallery={gallery} index={i} />
-          ))}
-        </ul>
-      </section>
-    )}
-
-    {group.projects.length > 0 && (
-      <section>
-        <h2 class="listing-heading">Projects · {group.projects.length}</h2>
-        <ul class="card-grid">
-          {group.projects.map((project, i) => (
-            <ProjectCard project={project} index={i} />
-          ))}
-        </ul>
-      </section>
-    )}
-  </div>
-
-  <p class="all-tags">
-    <a href="/tags">Browse all tags <span aria-hidden="true">→</span></a>
-  </p>
+  <PageHeading
+    model="grid"
+    title={tag}
+    description={`${summary} filed under this tag.`}
+  >
+    <div style="margin-top:10px"><More href="/tags/">All tags</More></div>
+  </PageHeading>
+  {group.blog.length > 0 && (
+    <Panel title="Posts">
+      <PostRows posts={group.blog} full descriptions />
+    </Panel>
+  )}
+  {group.projects.length > 0 && <h2 class="vh">Projects</h2>}
+  {group.projects.map((project, i) => (
+    <ProjectPanel project={project} span={odd && i === 0 ? "c12" : "c6"} />
+  ))}
+  {group.gallery.length > 0 && <h2 class="vh">Galleries</h2>}
+  {group.gallery.map((gallery, i) => (
+    <GalleryPanel
+      gallery={gallery}
+      span={`gal ${layout[i][0]}`}
+      height={layout[i][1]}
+    />
+  ))}
 </Layout>
-
-<style>
-  .all-tags {
-    margin-block-start: var(--space-l);
-    font-family: var(--font-mono);
-    font-size: var(--step--1);
-  }
-</style>

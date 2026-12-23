@@ -3,5 +3,18 @@
   "framework": "astro",
   "installCommand": "bun install --frozen-lockfile",
   "buildCommand": "bun run build",
-  "outputDirectory": "dist"
+  "outputDirectory": "dist",
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/blog/test-blog/",
+      "destination": "/blog/post-series/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/test-blog/:part(subpost|callouts)/",
+      "destination": "/blog/post-series/:part/",
+      "permanent": true
+    }
+  ]
 }

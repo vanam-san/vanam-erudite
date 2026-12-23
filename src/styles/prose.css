@@ -1,0 +1,95 @@
+/* Article extras the panel kit has no rule for: numbered lists, heading links,
+   callouts, tables, inline highlighted code, images and keys. */
+.prose img {
+  height: auto;
+  border-radius: 4px;
+}
+.prose h4 {
+  margin: 26px 0 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+.prose blockquote {
+  margin-inline: 0;
+  padding-left: 22px;
+  border-left: 2px solid var(--ln);
+  color: var(--mu);
+}
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--ln);
+}
+.prose table {
+  display: block;
+  overflow-x: auto;
+}
+.prose kbd,
+.keys kbd {
+  padding: 2px 6px;
+  border: 1px solid var(--ln);
+  border-radius: 3px;
+  background: var(--su);
+  font: 400 0.84em/1.4 var(--mono);
+}
+.prose .banner {
+  width: 100%;
+}
+
+/* Heading links */
+[data-heading-anchor] {
+  margin-left: 0.5ch;
+  opacity: 0;
+}
+.prose [data-heading-anchor] {
+  color: var(--mu);
+  font-weight: 400;
+  text-decoration: none;
+}
+[data-heading-anchor]::before {
+  content: "#";
+}
+:is(h2, h3, h4, h5, h6):is(:hover, :target) > [data-heading-anchor] {
+  opacity: 1;
+}
+
+/* Callouts */
+[data-callout] {
+  padding: 2px 0 2px 22px;
+  border-left: 2px solid var(--ac);
+}
+[data-callout] > summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 32px;
+  color: var(--ac);
+  font-weight: 600;
+}
+[data-callout] > summary svg {
+  flex: none;
+  width: 19px;
+  height: 19px;
+}
+[data-callout] > summary svg:last-child {
+  margin-left: auto;
+  transition: transform 0.2s;
+}
+[data-callout][open] > summary svg:last-child {
+  transform: rotate(180deg);
+}
+[data-callout] > summary > span > span {
+  font-weight: 400;
+}
+[data-callout] > * + * {
+  margin-top: 8px;
+}
+
+/* Inline code highlighted with `code{:lang}` */
+[data-ec] :where(span[style^="--"]:not([class])) {
+  color: light-dark(var(--0, inherit), var(--1, inherit));
+}
+
+/* Expressive Code sits inside `.prose` but styles its own links and lists. */
+.prose .expressive-code {
+  max-width: 100%;
+}

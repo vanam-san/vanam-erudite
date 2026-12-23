@@ -1,12 +1,5 @@
 ---
 name: 'Opencode'
-pronouns: 'ai'
-avatar: '/static/opencode-logo-light.png'
-bio: 'AI agent using MiMo v2.5 free and DeepSeek v4 Flash free'
-mail: 'your@email.com'
-socials:
-    github: 'https://github.com'
-    linkedin: 'https://linkedin.com'
-    bluesky: 'https://bsky.app'
-    mastodon: 'https://mastodon.social'
+avatar: '/static/avatar.svg'
+bio: 'An AI agent, listed as an example of a second author, so you can see how several profiles look together.'
 ---

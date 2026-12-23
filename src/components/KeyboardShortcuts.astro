@@ -1,200 +1,40 @@
 ---
 /* Keyboard shortcuts dialog — native <dialog>, opened with `?`. */
+const SHORTCUTS = [
+  { keys: ["Ctrl/⌘", "K"], action: "Open search" },
+  { keys: ["/"], action: "Open search" },
+  { keys: ["?"], action: "Show these shortcuts" },
+  { keys: ["Ctrl/⌘", "Shift", "/"], action: "Show these shortcuts" },
+  { keys: ["↑", "↓"], action: "Move through results" },
+  { keys: ["←", "→"], action: "Move through photos" },
+  { keys: ["Esc"], action: "Close" },
+]
 ---
 
-<dialog id="shortcuts-dialog" aria-label="Keyboard shortcuts">
-  <form method="dialog">
-    <header>
-      <h2>Keyboard Shortcuts</h2>
-      <button
-        type="button"
-        class="shortcuts-close"
-        aria-label="Close shortcuts dialog"
-        data-close-shortcuts
-      >
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          width="18"
-          height="18"
-          aria-hidden="true"
-        >
-          <line x1="18" y1="6" x2="6" y2="18"></line>
-          <line x1="6" y1="6" x2="18" y2="18"></line>
-        </svg>
-      </button>
-    </header>
-    <ul class="shortcuts-list">
-      <li class="shortcuts-row">
-        <span class="shortcuts-keys"><kbd>Ctrl/⌘</kbd><kbd>Shift</kbd><kbd>/</kbd></span>
-        <span class="shortcuts-desc">Show keyboard shortcuts</span>
+<dialog id="shortcuts-dialog" class="keys" aria-labelledby="shortcuts-title">
+  <div class="sh">
+    <h2 id="shortcuts-title">Keyboard shortcuts</h2>
+  </div>
+  <ul>
+    {SHORTCUTS.map(({ keys, action }) => (
+      <li>
+        <span>
+          {keys.map((key) => (
+            <>
+              <kbd>{key}</kbd>{" "}
+            </>
+          ))}
+        </span>
+        <span>{action}</span>
       </li>
-      <li class="shortcuts-row">
-        <span class="shortcuts-keys"
-          ><kbd>Ctrl/⌘</kbd><span class="shortcuts-sep">+</span><kbd>K</kbd></span
-        >
-        <span class="shortcuts-desc">Open command palette</span>
-      </li>
-      <li class="shortcuts-row">
-        <span class="shortcuts-keys"><kbd>?</kbd><kbd>/</kbd></span>
-        <span class="shortcuts-desc">Show shortcuts or open search</span>
-      </li>
-      <li class="shortcuts-row">
-        <span class="shortcuts-keys"><kbd>Esc</kbd></span>
-        <span class="shortcuts-desc">Close dialog / palette</span>
-      </li>
-      <li class="shortcuts-row">
-        <span class="shortcuts-keys"
-          ><kbd>↑</kbd><span class="shortcuts-sep">+</span><kbd>↓</kbd></span
-        >
-        <span class="shortcuts-desc">Navigate results</span>
-      </li>
-      <li class="shortcuts-row">
-        <span class="shortcuts-keys"><kbd>↵</kbd></span>
-        <span class="shortcuts-desc">Open selected result</span>
-      </li>
-    </ul>
-    <footer>
-      <label class="shortcuts-hint">
-        <input type="checkbox" id="character-shortcuts" checked />
-        Enable single-character shortcuts
-      </label>
-    </footer>
-  </form>
+    ))}
+  </ul>
+  <label>
+    <input type="checkbox" id="character-shortcuts" checked>
+    Use the single-key shortcuts
+  </label>
+  <button type="button" class="b" data-close-shortcuts>Close</button>
 </dialog>
-
-<style>
-  dialog {
-    width: calc(100% - var(--space-l) * 2);
-    max-width: 24rem;
-    margin: auto;
-    padding: 0;
-    color: var(--foreground);
-    background: var(--background);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    box-shadow: 0 16px 48px rgb(0 0 0 / 0.25);
-    opacity: 0;
-    transform: scale(0.96) translateY(8px);
-    transition:
-      opacity 0.2s ease,
-      transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-
-    &::backdrop {
-      background: color-mix(in oklab, var(--background) 60%, transparent);
-      backdrop-filter: blur(var(--blur-sm));
-    }
-  }
-
-  dialog[open] {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
-
-  header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: var(--space-s) var(--space-s) var(--space-xs);
-    border-bottom: 1px solid var(--border);
-  }
-
-  h2 {
-    font-family: var(--font-display);
-    font-size: var(--step-0);
-    font-weight: var(--font-weight-medium);
-    letter-spacing: var(--tracking-wide);
-  }
-
-  .shortcuts-close {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 28px;
-    height: 28px;
-    color: var(--muted-foreground);
-    border-radius: var(--radius-sm);
-    transition:
-      color 0.15s ease,
-      background-color 0.15s ease;
-
-    &:hover {
-      color: var(--foreground);
-      background-color: var(--muted);
-    }
-  }
-
-  .shortcuts-list {
-    padding: var(--space-xs) var(--space-s);
-  }
-
-  .shortcuts-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-s);
-    padding: var(--space-2xs) 0;
-  }
-
-  .shortcuts-keys {
-    display: flex;
-    flex-shrink: 0;
-    align-items: center;
-    gap: var(--space-3xs);
-
-    kbd {
-      min-width: 1.5em;
-      padding: 2px 6px;
-      font-family: var(--font-mono);
-      font-size: var(--step--2);
-      line-height: 1.4;
-      color: var(--foreground);
-      text-align: center;
-      background: var(--muted);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-xs);
-    }
-  }
-
-  .shortcuts-sep {
-    font-size: var(--step--3);
-    color: var(--muted-foreground);
-  }
-
-  .shortcuts-desc {
-    font-family: var(--font-sans);
-    font-size: var(--step--1);
-    color: var(--muted-foreground);
-    text-align: right;
-  }
-
-  footer {
-    padding: var(--space-xs) var(--space-s);
-    text-align: center;
-    border-top: 1px solid var(--border);
-  }
-
-  .shortcuts-hint {
-    font-family: var(--font-mono);
-    font-size: var(--step--3);
-    color: var(--muted-foreground);
-
-    kbd {
-      font-family: var(--font-mono);
-      font-size: inherit;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    dialog {
-      transition: none;
-    }
-  }
-</style>
 
 <script>
   const preferenceKey = "erudite-character-shortcuts"
@@ -210,7 +50,9 @@
       .querySelector("[data-close-shortcuts]")
       ?.addEventListener("click", () => dialog.close())
 
-    const preference = dialog.querySelector<HTMLInputElement>("#character-shortcuts")
+    const preference = dialog.querySelector<HTMLInputElement>(
+      "#character-shortcuts",
+    )
     if (preference) {
       try {
         preference.checked = localStorage.getItem(preferenceKey) !== "off"
@@ -224,20 +66,45 @@
   }
 
   document.addEventListener("click", (event) => {
-    if (!(event.target instanceof Element) || !event.target.closest("[data-open-shortcuts]")) return
+    if (
+      !(event.target instanceof Element) ||
+      !event.target.closest("[data-open-shortcuts]")
+    )
+      return
     document.querySelector<HTMLDialogElement>("#shortcuts-dialog")?.showModal()
   })
 
   document.addEventListener("keydown", (event) => {
-    if (event.defaultPrevented || event.isComposing || event.repeat || event.altKey) return
-    const dialog = document.querySelector<HTMLDialogElement>("#shortcuts-dialog")
-    if (!dialog || document.querySelector('#cmd-overlay[data-open="true"], dialog[open]:not(#shortcuts-dialog)')) return
+    if (
+      event.defaultPrevented ||
+      event.isComposing ||
+      event.repeat ||
+      event.altKey
+    )
+      return
+    const dialog =
+      document.querySelector<HTMLDialogElement>("#shortcuts-dialog")
+    if (
+      !dialog ||
+      document.querySelector(
+        '#cmd-overlay[data-open="true"], dialog[open]:not(#shortcuts-dialog)',
+      )
+    )
+      return
 
     const modified = event.ctrlKey || event.metaKey
-    const helpChord = modified && event.shiftKey && (event.code === "Slash" || event.key === "?")
-    const typing = event.target instanceof HTMLElement &&
-      (event.target.isContentEditable || event.target.matches("input, textarea, select"))
-    const singleKey = !modified && !typing && event.key === "?" &&
+    const helpChord =
+      modified &&
+      event.shiftKey &&
+      (event.code === "Slash" || event.key === "?")
+    const typing =
+      event.target instanceof HTMLElement &&
+      (event.target.isContentEditable ||
+        event.target.matches("input, textarea, select"))
+    const singleKey =
+      !modified &&
+      !typing &&
+      event.key === "?" &&
       dialog.querySelector<HTMLInputElement>("#character-shortcuts")?.checked
 
     if (helpChord || singleKey) {
@@ -247,7 +114,5 @@
     }
   })
 
-  document.addEventListener("astro:page-load", initShortcuts)
-  document.addEventListener("astro:after-swap", initShortcuts)
   initShortcuts()
 </script>

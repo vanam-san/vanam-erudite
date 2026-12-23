@@ -1,135 +1,56 @@
-/* ═══ Site palettes — HANCORE-linux Omarchy theme archive ═══
- *
- * One `:root[data-palette="<id>"]` block per entry in `src/lib/themes.ts`
- * (plus the built-in `ocean-depths`, which intentionally has no block and
- * inherits the `light-dark()` defaults from `color.css`).
- *
- * Each block overrides only the semantic tokens; glassmorphism, glow, and
- * grain helpers in `color.css` derive from these via `color-mix()`, so they
- * follow every palette automatically.
- *
- * `--theme-dot` mirrors the palette accent for the theme-menu trigger.
- * Source palettes: https://github.com/HANCORE-linux/HANCORE-linux/blob/main/THEMES.md
- */
-
-/* Legacy light/dark override (e.g. Ocean Depths + explicit choice).
- * Kept generic and first so per-palette blocks below win on conflicts. */
-:root[data-theme="light"] {
+/* Six palettes, chosen by `data-palette` on <html>. Keep the ids and the four
+   swatch values in step with `src/lib/themes.ts`. */
+:root {
+  color-scheme: dark;
+  --bg: #0e0f0d;
+  --fg: #e8e4d8;
+  --ac: #e5a440;
+  --mu: #a39d8f;
+  --su: #191a17;
+  --ln: color-mix(in oklab, #e8e4d8 16%, #0e0f0d);
+}
+:root[data-palette="carboncopy"] {
+  color-scheme: dark;
+  --bg: #111418;
+  --fg: #e4e8ee;
+  --ac: #74aefc;
+  --mu: #9aa3b0;
+  --su: #1b2027;
+  --ln: color-mix(in oklab, #e4e8ee 16%, #111418);
+}
+:root[data-palette="verdigris"] {
+  color-scheme: dark;
+  --bg: #0b1311;
+  --fg: #d9e6e0;
+  --ac: #7cd3b1;
+  --mu: #8fa69c;
+  --su: #14201c;
+  --ln: color-mix(in oklab, #d9e6e0 16%, #0b1311);
+}
+:root[data-palette="ledgerpaper"] {
   color-scheme: light;
+  --bg: #f3eee2;
+  --fg: #22201b;
+  --ac: #a83f26;
+  --mu: #665f52;
+  --su: #ebe4d4;
+  --ln: color-mix(in oklab, #22201b 16%, #f3eee2);
 }
-
-:root[data-theme="dark"] {
-  color-scheme: dark;
-}
-
-:root[data-palette="banish"] {
-  --theme-dot: #ff2fb3;
-  --background: #0c0b0d;
-  --foreground: #d8d1cc;
-  --primary: #ff2fb3;
-  --primary-foreground: #0c0b0d;
-  --secondary: #6c70e0;
-  --muted: #19181a;
-  --muted-foreground: #7d8581;
-  --destructive: #ff4a78;
-  --border: #7d8581;
-  --ring: #ff2fb3;
-  --grain-opacity: 0.04;
-  color-scheme: dark;
-}
-
-:root[data-palette="harbor"] {
-  --theme-dot: #365b87;
-  --background: #dfe4c4;
-  --foreground: #1c2d28;
-  --primary: #365b87;
-  --primary-foreground: #ffffff;
-  --secondary: #4c6c94;
-  --muted: #ecebbd;
-  --muted-foreground: #606c68;
-  --destructive: #b14752;
-  --border: #606c68;
-  --ring: #365b87;
-  --grain-opacity: 0.02;
+:root[data-palette="blueprint"] {
   color-scheme: light;
+  --bg: #e6eaee;
+  --fg: #18212c;
+  --ac: #2c5b86;
+  --mu: #56616e;
+  --su: #dce2e8;
+  --ln: color-mix(in oklab, #18212c 16%, #e6eaee);
 }
-
-:root[data-palette="inkypinky"] {
-  --theme-dot: #a795ed;
-  --background: #13131d;
-  --foreground: #c8c8c8;
-  --primary: #a795ed;
-  --primary-foreground: #13131d;
-  --secondary: #ea90a8;
-  --muted: #222030;
-  --muted-foreground: #817d91;
-  --destructive: #ea90a8;
-  --border: #817d91;
-  --ring: #a795ed;
-  --grain-opacity: 0.04;
-  color-scheme: dark;
-}
-
-:root[data-palette="moodpeak"] {
-  --theme-dot: #4ecdc4;
-  --background: #181c22;
-  --foreground: #e0e6ed;
-  --primary: #4ecdc4;
-  --primary-foreground: #181c22;
-  --secondary: #6a85ff;
-  --muted: #23272d;
-  --muted-foreground: #7b8599;
-  --destructive: #ff7b92;
-  --border: #7b8599;
-  --ring: #4ecdc4;
-  --grain-opacity: 0.04;
-  color-scheme: dark;
-}
-
-:root[data-palette="thegreek"] {
-  --theme-dot: #924025;
-  --background: #d0d0c8;
-  --foreground: #242424;
-  --primary: #924025;
-  --primary-foreground: #fff9ed;
-  --secondary: #2e3125;
-  --muted: #dcdcd4;
-  --muted-foreground: #59574d;
-  --destructive: #db0030;
-  --border: #59574d;
-  --ring: #924025;
-  --grain-opacity: 0.02;
+:root[data-palette="manila"] {
   color-scheme: light;
-}
-
-:root[data-palette="turbonite"] {
-  --theme-dot: #ed9a1d;
-  --background: #0b0c0c;
-  --foreground: #eae9e3;
-  --primary: #ed9a1d;
-  --primary-foreground: #0b0c0c;
-  --secondary: #847b4e;
-  --muted: #17181a;
-  --muted-foreground: #7f7b71;
-  --destructive: #f24331;
-  --border: #7f7b71;
-  --ring: #ed9a1d;
-  --grain-opacity: 0.04;
-  color-scheme: dark;
-}
-
-:root[data-palette="whitegold"] {
-  --theme-dot: #005c32;
-  --background: #dedbc8;
-  --foreground: #0c0c14;
-  --primary: #005c32;
-  --primary-foreground: #dedbc8;
-  --secondary: #725c0a;
-  --muted: #e9e6d3;
-  --muted-foreground: #665e4a;
-  --destructive: #4b0304;
-  --border: #665e4a;
-  --ring: #005c32;
-  --grain-opacity: 0.02;
-  color-scheme: light;
+  --bg: #ece1c8;
+  --fg: #2b261c;
+  --ac: #74501a;
+  --mu: #675b45;
+  --su: #e3d6b8;
+  --ln: color-mix(in oklab, #2b261c 16%, #ece1c8);
 }

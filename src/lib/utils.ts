@@ -7,6 +7,14 @@ export function formatDate(date: Date): string {
   }).format(date)
 }
 
+export function formatMonth(date: Date): string {
+  return new Intl.DateTimeFormat("en-US", {
+    year: "numeric",
+    month: "short",
+    timeZone: "UTC",
+  }).format(date)
+}
+
 export function formatShortDate(date: Date): string {
   return new Intl.DateTimeFormat("en-US", {
     month: "short",
@@ -37,3 +45,16 @@ export function getWordCount(body: string): number {
 export function getReadingTime(wordCount: number): number {
   return Math.ceil(wordCount / 238)
 }
+
+/** Address of a tag page. Tags may contain spaces. */
+export const tagHref = (tag: string) =>
+  `/tags/${encodeURIComponent(tag.toLowerCase())}/`
+
+export const readingTime = (body = "") => getReadingTime(getWordCount(body))
+
+/** JSON-LD that is safe inside a <script> element. */
+export const jsonLd = (data: object) =>
+  JSON.stringify({ "@context": "https://schema.org", ...data }).replace(
+    /</g,
+    "\\u003c",
+  )

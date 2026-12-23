@@ -1,17 +1,18 @@
 ---
 title: 'How to Set Up the Astro Developer Portfolio Template'
-description: 'Install and customize the Vanam Erudite Astro website template to build a developer portfolio, personal blog, or project showcase.'
+description: 'Install this free Astro portfolio template, replace the sample content, and deploy your own developer portfolio, blog, or project showcase.'
 date: 2026-07-30
+updated: 2026-12-23
 authors: ['vanam']
 tags: ['setup', 'astro', 'guide']
 pinned: true
 ---
 
-Vanam Erudite is an open-source Astro portfolio website template for developers. It comes with a homepage, Markdown blog, project listings, and a photo gallery. This guide walks you through installing the template, replacing the sample content, and preparing your site for deployment.
+vanam-erudite is an open-source Astro portfolio website template for developers. It comes with a homepage, Markdown blog, project listings, and a photo gallery. This guide walks you through installing the template, replacing the sample content, and preparing your site for deployment.
 
 ## Prerequisites
 
-- [Bun](https://bun.sh/) (recommended) or Node.js ≥ 22
+- [Bun](https://bun.sh/) (recommended) or Node.js 22.12 or newer
 
 ## Installation
 
@@ -27,7 +28,7 @@ Start the dev server:
 bun run dev
 ```
 
-Visit `http://localhost:4321`. Press `⌘K` (or `/`) any time to try the command palette — in dev it searches titles; production builds get full-text search via a Pagefind index generated at build time.
+Visit `http://localhost:4321`. Press `⌘K` (or `/`) any time to try the search. In development it matches titles only. Production builds get full-text search from a Pagefind index made during the build.
 
 ## Configuration
 
@@ -40,39 +41,50 @@ export const SITE = {
   locale: "en-US",
   dir: "ltr",
   defaultPageImage: "/static/opengraph-image.png",
-  defaultPostImage: "/static/1200x630.png",
+  defaultPostImage: "/static/opengraph-image.png",
 }
 
 export const HERO = {
   name: "Your Name",
   title: "Your Title",
   bio: "Short bio about yourself.",
+  portrait: "/static/you.jpg",
+  portraitAlt: "What your photo shows",
 }
 
 export const NAVIGATION = [
-  { href: "/about", label: "About" },
-  { href: "/blog", label: "Blog" },
-  { href: "/gallery", label: "Gallery" },
-  { href: "/projects", label: "Projects" },
+  { href: "/about/", label: "About" },
+  { href: "/blog/", label: "Blog" },
+  { href: "/projects/", label: "Projects" },
+  { href: "/gallery/", label: "Gallery" },
+  { href: "/contact/", label: "Contact" },
 ]
 
-export const SOCIALS = [
-  { href: "https://github.com/yourusername", label: "GitHub", icon: GitHub },
-  { href: "https://twitter.com/yourusername", label: "Twitter", icon: Twitter },
-  { href: "mailto:your@email.com", label: "Email", icon: Email },
-  { href: "/rss.xml", label: "RSS", icon: RSS },
-]
+export const CONTACT = {
+  email: "your@email.com",
+  topics: ["A question", "Working together"],
+  links: [{ href: "https://github.com/yourusername", label: "GitHub" }],
+}
+
+export const CREDIT = {
+  show: true,
+  name: "Your Name",
+  url: "https://example.com",
+}
 ```
 
-`HERO` drives the homepage introduction. `NAVIGATION` renders the shared top navigation (Home is added automatically). Also set `site:` in `astro.config.ts` to your production domain — canonical URLs, sitemap, and RSS depend on it.
+Set `TEMPLATE.showcase` to `false` in the same file. The homepage then introduces you, using `HERO`, instead of advertising this template. `FIGURES` holds the four numbers on the homepage: use ones you can support, or empty the list to remove the row. `CREDIT` is the "made by" line in the footer.
+
+Keep the slash at the end of every page address. Also set `site:` in `astro.config.ts` to your production domain. Canonical links, the sitemap, and the feed depend on it.
 
 ## Images
 
 Replace the placeholders in `public/static/`:
 
-- `avatar.svg` — homepage avatar placeholder (replace with your square photo, ~500px)
-- `opengraph-image.png`, `1200x630.png`, `twitter-card.png` — social cards
-- `logo.png` / `logo.svg` — header brand mark (or edit `src/assets/logo.svg`)
+- `avatar.svg`: the portrait placeholder. Add your own photo, then set `HERO.portrait` and `HERO.portraitAlt` for the homepage and the About page, and `avatar` in your author file
+- `opengraph-image.png`: the card shown when a page is shared, 1200 by 630 pixels
+
+The favicons are in `public/`. The name in the header comes from `SITE.title`.
 
 ## Adding Content
 
@@ -102,6 +114,8 @@ Create markdown files in `src/content/projects/`:
 name: 'Project Name'
 description: 'Description'
 link: 'https://github.com/you/project'
+results:
+  - 'One result you can measure'
 tags: ['TypeScript', 'React']
 startDate: 2024-01-01
 endDate: 2024-06-01
@@ -120,11 +134,18 @@ description: 'Description'
 date: 2026-01-01
 cover: './cover.jpg'
 photos:
-  - './photo1.jpg'
-  - './photo2.jpg'
+  - src: './photo1.jpg'
+    alt: 'What the photo shows'
+    caption: 'Optional caption'
+  - src: './photo2.jpg'
+    alt: 'What the photo shows'
 draft: false
 ---
 ```
+
+A plain path such as `'./photo1.jpg'` works too, but then visitors who can't see the photo get no description. The site publishes resized copies without the location and camera details stored in your files.
+
+The gallery page arranges itself for any number of galleries. With none, it leaves the menu.
 
 ### Authors
 
@@ -133,21 +154,21 @@ Create files in `src/content/authors/`:
 ```markdown
 ---
 name: 'Your Name'
-avatar: 'https://avatars.githubusercontent.com/u/...'
+avatar: '/static/you.jpg'
 bio: 'Your bio'
 socials:
   github: 'https://github.com/you'
 ---
 ```
 
-`avatar` accepts a full URL or a `/static/...` path. `pronouns`, `mail`, and `bio` are optional.
+`avatar` accepts a `/static/...` path or a full URL. A local file is better, because an outside address sees every visitor. `mail`, `bio`, and `socials` are optional.
 
 ## Environment Variables
 
-Copy `.env.example` to `.env` and fill in (all optional — the site works without them):
+Copy `.env.example` to `.env` and fill in. All of them are optional:
 
-- `UMAMI_WEBSITE_ID` (+ `UMAMI_HOST`, defaults to `cloud.umami.is`) — Umami analytics
-- `GISCUS_REPO`, `GISCUS_REPO_ID`, `GISCUS_CATEGORY`, `GISCUS_CATEGORY_ID` — Giscus comments (values from [giscus.app](https://giscus.app))
+- `UMAMI_WEBSITE_ID` (+ `UMAMI_HOST`, defaults to `cloud.umami.is`): Umami analytics
+- `GISCUS_REPO`, `GISCUS_REPO_ID`, `GISCUS_CATEGORY`, `GISCUS_CATEGORY_ID`: Giscus comments (values from [giscus.app](https://giscus.app))
 
 ## Deployment
 
@@ -157,4 +178,12 @@ Build and deploy to your preferred platform:
 bun run build
 ```
 
-The output is in `dist/`. Deploy to Vercel, Netlify, Cloudflare Pages, or any static host — the Pagefind search bundle is generated into `dist/pagefind/`, nothing extra to configure. Set `site:` in `astro.config.ts` to your production domain first.
+The output is in `dist/`. Deploy it to Vercel, Netlify, Cloudflare Pages, or any static host. The search index is part of the output, so there is nothing extra to set up.
+
+Then run the site check:
+
+```bash
+bun run check:seo
+```
+
+It reads the finished pages and reports missing descriptions, broken links, and sample text you haven't replaced yet.

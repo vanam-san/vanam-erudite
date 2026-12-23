@@ -1,32 +1,36 @@
 ---
-import MetaPage from "@/components/MetaPage.astro"
-import Layout from "@/layouts/Layout.astro"
-import CurrencyTracker from "@/components/bento/CurrencyTracker.astro"
 import BouncingSquare from "@/components/bento/BouncingSquare.astro"
 import CRTClock from "@/components/bento/CRTClock.astro"
+import CurrencyTracker from "@/components/bento/CurrencyTracker.astro"
 import MatrixRain from "@/components/bento/MatrixRain.astro"
 import Starfield from "@/components/bento/Starfield.astro"
 import WaveInterference from "@/components/bento/WaveInterference.astro"
+import MetaPage from "@/components/MetaPage.astro"
+import PageHeading from "@/components/PageHeading.astro"
+import { TEMPLATE } from "@/consts"
+import Layout from "@/layouts/Layout.astro"
 ---
 
-<Layout crumbs={[{ label: "Playground", href: "/playground" }]}>
+<Layout crumbs={[{ label: "Playground", href: "/playground/" }]}>
   <MetaPage
     slot="head"
-    title="Experimental Bento Cards"
-    description="A playground of experimental bento cards: live data feeds and generative visuals built with Astro."
+    title={TEMPLATE.showcase
+      ? "Experimental Bento Cards in Astro"
+      : "Playground"}
+    description={TEMPLATE.showcase
+      ? "Six small experiments built with Astro and plain TypeScript: a starfield, a clock, falling text, a bouncing square, currency rates, and waves."
+      : "Six small experiments that run in your browser: a starfield, a clock, falling text, a bouncing square, currency rates, and waves."}
   />
-
-  <div class="page-header">
-    <h1 class="page-title">Experimental Bento Cards</h1>
-    <p class="page-description">Live data feeds and generative visuals</p>
-  </div>
-
-  <div class="bento-grid bento-grid-playground">
-    <Starfield />
-    <CRTClock />
-    <MatrixRain />
-    <BouncingSquare />
-    <CurrencyTracker />
-    <WaveInterference />
-  </div>
+  <PageHeading
+    model="rack"
+    title="Experimental Bento Cards"
+    description="Live data feeds and generative visuals"
+  />
+  <h2 class="vh">Cards</h2>
+  <Starfield />
+  <CRTClock />
+  <MatrixRain />
+  <BouncingSquare />
+  <CurrencyTracker />
+  <WaveInterference />
 </Layout>

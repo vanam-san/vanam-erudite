@@ -1,140 +1,96 @@
 ---
-import { Image } from "astro:assets"
-import type { ImageMetadata } from "astro"
+import { getImage, Image } from "astro:assets"
+import type { Photo } from "@/lib/content"
 
-type Props = {
-  photos: ImageMetadata[]
-  title?: string
-}
+type Props = { photos: Photo[] }
 
-const { photos, title = "" } = Astro.props
+const { photos } = Astro.props
+
+// The viewer opens a resized copy. Processing also drops the camera, place and
+// author details stored in the original file, which is never published.
+const items = await Promise.all(
+  photos.map(async (photo) => ({
+    ...photo,
+    large: await getImage({
+      src: photo.src,
+      width: Math.min(photo.src.width, 1600),
+      quality: 70,
+    }),
+  })),
+)
 ---
 
-<gallery-grid>
-  {photos.map((photo, index) => (
-    <button
-      data-gallery-thumb
-      data-index={index}
-      data-full-src={photo.src}
-      data-full-width={photo.width}
-      data-full-height={photo.height}
-      aria-label={`${title ? `${title} - ` : ""}Photo ${index + 1}`}
-    >
-      <Image
-        src={photo}
-        alt={title ? `${title} - Photo ${index + 1}` : `Gallery photo ${index + 1}`}
-        width={600}
-        height={400}
-        loading="lazy"
-      />
-    </button>
+<div class="mas">
+  {items.map(({ src, alt, caption, large }, i) => (
+    <figure>
+      <button
+        type="button"
+        data-photo={large.src}
+        data-caption={caption ?? ""}
+        aria-label={`Open full screen: ${alt}`}
+      >
+        <Image
+          src={src}
+          alt={alt}
+          width={960}
+          widths={[400, 640, 960]}
+          sizes="(max-width: 860px) 100vw, 380px"
+          loading={i < 3 ? "eager" : "lazy"}
+        />
+      </button>
+      {caption && <figcaption>{caption}</figcaption>}
+    </figure>
   ))}
-</gallery-grid>
+</div>
+
+<dialog class="view" aria-label="Photo viewer">
+  <img alt="">
+  <div class="bar">
+    <p aria-live="polite"></p>
+    <span class="mo"></span>
+    <div class="btns">
+      <button type="button" class="b" data-step="-1">Previous</button>
+      <button type="button" class="b" data-step="1">Next</button>
+      <button type="button" class="b" data-close>Close</button>
+    </div>
+  </div>
+</dialog>
 
 <script>
-  function initLightbox() {
-    const grid = document.querySelector("gallery-grid")
-    if (!grid) return
+  const viewer = document.querySelector<HTMLDialogElement>(".view")!
+  const image = viewer.querySelector("img")!
+  const caption = viewer.querySelector("p")!
+  const counter = viewer.querySelector(".mo")!
+  const photos = [
+    ...document.querySelectorAll<HTMLButtonElement>("[data-photo]"),
+  ]
+  let current = 0
 
-    const thumbs = grid.querySelectorAll("[data-gallery-thumb]")
-    if (!thumbs.length) return
-
-    const images: { src: string; alt: string }[] = []
-    thumbs.forEach((thumb) => {
-      const img = thumb.querySelector("img")
-      const fullSrc = thumb.getAttribute("data-full-src")
-      if (img && fullSrc) {
-        images.push({
-          src: fullSrc,
-          alt: img.alt,
-        })
-      }
-    })
-
-    let overlay = document.querySelector(".lightbox-overlay") as HTMLElement
-    if (!overlay) {
-      overlay = document.createElement("div")
-      overlay.className = "lightbox-overlay"
-      overlay.innerHTML = `
-        <button class="lightbox-close" aria-label="Close">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-        </button>
-        <button class="lightbox-prev" aria-label="Previous image">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="15 18 9 12 15 6"></polyline>
-          </svg>
-        </button>
-        <img alt="" />
-        <button class="lightbox-next" aria-label="Next image">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="9 18 15 12 9 6"></polyline>
-          </svg>
-        </button>
-        <div class="lightbox-counter"></div>
-      `
-      document.body.appendChild(overlay)
-    }
-
-    const lbImage = overlay.querySelector("img") as HTMLImageElement
-    const lbCounter = overlay.querySelector(".lightbox-counter") as HTMLElement
-    const lbClose = overlay.querySelector(
-      ".lightbox-close",
-    ) as HTMLButtonElement
-    const lbPrev = overlay.querySelector(".lightbox-prev") as HTMLButtonElement
-    const lbNext = overlay.querySelector(".lightbox-next") as HTMLButtonElement
-
-    let current = 0
-
-    function show() {
-      lbImage.src = images[current].src
-      lbImage.alt = images[current].alt
-      lbCounter.textContent = `${current + 1} / ${images.length}`
-      overlay.setAttribute("data-open", "")
-      document.body.style.overflow = "hidden"
-      lbClose.focus()
-    }
-
-    function hide() {
-      overlay.removeAttribute("data-open")
-      document.body.style.overflow = ""
-      ;(thumbs[current] as HTMLElement)?.focus()
-    }
-
-    function prev() {
-      current = (current - 1 + images.length) % images.length
-      show()
-    }
-
-    function next() {
-      current = (current + 1) % images.length
-      show()
-    }
-
-    thumbs.forEach((thumb, i) => {
-      thumb.addEventListener("click", () => {
-        current = i
-        show()
-      })
-    })
-
-    lbClose.onclick = hide
-    overlay.onclick = (e) => {
-      if (e.target === overlay) hide()
-    }
-    lbPrev.onclick = prev
-    lbNext.onclick = next
-
-    document.onkeydown = (e) => {
-      if (!overlay.hasAttribute("data-open")) return
-      if (e.key === "Escape") hide()
-      if (e.key === "ArrowLeft") prev()
-      if (e.key === "ArrowRight") next()
-    }
+  function show(index: number) {
+    current = (index + photos.length) % photos.length
+    const { photo, caption: text } = photos[current].dataset
+    image.src = photo!
+    image.alt = photos[current].querySelector("img")!.alt
+    caption.textContent = text || image.alt
+    counter.textContent = `${current + 1} / ${photos.length}`
   }
 
-  document.addEventListener("astro:page-load", initLightbox)
-  initLightbox()
+  photos.forEach((button, i) => {
+    button.addEventListener("click", () => {
+      show(i)
+      viewer.showModal()
+    })
+  })
+  viewer.addEventListener("click", (event) => {
+    const target = event.target as HTMLElement
+    const step = target.closest<HTMLElement>("[data-step]")?.dataset.step
+    if (step) show(current + Number(step))
+    else if (target.closest("[data-close]")) viewer.close()
+  })
+  viewer.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft") show(current - 1)
+    if (event.key === "ArrowRight") show(current + 1)
+  })
+  // Return to the photo that was on screen, not the one first opened.
+  viewer.addEventListener("close", () => photos[current].focus())
 </script>

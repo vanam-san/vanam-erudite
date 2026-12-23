@@ -1,0 +1,38 @@
+---
+import { formatDate, formatShortDate, readingTime } from "@/lib/utils"
+import type { CollectionEntry } from "astro:content"
+
+type Props = {
+  posts: CollectionEntry<"blog">[]
+  /** Show the year too. */
+  full?: boolean
+  descriptions?: boolean
+}
+
+const { posts, full = false, descriptions = false } = Astro.props
+const format = full ? formatDate : formatShortDate
+---
+
+<ul class:list={["rows", { full }]}>
+  {posts.map(({ id, data, body }) => (
+    <li class="post" data-tags={data.tags?.join("|").toLowerCase()}>
+      <a href={`/blog/${id}/`}>
+        <time datetime={data.date.toISOString()}>{format(data.date)}</time>
+        <span class="tt">
+          <strong>{data.title}</strong>
+          {descriptions && <span class="ds">{data.description}</span>}
+        </span>
+        <span class="mn">{readingTime(body)} min</span>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  /* Room for the year, so the date stays on one line. */
+  @media (min-width: 861px) {
+    .full a {
+      grid-template-columns: 116px minmax(0, 1fr) 62px;
+    }
+  }
+</style>

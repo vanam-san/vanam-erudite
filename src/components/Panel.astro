@@ -1,0 +1,16 @@
+---
+/* A titled panel. `span` is a grid class: wide, half, c3 to c12. */
+import type { HTMLAttributes } from "astro/types"
+
+type Props = HTMLAttributes<"section"> & { title: string; span?: string }
+
+const { title, span = "wide", class: className, ...rest } = Astro.props
+---
+
+<section class:list={["sec", span, className]} {...rest}>
+  <div class="sh">
+    <h2>{title}</h2>
+    <slot name="more" />
+  </div>
+  <div class="sb"><slot /></div>
+</section>

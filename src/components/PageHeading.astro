@@ -1,0 +1,38 @@
+---
+/* The heading panel every page except the homepage starts with: text on the
+   left, one slow 3D model on the right. Never put a photo here. */
+import Pause from "@/components/Pause.astro"
+
+type Props = {
+  title: string
+  description?: string
+  model?:
+    | "gap"
+    | "gimbal"
+    | "grid"
+    | "guard"
+    | "lens"
+    | "links"
+    | "pages"
+    | "rack"
+    | "slices"
+    | "stack"
+    | "steps"
+  /** Long titles keep the full width on phones; used by articles. */
+  large?: boolean
+}
+
+const { title, description, model = "stack", large = false } = Astro.props
+---
+
+<header class:list={["ph md", { lg: large }]}>
+  <div class="hc">
+    <h1>{title}</h1>
+    {description && <p>{description}</p>}
+    <slot />
+  </div>
+  <div class="mw" data-pagefind-ignore>
+    <i class:list={["mdl anim", `m-${model}`]} aria-hidden="true"></i>
+    <Pause />
+  </div>
+</header>

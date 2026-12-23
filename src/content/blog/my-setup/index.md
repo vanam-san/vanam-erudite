@@ -1,6 +1,6 @@
 ---
-title: 'My Setup'
-description: 'A curated list of the hardware and software I use daily for development, infrastructure, and productivity.'
+title: 'My Developer Setup: Hardware and Software'
+description: 'The hardware and software behind a daily developer setup, from the keyboard and monitor to the editor, terminal, and database tools.'
 date: 2024-01-15
 authors: ['vanam']
 tags: ['setup', 'productivity']

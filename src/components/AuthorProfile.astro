@@ -1,0 +1,56 @@
+---
+import { HERO } from "@/consts"
+import type { CollectionEntry } from "astro:content"
+
+type Props = {
+  author: CollectionEntry<"authors">
+  posts: number
+  /** Link the post count to the author's page. */
+  link?: boolean
+}
+
+const { author, posts, link = false } = Astro.props
+const { name, avatar, bio, mail, socials } = author.data
+const LABELS: Record<string, string> = {
+  github: "GitHub",
+  linkedin: "LinkedIn",
+  website: "Website",
+}
+const label = (key: string) =>
+  LABELS[key] ?? key.charAt(0).toUpperCase() + key.slice(1)
+const count = `${posts} ${posts === 1 ? "post" : "posts"}`
+---
+
+<div class="who">
+  <img
+    class="pt ava"
+    src={avatar}
+    alt={avatar === HERO.portrait ? HERO.portraitAlt : `Portrait of ${name}`}
+    width="150"
+    height="188"
+  >
+  <div>
+    {bio && <p>{bio}</p>}
+    <div class="btns" style="margin-top:20px">
+      {posts === 0 ? (
+        <span class="mo">No posts yet</span>
+      ) : (
+        link && (
+          <a class="b p" href={`/authors/${author.id}/`}>
+            {count}
+          </a>
+        )
+      )}
+      {Object.entries(socials ?? {}).map(([key, href]) => (
+        <a class="b" href={href} target="_blank" rel="me noopener">
+          {label(key)}
+        </a>
+      ))}
+      {mail && (
+        <a class="b" href={`mailto:${mail}`}>
+          Email
+        </a>
+      )}
+    </div>
+  </div>
+</div>

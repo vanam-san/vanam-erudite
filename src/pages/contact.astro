@@ -1,0 +1,152 @@
+---
+import MetaPage from "@/components/MetaPage.astro"
+import PageHeading from "@/components/PageHeading.astro"
+import Panel from "@/components/Panel.astro"
+import { CONTACT, TEMPLATE } from "@/consts"
+import Layout from "@/layouts/Layout.astro"
+---
+
+<Layout crumbs={[{ label: "Contact", href: "/contact/" }]}>
+  <MetaPage
+    slot="head"
+    type="ContactPage"
+    title="Contact"
+    description={TEMPLATE.showcase
+      ? "Ask a question about the Astro portfolio template, report a problem, or suggest a feature. The message opens in your own email app."
+      : "Have a question, a correction, or something to show? Pick a topic and send a message. It opens in your own email app, not in a form."}
+  />
+  <PageHeading
+    model="links"
+    title="Contact"
+    description="Have a question, a correction, or something to show? Send a message."
+  />
+
+  <Panel title="Write to me">
+    <div class="hello">
+      <fieldset>
+        <legend class="mut">
+          Pick at least one topic and the subject line fills itself in.
+        </legend>
+        {CONTACT.topics.map((topic) => (
+          <label class="chk">
+            <input
+              type="checkbox"
+              name="topic"
+              value={topic}
+              autocomplete="off"
+            >
+            <span>{topic}</span>
+          </label>
+        ))}
+      </fieldset>
+      <div>
+        <div class="mail">
+          <p><i>To</i>{CONTACT.email}</p>
+          <p>
+            <i>Subject</i
+            ><span id="subject" class="none" aria-live="polite"
+              >pick a topic</span
+            >
+          </p>
+        </div>
+        <div class="btns">
+          <a class="b p" id="send" href={`mailto:${CONTACT.email}`}>
+            Send an email
+          </a>
+          {CONTACT.links.map(({ href, label }) => (
+            <a class="b" href={href} target="_blank" rel="noopener">
+              {label}
+            </a>
+          ))}
+        </div>
+        <p class="mut" style="margin-top:20px">
+          This opens your own email app. The site has no form, so it never
+          receives or stores your message.
+        </p>
+      </div>
+    </div>
+  </Panel>
+
+  <Panel title="Useful to include" span="c6">
+    <div class="dots">
+      <ul style="margin:0">
+        <li>The address of the page you were on</li>
+        <li>What you expected and what happened</li>
+        <li>Your browser, if something looks wrong</li>
+        {TEMPLATE.showcase && (
+          <li>A link to your site, if you built it with this template</li>
+        )}
+      </ul>
+    </div>
+  </Panel>
+  <Panel title="Try these first" span="c6">
+    <div class="tb stk">
+      {TEMPLATE.showcase && (
+        <div>
+          <h3>
+            <a href="/blog/setup-guide/">Setup guide</a>
+          </h3>
+          <p>Installing, configuring, and deploying the template.</p>
+        </div>
+      )}
+      <div>
+        <h3><button type="button" data-open-palette>Search</button></h3>
+        <p>Every post, project, and gallery is indexed.</p>
+      </div>
+    </div>
+  </Panel>
+</Layout>
+
+<style>
+  fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  legend {
+    padding: 0;
+  }
+
+  h3 a,
+  h3 button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--ac);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+
+  h3 a:hover,
+  h3 button:hover {
+    color: var(--ac);
+  }
+</style>
+
+<script>
+  const topics = document.querySelectorAll<HTMLInputElement>('[name="topic"]')
+  const subject = document.querySelector("#subject")!
+  const send = document.querySelector<HTMLAnchorElement>("#send")!
+  const address = send.href
+  const placeholder = subject.textContent
+
+  function fill() {
+    const text = [...topics]
+      .filter((topic) => topic.checked)
+      .map((topic) => topic.value)
+      .join("; ")
+    subject.textContent = text || placeholder
+    subject.classList.toggle("none", !text)
+    send.href = text
+      ? `${address}?subject=${encodeURIComponent(text)}`
+      : address
+  }
+  for (const topic of topics) topic.addEventListener("change", fill)
+  fill()
+</script>

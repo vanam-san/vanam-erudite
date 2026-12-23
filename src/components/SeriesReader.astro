@@ -1,133 +1,44 @@
 <script is:inline>
+  /* A part's own address opens the shared page at that part. */
   ;(() => {
     const type = performance.getEntriesByType("navigation")[0]?.type
-    if (type && type !== "navigate") return
-    if (location.hash) return
-    let pathname = location.pathname.replace(/\/+$/, "")
-    try {
-      pathname = decodeURIComponent(pathname)
-    } catch {}
+    // On reload, back and forward the browser restores the reader's own place,
+    // and a hash already names one.
+    if ((type && type !== "navigate") || location.hash) return
     document
-      .querySelector(`article[data-embedded][data-url="${pathname}"]`)
+      .querySelector(
+        `[data-embedded][data-url="${CSS.escape(decodeURI(location.pathname))}"]`,
+      )
       ?.scrollIntoView({ behavior: "instant" })
   })()
 </script>
 
 <script>
-  import { hashId, normalizePath } from "@/lib/utils"
+  /* Keeps the address and the tab title in step with the part being read. */
+  const parts = [...document.querySelectorAll<HTMLElement>("[data-url]")]
 
-  const articles = [
-    ...document.querySelectorAll<HTMLElement>("article[data-url]"),
-  ]
-
-  const list = document.querySelector("page-nav nav ul ul")
-  const parentLink = list?.querySelector("a")
-  let crumb = list?.querySelector<HTMLElement>('li[data-depth="1"]')
-  if (list && !crumb) {
-    crumb = document.createElement("li")
-    crumb.dataset.depth = "1"
-    crumb.hidden = true
-    crumb.append(document.createElement("a"))
-    list.append(crumb)
-  }
-  const crumbLink = crumb?.querySelector("a")
-
-  const hashTarget = (hash: string) => {
-    try {
-      return document.getElementById(hashId(hash))
-    } catch {
-      return null
-    }
-  }
-
-  const localTarget = (link: HTMLAnchorElement) => {
-    if (link.getAttribute("href")?.startsWith("#")) return hashTarget(link.hash)
-    if (link.origin !== location.origin || link.search) return null
-    const article = articles.find(
-      (article) => article.dataset.url === normalizePath(link.pathname),
-    )
-    if (!article) return null
-    return link.hash ? (hashTarget(link.hash) ?? article) : article
-  }
-
-  const syncCrumb = (article: HTMLElement) => {
-    if (!crumb || !crumbLink || !parentLink) return
-    if (article === articles[0]) {
-      crumb.hidden = true
-      crumbLink.removeAttribute("aria-current")
-      parentLink.setAttribute("aria-current", "page")
-    } else {
-      crumb.hidden = false
-      crumbLink.href = article.dataset.url ?? ""
-      crumbLink.textContent =
-        article.querySelector("header h1")?.textContent ?? ""
-      crumbLink.setAttribute("aria-current", "page")
-      parentLink.removeAttribute("aria-current")
-    }
-  }
-
-  const sync = (article: HTMLElement, hash = "") => {
-    const { url, title } = article.dataset
-    if (!url) return
-    history.replaceState(history.state, "", url + hash)
-    if (title) document.title = title
-    syncCrumb(article)
-  }
-
-  document.addEventListener("click", (event) => {
-    if (
-      event.defaultPrevented ||
-      event.metaKey ||
-      event.ctrlKey ||
-      event.shiftKey ||
-      event.altKey
-    )
-      return
-    const link = (event.target as Element).closest?.("a[href]")
-    if (
-      !(link instanceof HTMLAnchorElement) ||
-      link.target ||
-      link.hasAttribute("download")
-    )
-      return
-    const target = localTarget(link)
-    const article = target?.closest<HTMLElement>("article[data-url]")
-    if (!target || !article) return
-    event.preventDefault()
-    if (target === articles[0]) {
-      scrollTo({ top: 0 })
-    } else {
-      target.scrollIntoView()
-    }
-    sync(article, target === article ? "" : link.hash)
-  })
-
-  const inBand = new Set<Element>()
-
-  const atBottom = () => {
+  function update() {
     const max = document.documentElement.scrollHeight - innerHeight
-    return max > 0 && scrollY >= max - 2
+    const line = innerHeight * 0.2
+    const current =
+      max > 0 && scrollY >= max - 2
+        ? parts.at(-1)
+        : (parts.findLast((part) => part.getBoundingClientRect().top <= line) ??
+          parts[0])
+    if (!current) return
+    const { url, title } = current.dataset
+    if (!url || url === decodeURI(location.pathname)) return
+    // Keep a link to a section while that section's part is being read.
+    const section = location.hash && document.querySelector(":target")
+    const inside = section && section !== current && current.contains(section)
+    history.replaceState(history.state, "", url + (inside ? location.hash : ""))
+    if (title) document.title = title
   }
 
-  const update = () => {
-    const current = atBottom()
-      ? articles[articles.length - 1]
-      : articles.find((article) => inBand.has(article))
-    if (current && current.dataset.url !== normalizePath(location.pathname)) {
-      sync(current)
-    }
-  }
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) inBand.add(entry.target)
-        else inBand.delete(entry.target)
-      }
-      update()
-    },
-    { rootMargin: "-20% 0px -79% 0px" },
-  )
-  for (const article of articles) observer.observe(article)
-  addEventListener("scroll", update, { passive: true })
+  // Wait for the reader: opening a part scrolls the page too, and that must not
+  // replace the address that was asked for.
+  let started = false
+  for (const type of ["wheel", "touchmove", "keydown", "pointerdown"])
+    addEventListener(type, () => (started = true), { passive: true })
+  addEventListener("scroll", () => started && update(), { passive: true })
 </script>
