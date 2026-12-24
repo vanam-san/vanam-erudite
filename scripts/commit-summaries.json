@@ -108,5 +108,6 @@
   "3e7de6d942d37786c6d4154e312535d35c2337f6": "Redesign the homepage around the template H1 and a compact identity strip, unify post, project, and gallery cards in a shared stylesheet, add Home-rooted breadcrumbs with BreadcrumbList JSON-LD, BlogPosting JSON-LD, an optional updated post date, related posts, and prev/next links, add a header search button and grouped footer, move Playground to secondary navigation, and trim Google Fonts weights.",
   "37a1c97549dfbec4e3c893d35ea2d68e9071b3b4": "Record the reviewed description for the redesign commit and regenerate the technical log.",
   "354df425402133b56b506cee27ba80461c6ce59f": "Set the package version to 2.5.0, record reviewed descriptions, and regenerate the technology and technical log pages.",
-  "f856b9b48ae148ff122cd4f36893b677bd96b36b": "Set the package version to 2.6.0, record one reviewed description, and refresh the technology and technical log pages."
+  "f856b9b48ae148ff122cd4f36893b677bd96b36b": "Set the package version to 2.6.0, record one reviewed description, and refresh the technology and technical log pages.",
+  "1ad816230841679d2a54bcac26e692186d5d1290": "Shorten the frame time of all 22 animated model files from 80 ms to 60 ms, without changing their frames."
 }
