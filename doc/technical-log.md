@@ -4,6 +4,15 @@
 
 Reviewed descriptions are based on commit diffs. File statuses use Git's name-status codes.
 
+## 2026-12-24 — docs: record the model loop speed-up in the technical log
+
+Commit `c7266eb1295a176b196de4814dd6b80ad4793bce`
+
+Provisional summary (Git subject): docs: record the model loop speed-up in the technical log
+
+- M · doc/technical-log.md
+- M · scripts/commit-summaries.json
+
 ## 2026-12-24 — perf(ui): speed up the 3D model loops
 
 Commit `1ad816230841679d2a54bcac26e692186d5d1290`
