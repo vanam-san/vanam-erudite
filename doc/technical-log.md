@@ -4,6 +4,15 @@
 
 Reviewed descriptions are based on commit diffs. File statuses use Git's name-status codes.
 
+## 2026-12-24 — docs: record the CODEOWNERS commit in the technical log
+
+Commit `53e119dd449ffb715e1202345a8c23ccae1a84e0`
+
+Provisional summary (Git subject): docs: record the CODEOWNERS commit in the technical log
+
+- M · doc/technical-log.md
+- M · scripts/commit-summaries.json
+
 ## 2026-12-24 — chore: add CODEOWNERS
 
 Commit `bb51a5ed6cc07dba5820e12d2812401b3366e465`
