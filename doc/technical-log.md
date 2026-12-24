@@ -4,6 +4,51 @@
 
 Reviewed descriptions are based on commit diffs. File statuses use Git's name-status codes.
 
+## 2026-12-24 — perf(ui): speed up the 3D model loops
+
+Commit `1ad816230841679d2a54bcac26e692186d5d1290`
+
+Shorten the frame time of all 22 animated model files from 80 ms to 60 ms, without changing their frames.
+
+- M · src/assets/models/gap-dark.webp
+- M · src/assets/models/gap-light.webp
+- M · src/assets/models/gimbal-dark.webp
+- M · src/assets/models/gimbal-light.webp
+- M · src/assets/models/grid-dark.webp
+- M · src/assets/models/grid-light.webp
+- M · src/assets/models/guard-dark.webp
+- M · src/assets/models/guard-light.webp
+- M · src/assets/models/lens-dark.webp
+- M · src/assets/models/lens-light.webp
+- M · src/assets/models/links-dark.webp
+- M · src/assets/models/links-light.webp
+- M · src/assets/models/pages-dark.webp
+- M · src/assets/models/pages-light.webp
+- M · src/assets/models/rack-dark.webp
+- M · src/assets/models/rack-light.webp
+- M · src/assets/models/slices-dark.webp
+- M · src/assets/models/slices-light.webp
+- M · src/assets/models/stack-dark.webp
+- M · src/assets/models/stack-light.webp
+- M · src/assets/models/steps-dark.webp
+- M · src/assets/models/steps-light.webp
+
+## 2026-12-23 — docs: refresh generated repository documentation
+
+Commit `6f3a3714239e88bdc643ab87d647f50fae34fd4e`
+
+Regenerate the architecture, technology inventory, and Git history documentation.
+
+- M · doc/technical-log.md
+
+## 2026-12-23 — docs: refresh generated repository documentation
+
+Commit `87417697a75321f5097d00e7077c6f4e53c6cc19`
+
+Regenerate the architecture, technology inventory, and Git history documentation.
+
+- M · doc/technical-log.md
+
 ## 2026-12-23 — feat(ui): redesign the site with the Panels design
 
 Commit `8f27b383fff4b97cc17ce190845e8a46728a6e5b`
