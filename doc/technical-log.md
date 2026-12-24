@@ -4,6 +4,30 @@
 
 Reviewed descriptions are based on commit diffs. File statuses use Git's name-status codes.
 
+## 2026-12-24 — chore: add CODEOWNERS
+
+Commit `bb51a5ed6cc07dba5820e12d2812401b3366e465`
+
+Add a CODEOWNERS file that makes @vanam-san the default owner of every path.
+
+- A · .github/CODEOWNERS
+
+## 2026-12-24 — docs: refresh generated repository documentation
+
+Commit `18d804f97e9bfd8eb2680ab563c3e100cd74a165`
+
+Regenerate the architecture, technology inventory, and Git history documentation.
+
+- M · doc/technical-log.md
+
+## 2026-12-24 — docs: refresh generated repository documentation
+
+Commit `6b0aa56041d3f2f5dcd7985565ae1429764cc7b1`
+
+Regenerate the architecture, technology inventory, and Git history documentation.
+
+- M · doc/technical-log.md
+
 ## 2026-12-24 — docs: record the model loop speed-up in the technical log
 
 Commit `8b01008eb93a4cb858c4e3033cf5dff533d4954b`
