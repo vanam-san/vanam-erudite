@@ -4,6 +4,16 @@
 
 Reviewed descriptions are based on commit diffs. File statuses use Git's name-status codes.
 
+## 2026-12-25 — docs: record the search and template fixes in the technical log
+
+Commit `bb7fec2367f33cc4f81d791f3042a8b49417262c`
+
+Provisional summary (Git subject): docs: record the search and template fixes in the technical log
+
+- M · doc/releases.md
+- M · doc/technical-log.md
+- M · scripts/commit-summaries.json
+
 ## 2026-12-25 — fix(template): make the template safer to reuse
 
 Commit `cf367f9ab30ade9f4726904241fee6c503b9fdad`
