@@ -4,6 +4,15 @@
 
 Reviewed descriptions are based on commit diffs. File statuses use Git's name-status codes.
 
+## 2026-12-25 — docs: record the merge from master in the technical log
+
+Commit `292b82de9884ac40f7d358a1c5af78ee40aad639`
+
+Provisional summary (Git subject): docs: record the merge from master in the technical log
+
+- M · doc/technical-log.md
+- M · scripts/commit-summaries.json
+
 ## 2026-12-25 — Merge branch 'master' into fix/template-readiness
 
 Commit `b6c3c28fe7b4fa8e5d1243d74c46a977ef0d6dbb`
