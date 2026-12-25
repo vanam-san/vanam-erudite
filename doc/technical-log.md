@@ -6,7 +6,7 @@ Reviewed descriptions are based on commit diffs. File statuses use Git's name-st
 
 ## 2026-12-24 — docs: record the CODEOWNERS commit in the technical log
 
-Commit `53e119dd449ffb715e1202345a8c23ccae1a84e0`
+Commit `2ca92828461925345cc78d23deeb6a6f921b76de`
 
 Provisional summary (Git subject): docs: record the CODEOWNERS commit in the technical log
 
@@ -15,9 +15,9 @@ Provisional summary (Git subject): docs: record the CODEOWNERS commit in the tec
 
 ## 2026-12-24 — chore: add CODEOWNERS
 
-Commit `bb51a5ed6cc07dba5820e12d2812401b3366e465`
+Commit `7b75342eaf3624bb4e1771733cd2740043c4395d`
 
-Add a CODEOWNERS file that makes @vanam-san the default owner of every path.
+Provisional summary (Git subject): chore: add CODEOWNERS
 
 - A · .github/CODEOWNERS
 
