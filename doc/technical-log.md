@@ -4,52 +4,22 @@
 
 Reviewed descriptions are based on commit diffs. File statuses use Git's name-status codes.
 
-## 2026-12-25 — docs: record the search and template fixes in the technical log
+## 2026-12-24 — docs: record the CODEOWNERS commit in the technical log
 
-Commit `bb7fec2367f33cc4f81d791f3042a8b49417262c`
+Commit `2ca92828461925345cc78d23deeb6a6f921b76de`
 
-Provisional summary (Git subject): docs: record the search and template fixes in the technical log
+Provisional summary (Git subject): docs: record the CODEOWNERS commit in the technical log
 
-- M · doc/releases.md
 - M · doc/technical-log.md
 - M · scripts/commit-summaries.json
 
-## 2026-12-25 — fix(template): make the template safer to reuse
+## 2026-12-24 — chore: add CODEOWNERS
 
-Commit `cf367f9ab30ade9f4726904241fee6c503b9fdad`
+Commit `7b75342eaf3624bb4e1771733cd2740043c4395d`
 
-Blank the sample service IDs, restore the astro-erudite copyright line, send demo messages to GitHub issues, make two legal statements opt-in, drop the legal page's contents list, limit the workflow to the template's repository, pin the shared agent instructions, and document the remaining sample text.
+Provisional summary (Git subject): chore: add CODEOWNERS
 
-- M · .env.example
-- M · .github/workflows/auto-tag-and-release.yml
-- M · AGENTS.md
-- M · LICENSE
-- M · README.md
-- M · doc/README.md
-- M · scripts/check-seo.mjs
-- M · src/consts.ts
-- M · src/content/blog/setup-guide/index.md
-- M · src/pages/contact.astro
-- M · src/pages/legal.astro
-
-## 2026-12-25 — fix(search): find the setup guide and keep focus in the search box
-
-Commit `006bac51ace305d1bc4a3ca1f20cb21ef8397361`
-
-Leave listing pages out of the full-text index and index tags as separate words, open search in a native modal dialog that keeps keyboard focus, and reserve the scrollbar's space so the page stays still behind dialogs.
-
-- M · src/components/CommandPalette.astro
-- M · src/components/KeyboardShortcuts.astro
-- M · src/layouts/Layout.astro
-- M · src/pages/authors/\[...id\].astro
-- M · src/pages/authors/index.astro
-- M · src/pages/blog/\[...id\].astro
-- M · src/pages/blog/\[...page\].astro
-- M · src/pages/gallery/\[...slug\].astro
-- M · src/pages/gallery/index.astro
-- M · src/pages/tags/\[...id\].astro
-- M · src/pages/tags/index.astro
-- M · src/styles/ui.css
+- A · .github/CODEOWNERS
 
 ## 2026-12-24 — docs: refresh generated repository documentation
 
@@ -71,7 +41,7 @@ Regenerate the architecture, technology inventory, and Git history documentation
 
 Commit `8b01008eb93a4cb858c4e3033cf5dff533d4954b`
 
-Record the reviewed description for the model loop speed-up and regenerate the technical log.
+Provisional summary (Git subject): docs: record the model loop speed-up in the technical log
 
 - M · doc/technical-log.md
 - M · scripts/commit-summaries.json
@@ -80,7 +50,7 @@ Record the reviewed description for the model loop speed-up and regenerate the t
 
 Commit `588ccb2ac3d3df02fa5fc49e4ebe0b4eeade8618`
 
-Shorten the frame time of all 22 animated model files from 80 ms to 60 ms, without changing their frames.
+Provisional summary (Git subject): perf(ui): speed up the 3D model loops
 
 - M · src/assets/models/gap-dark.webp
 - M · src/assets/models/gap-light.webp
@@ -125,7 +95,7 @@ Regenerate the architecture, technology inventory, and Git history documentation
 
 Commit `8f27b383fff4b97cc17ce190845e8a46728a6e5b`
 
-Rebuild every page on the 12-column Panels grid with six palettes, self-hosted IBM Plex fonts, and pausable 3D models, add a contact page, four posts, and photo captions, remove the old themes and personal details, end page addresses with a slash, and add a check of the built site.
+Provisional summary (Git subject): feat(ui): redesign the site with the Panels design
 
 - A · .github/screenshots/gallery.webp
 - A · .github/screenshots/home.webp
@@ -346,7 +316,7 @@ Regenerate the architecture, technology inventory, and Git history documentation
 
 Commit `08d5e4b3fc207c9a09b410e99e865906d97c5293`
 
-Set the package version to 2.6.0, record one reviewed description, and refresh the technology and technical log pages.
+Provisional summary (Git subject): chore(release): bump version to 2.6.0
 
 - M · doc/technical-log.md
 - M · doc/technology-stack.md
@@ -365,7 +335,7 @@ Regenerate the architecture, technology inventory, and Git history documentation
 
 Commit `c86e341728410a4aef0f4f8afe950aadee14e155`
 
-Record the reviewed description for the redesign commit and regenerate the technical log.
+Provisional summary (Git subject): docs: record the redesign commit in the technical log
 
 - M · doc/technical-log.md
 - M · scripts/commit-summaries.json
@@ -374,7 +344,7 @@ Record the reviewed description for the redesign commit and regenerate the techn
 
 Commit `6d975b169694ab16870279e9ab547fce9ce24939`
 
-Redesign the homepage around the template H1 and a compact identity strip, unify post, project, and gallery cards in a shared stylesheet, add Home-rooted breadcrumbs with BreadcrumbList JSON-LD, BlogPosting JSON-LD, an optional updated post date, related posts, and prev/next links, add a header search button and grouped footer, move Playground to secondary navigation, and trim Google Fonts weights.
+Provisional summary (Git subject): feat(ui): redesign layout and improve SEO across all pages
 
 - M · README.md
 - M · doc/architecture.md

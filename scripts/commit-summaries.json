@@ -117,5 +117,6 @@
   "cf367f9ab30ade9f4726904241fee6c503b9fdad": "Blank the sample service IDs, restore the astro-erudite copyright line, send demo messages to GitHub issues, make two legal statements opt-in, drop the legal page's contents list, limit the workflow to the template's repository, pin the shared agent instructions, and document the remaining sample text.",
   "354df425402133b56b506cee27ba80461c6ce59f": "Set the package version to 2.5.0, record reviewed descriptions, and regenerate the technology and technical log pages.",
   "f856b9b48ae148ff122cd4f36893b677bd96b36b": "Set the package version to 2.6.0, record one reviewed description, and refresh the technology and technical log pages.",
-  "1ad816230841679d2a54bcac26e692186d5d1290": "Shorten the frame time of all 22 animated model files from 80 ms to 60 ms, without changing their frames."
+  "1ad816230841679d2a54bcac26e692186d5d1290": "Shorten the frame time of all 22 animated model files from 80 ms to 60 ms, without changing their frames.",
+  "bb51a5ed6cc07dba5820e12d2812401b3366e465": "Add a CODEOWNERS file that makes @vanam-san the default owner of every path."
 }
