@@ -21,27 +21,42 @@
 .cmd-overlay {
   position: fixed;
   inset: 0;
-  z-index: 10000;
-  display: flex;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
   justify-content: center;
   align-items: flex-start;
   padding: 14vh 12px 0;
+  border: 0;
   background: color-mix(in oklab, var(--bg) 78%, transparent);
   color: var(--fg);
   font: 400 17px/1.5 var(--sans);
   opacity: 0;
-  visibility: hidden;
   transition:
     opacity 0.15s,
-    visibility 0.15s;
+    display 0.15s allow-discrete,
+    overlay 0.15s allow-discrete;
 }
-/* Visible at once: a box that is still hidden cannot take the focus. */
-.cmd-overlay[data-open="true"] {
+.cmd-overlay[open] {
+  display: flex;
   opacity: 1;
-  visibility: visible;
-  transition: opacity 0.15s;
 }
-:root:has(.cmd-overlay[data-open="true"], dialog[open]) {
+@starting-style {
+  .cmd-overlay[open] {
+    opacity: 0;
+  }
+}
+/* The overlay fills the screen and dims the page itself. */
+.cmd-overlay::backdrop {
+  background: none;
+}
+/* Keep the scrollbar's space, so the page stays still when a dialog hides it. */
+:root {
+  scrollbar-gutter: stable;
+}
+:root:has(dialog[open]) {
   overflow: hidden;
 }
 .cmd-modal {
@@ -194,7 +209,7 @@
   height: auto;
 }
 .view {
-  width: 100vw;
+  width: 100%;
   max-width: none;
   height: 100dvh;
   max-height: none;

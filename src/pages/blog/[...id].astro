@@ -140,10 +140,13 @@ const comments = GISCUS.repo && GISCUS.repoId && GISCUS.categoryId
   </div>
 
   {tags.length > 0 && (
-    <Panel title="Filed under" data-pagefind-ignore>
+    <Panel title="Filed under">
       <div class="tg">
         {tags.map((tag) => (
-          <a href={tagHref(tag)}>{tag}</a>
+          <>
+            {/* The space keeps tags apart in the search index. */}
+            <a href={tagHref(tag)}>{tag}</a>{" "}
+          </>
         ))}
       </div>
     </Panel>

@@ -8,9 +8,10 @@ on:
 permissions:
   contents: read
 
+# Both jobs write to the repository, so they run only in the template's own.
 jobs:
   tag-and-release:
-    if: github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/master'
+    if: github.repository == 'vanam-san/vanam-erudite' && (github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/master')
     permissions:
       contents: write
     runs-on: ubuntu-latest
@@ -90,7 +91,7 @@ jobs:
 
   refresh-docs:
     needs: tag-and-release
-    if: ${{ !cancelled() && github.ref_type == 'branch' }}
+    if: ${{ !cancelled() && github.repository == 'vanam-san/vanam-erudite' && github.ref_type == 'branch' }}
     permissions:
       contents: write
     concurrency:

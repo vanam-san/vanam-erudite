@@ -1,8 +1,8 @@
 ---
-title: 'How to Set Up the Astro Developer Portfolio Template'
+title: 'Setup Guide: Astro Developer Portfolio Template'
 description: 'Install this free Astro portfolio template, replace the sample content, and deploy your own developer portfolio, blog, or project showcase.'
 date: 2026-07-30
-updated: 2026-12-23
+updated: 2026-12-25
 authors: ['vanam']
 tags: ['setup', 'astro', 'guide']
 pinned: true
@@ -163,9 +163,16 @@ socials:
 
 `avatar` accepts a `/static/...` path or a full URL. A local file is better, because an outside address sees every visitor. `mail`, `bio`, and `socials` are optional.
 
+## Replacing the sample text
+
+- `src/pages/about.astro`: your story, what you're doing now, what you do, and how you work. This text is in the page itself.
+- `src/pages/legal.astro`: read every statement and keep only what is true for your site. Update the effective date. `LEGAL` in `src/consts.ts` adds two optional statements: whose laws apply, and permission to reuse your content.
+- `src/content/`: turning off `showcase` leaves the sample posts, projects, galleries, and authors in place. Delete the ones you don't need. Every post needs an author file that exists.
+- `src/pages/playground.astro`: optional. To remove it, delete the file and its line in `SECONDARY_NAVIGATION`.
+
 ## Environment Variables
 
-Copy `.env.example` to `.env` and fill in. All of them are optional:
+Copy `.env.example` to `.env` and fill in the services you want. All of them are optional, and a service stays off while its values are empty:
 
 - `UMAMI_WEBSITE_ID` (+ `UMAMI_HOST`, defaults to `cloud.umami.is`): Umami analytics
 - `GISCUS_REPO`, `GISCUS_REPO_ID`, `GISCUS_CATEGORY`, `GISCUS_CATEGORY_ID`: Giscus comments (values from [giscus.app](https://giscus.app))

@@ -21,11 +21,13 @@ type Props = {
   crumbs?: { label: string; href: string }[]
   /** Exclude this page from the Pagefind search index (e.g. 404). */
   noindex?: boolean
+  /** Set to false on pages that only list other pages, to keep them out of search. */
+  search?: boolean
   /** Article pages only: the index bar on phones. */
   toc?: Toc
 }
 
-const { crumbs = [], noindex = false, toc } = Astro.props
+const { crumbs = [], noindex = false, search = true, toc } = Astro.props
 const base = Astro.site ?? new URL(Astro.url.origin)
 const breadcrumbSchema =
   crumbs.length > 0 && !noindex
@@ -60,7 +62,11 @@ const breadcrumbSchema =
     <a href="#main" class="skip">Skip to content</a>
     <div class="w">
       <Header toc={toc} />
-      <main class="g" id="main" data-pagefind-body={!noindex || undefined}>
+      <main
+        class="g"
+        id="main"
+        data-pagefind-body={(search && !noindex) || undefined}
+      >
         <slot />
       </main>
       <Footer />

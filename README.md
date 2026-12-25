@@ -30,7 +30,7 @@ Visit `http://localhost:4321`. Search (⌘K) falls back to a title index in dev;
 
 ---
 
-## Customize in 7 Steps
+## Customize in 8 Steps
 
 ### 1. Site identity — `src/consts.ts`
 
@@ -76,7 +76,8 @@ export const NAVIGATION = [
 - **`TEMPLATE.showcase`**: set it to `false` for your own site. The homepage then introduces you with `HERO`, and the template's promotion, structured data, and `llms.txt` section are removed.
 - **`CREDIT`**: the "made by" line in the footer. Change the name and link, or set `show` to `false`.
 - **`FIGURES`**: up to four numbers on the homepage. An empty list removes the row.
-- **`CONTACT`**: the address, subject topics, and links on the contact page. The page opens the visitor's email app, so no message passes through the site.
+- **`CONTACT`**: the address, subject topics, and links on the contact page. The page opens the visitor's email app, so no message passes through the site. While `showcase` is on, it opens a GitHub issue instead.
+- **`LEGAL`**: two optional statements on the legal page. Both are off until you set them.
 - **`NAVIGATION`**: the header menu. `SECONDARY_NAVIGATION` pages appear in the footer and in search.
 
 Write page addresses with a slash at the end. Set `site:` in `astro.config.ts` to your production domain too: canonical URLs, the sitemap, the feed, and social cards depend on it.
@@ -168,7 +169,14 @@ endDate: 2024-06-01 # optional
 
 The 3 most recent (by `startDate`) appear on the homepage projects section.
 
-### 7. Optional services — `.env`
+### 7. Sample text — pages and content
+
+- `src/pages/about.astro`: your story, what you're doing now, what you do, and how you work. This text is in the page itself.
+- `src/pages/legal.astro`: read every statement and keep only what is true for your site. Update the effective date. `LEGAL` in `src/consts.ts` adds two optional statements: whose laws apply, and permission to reuse your content.
+- `src/content/`: turning off `showcase` leaves the sample posts, projects, galleries, and authors in place. Delete the ones you don't need. Every post needs an author file that exists.
+- `src/pages/playground.astro`: optional. To remove it, delete the file and its line in `SECONDARY_NAVIGATION`.
+
+### 8. Optional services — `.env`
 
 All optional; copy from `.env.example`. The site works fully without them:
 

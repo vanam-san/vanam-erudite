@@ -4,8 +4,8 @@
 
 ## v2.6.0 — 2026-12-19
 
-- Provisional summary (Git subject): docs: record the redesign commit in the technical log
-- Provisional summary (Git subject): feat(ui): redesign layout and improve SEO across all pages
+- Record the reviewed description for the redesign commit and regenerate the technical log.
+- Redesign the homepage around the template H1 and a compact identity strip, unify post, project, and gallery cards in a shared stylesheet, add Home-rooted breadcrumbs with BreadcrumbList JSON-LD, BlogPosting JSON-LD, an optional updated post date, related posts, and prev/next links, add a header search button and grouped footer, move Playground to secondary navigation, and trim Google Fonts weights.
 
 ## v2.5.0 — 2026-12-13
 

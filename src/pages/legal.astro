@@ -1,9 +1,12 @@
 ---
 import MetaPage from "@/components/MetaPage.astro"
 import PageHeading from "@/components/PageHeading.astro"
-import TableOfContents from "@/components/TableOfContents.astro"
-import { CONTACT, GISCUS, UMAMI } from "@/consts"
+import { CONTACT, GISCUS, LEGAL, TEMPLATE, UMAMI } from "@/consts"
 import Layout from "@/layouts/Layout.astro"
+
+const contact = TEMPLATE.showcase
+  ? { href: "/contact/", label: "the contact page" }
+  : { href: `mailto:${CONTACT.email}`, label: CONTACT.email }
 ---
 
 <Layout crumbs={[{ label: "Legal", href: "/legal/" }]}>
@@ -17,14 +20,7 @@ import Layout from "@/layouts/Layout.astro"
     title="Legal"
     description="Legal information regarding the use of this website."
   />
-  <TableOfContents
-    items={[
-      { id: "privacy-policy", label: "Privacy Policy" },
-      { id: "distribution-rights", label: "Distribution Rights" },
-      { id: "terms-and-conditions", label: "Terms and Conditions" },
-    ]}
-  />
-  <div class="t txt">
+  <div class="t txt" style="grid-column:1/-1">
     <article class="prose">
       <h2 id="privacy-policy">Privacy Policy</h2>
       <p><strong>Effective Date:</strong> December 23, 2026</p>
@@ -64,8 +60,8 @@ import Layout from "@/layouts/Layout.astro"
         </li>
         <li>
           <strong>Contact:</strong>
-          If you have questions about privacy, you can reach us at
-          <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>.
+          If you have questions about privacy, you can reach us via
+          <a href={contact.href}>{contact.label}</a>.
         </li>
       </ul>
       <p>
@@ -79,13 +75,15 @@ import Layout from "@/layouts/Layout.astro"
         is authored by the website owner unless otherwise noted.
       </p>
       <ul>
+        {LEGAL.freeReuse && (
+          <li>
+            Most content is open source and may be freely reproduced,
+            republished, or used commercially.
+          </li>
+        )}
         <li>
-          Most content is open source and may be freely reproduced, republished,
-          or used commercially.
-        </li>
-        <li>
-          For questions regarding content use, contact the website owner at
-          <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>.
+          For questions regarding content use, contact the website owner via
+          <a href={contact.href}>{contact.label}</a>.
         </li>
       </ul>
 
@@ -127,17 +125,21 @@ import Layout from "@/layouts/Layout.astro"
         use of the website constitutes acceptance of updated terms.
       </p>
 
-      <h3>Governing Law</h3>
-      <p>
-        These terms are governed by the laws of [your jurisdiction]. Any
-        disputes arising from the use of this website shall be subject to the
-        exclusive jurisdiction of its courts.
-      </p>
+      {LEGAL.jurisdiction && (
+        <>
+          <h3>Governing Law</h3>
+          <p>
+            These terms are governed by the laws of {LEGAL.jurisdiction}. Any
+            disputes arising from the use of this website shall be subject to
+            the exclusive jurisdiction of its courts.
+          </p>
+        </>
+      )}
 
       <p>
         <strong>Contact:</strong>
-        For questions regarding these legal statements, please reach out at
-        <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>.
+        For questions regarding these legal statements, please reach out via
+        <a href={contact.href}>{contact.label}</a>.
       </p>
       <p>
         <em>

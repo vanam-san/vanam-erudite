@@ -4,11 +4,46 @@
 
 Reviewed descriptions are based on commit diffs. File statuses use Git's name-status codes.
 
+## 2026-12-25 — docs: record the merge from master in the technical log
+
+Commit `292b82de9884ac40f7d358a1c5af78ee40aad639`
+
+Provisional summary (Git subject): docs: record the merge from master in the technical log
+
+- M · doc/technical-log.md
+- M · scripts/commit-summaries.json
+
+## 2026-12-25 — Merge branch 'master' into fix/template-readiness
+
+Commit `b6c3c28fe7b4fa8e5d1243d74c46a977ef0d6dbb`
+
+Merge master, which adds the CODEOWNERS file and its log entries, into the template fixes.
+
+- A · .github/CODEOWNERS
+- M · doc/technical-log.md
+- M · scripts/commit-summaries.json
+
+## 2026-12-25 — docs: refresh generated repository documentation
+
+Commit `cb5254c84f99df948d5d0527b9850573ba8e6c1d`
+
+Regenerate the architecture, technology inventory, and Git history documentation.
+
+- M · doc/technical-log.md
+
+## 2026-12-24 — docs: refresh generated repository documentation
+
+Commit `47b2aec143641175185209bf27d9e43bc9d3e128`
+
+Regenerate the architecture, technology inventory, and Git history documentation.
+
+- M · doc/technical-log.md
+
 ## 2026-12-24 — docs: record the CODEOWNERS commit in the technical log
 
 Commit `2ca92828461925345cc78d23deeb6a6f921b76de`
 
-Provisional summary (Git subject): docs: record the CODEOWNERS commit in the technical log
+Record the reviewed description for the CODEOWNERS commit and regenerate the technical log.
 
 - M · doc/technical-log.md
 - M · scripts/commit-summaries.json
@@ -17,9 +52,64 @@ Provisional summary (Git subject): docs: record the CODEOWNERS commit in the tec
 
 Commit `7b75342eaf3624bb4e1771733cd2740043c4395d`
 
-Provisional summary (Git subject): chore: add CODEOWNERS
+Add a CODEOWNERS file that makes @vanam-san the default owner of every path.
 
 - A · .github/CODEOWNERS
+
+## 2026-12-25 — docs: refresh generated repository documentation
+
+Commit `a6bbeeeb1e9013b80df527991f32827470c7fa3d`
+
+Regenerate the architecture, technology inventory, and Git history documentation.
+
+- M · doc/technical-log.md
+
+## 2026-12-25 — docs: record the search and template fixes in the technical log
+
+Commit `bb7fec2367f33cc4f81d791f3042a8b49417262c`
+
+Record reviewed descriptions for the search and template fixes and six earlier commits, and regenerate the technical and release logs.
+
+- M · doc/releases.md
+- M · doc/technical-log.md
+- M · scripts/commit-summaries.json
+
+## 2026-12-25 — fix(template): make the template safer to reuse
+
+Commit `cf367f9ab30ade9f4726904241fee6c503b9fdad`
+
+Blank the sample service IDs, restore the astro-erudite copyright line, send demo messages to GitHub issues, make two legal statements opt-in, drop the legal page's contents list, limit the workflow to the template's repository, pin the shared agent instructions, and document the remaining sample text.
+
+- M · .env.example
+- M · .github/workflows/auto-tag-and-release.yml
+- M · AGENTS.md
+- M · LICENSE
+- M · README.md
+- M · doc/README.md
+- M · scripts/check-seo.mjs
+- M · src/consts.ts
+- M · src/content/blog/setup-guide/index.md
+- M · src/pages/contact.astro
+- M · src/pages/legal.astro
+
+## 2026-12-25 — fix(search): find the setup guide and keep focus in the search box
+
+Commit `006bac51ace305d1bc4a3ca1f20cb21ef8397361`
+
+Leave listing pages out of the full-text index and index tags as separate words, open search in a native modal dialog that keeps keyboard focus, and reserve the scrollbar's space so the page stays still behind dialogs.
+
+- M · src/components/CommandPalette.astro
+- M · src/components/KeyboardShortcuts.astro
+- M · src/layouts/Layout.astro
+- M · src/pages/authors/\[...id\].astro
+- M · src/pages/authors/index.astro
+- M · src/pages/blog/\[...id\].astro
+- M · src/pages/blog/\[...page\].astro
+- M · src/pages/gallery/\[...slug\].astro
+- M · src/pages/gallery/index.astro
+- M · src/pages/tags/\[...id\].astro
+- M · src/pages/tags/index.astro
+- M · src/styles/ui.css
 
 ## 2026-12-24 — docs: refresh generated repository documentation
 
@@ -41,7 +131,7 @@ Regenerate the architecture, technology inventory, and Git history documentation
 
 Commit `8b01008eb93a4cb858c4e3033cf5dff533d4954b`
 
-Provisional summary (Git subject): docs: record the model loop speed-up in the technical log
+Record the reviewed description for the model loop speed-up and regenerate the technical log.
 
 - M · doc/technical-log.md
 - M · scripts/commit-summaries.json
@@ -50,7 +140,7 @@ Provisional summary (Git subject): docs: record the model loop speed-up in the t
 
 Commit `588ccb2ac3d3df02fa5fc49e4ebe0b4eeade8618`
 
-Provisional summary (Git subject): perf(ui): speed up the 3D model loops
+Shorten the frame time of all 22 animated model files from 80 ms to 60 ms, without changing their frames.
 
 - M · src/assets/models/gap-dark.webp
 - M · src/assets/models/gap-light.webp
@@ -95,7 +185,7 @@ Regenerate the architecture, technology inventory, and Git history documentation
 
 Commit `8f27b383fff4b97cc17ce190845e8a46728a6e5b`
 
-Provisional summary (Git subject): feat(ui): redesign the site with the Panels design
+Rebuild every page on the 12-column Panels grid with six palettes, self-hosted IBM Plex fonts, and pausable 3D models, add a contact page, four posts, and photo captions, remove the old themes and personal details, end page addresses with a slash, and add a check of the built site.
 
 - A · .github/screenshots/gallery.webp
 - A · .github/screenshots/home.webp
@@ -316,7 +406,7 @@ Regenerate the architecture, technology inventory, and Git history documentation
 
 Commit `08d5e4b3fc207c9a09b410e99e865906d97c5293`
 
-Provisional summary (Git subject): chore(release): bump version to 2.6.0
+Set the package version to 2.6.0, record one reviewed description, and refresh the technology and technical log pages.
 
 - M · doc/technical-log.md
 - M · doc/technology-stack.md
@@ -335,7 +425,7 @@ Regenerate the architecture, technology inventory, and Git history documentation
 
 Commit `c86e341728410a4aef0f4f8afe950aadee14e155`
 
-Provisional summary (Git subject): docs: record the redesign commit in the technical log
+Record the reviewed description for the redesign commit and regenerate the technical log.
 
 - M · doc/technical-log.md
 - M · scripts/commit-summaries.json
@@ -344,7 +434,7 @@ Provisional summary (Git subject): docs: record the redesign commit in the techn
 
 Commit `6d975b169694ab16870279e9ab547fce9ce24939`
 
-Provisional summary (Git subject): feat(ui): redesign layout and improve SEO across all pages
+Redesign the homepage around the template H1 and a compact identity strip, unify post, project, and gallery cards in a shared stylesheet, add Home-rooted breadcrumbs with BreadcrumbList JSON-LD, BlogPosting JSON-LD, an optional updated post date, related posts, and prev/next links, add a header search button and grouped footer, move Playground to secondary navigation, and trim Google Fonts weights.
 
 - M · README.md
 - M · doc/architecture.md

@@ -86,9 +86,7 @@ const SHORTCUTS = [
       document.querySelector<HTMLDialogElement>("#shortcuts-dialog")
     if (
       !dialog ||
-      document.querySelector(
-        '#cmd-overlay[data-open="true"], dialog[open]:not(#shortcuts-dialog)',
-      )
+      document.querySelector("dialog[open]:not(#shortcuts-dialog)")
     )
       return
 

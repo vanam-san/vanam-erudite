@@ -12,7 +12,11 @@ const layout = galleryLayout(galleries.length)
 const empty = galleries.length === 0
 ---
 
-<Layout crumbs={[{ label: "Gallery", href: "/gallery/" }]} noindex={empty}>
+<Layout
+  crumbs={[{ label: "Gallery", href: "/gallery/" }]}
+  noindex={empty}
+  search={false}
+>
   <MetaPage
     slot="head"
     type="CollectionPage"

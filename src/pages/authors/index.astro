@@ -22,7 +22,7 @@ const authors = (await getCollection("authors"))
   )
 ---
 
-<Layout crumbs={[{ label: "Authors", href: "/authors/" }]}>
+<Layout crumbs={[{ label: "Authors", href: "/authors/" }]} search={false}>
   <MetaPage
     slot="head"
     title="Authors"
