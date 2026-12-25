@@ -4,6 +4,47 @@
 
 Reviewed descriptions are based on commit diffs. File statuses use Git's name-status codes.
 
+## 2026-12-25 — Merge pull request #53 from vanam-san/fix/template-readiness
+
+Commit `946169007fe7dcaf3063fd54e3fa88ac5994e0e6`
+
+Provisional summary (Git subject): Merge pull request #53 from vanam-san/fix/template-readiness
+
+- M · .env.example
+- M · .github/workflows/auto-tag-and-release.yml
+- M · AGENTS.md
+- M · LICENSE
+- M · README.md
+- M · doc/README.md
+- M · doc/releases.md
+- M · doc/technical-log.md
+- M · scripts/check-seo.mjs
+- M · scripts/commit-summaries.json
+- M · src/components/CommandPalette.astro
+- M · src/components/KeyboardShortcuts.astro
+- M · src/consts.ts
+- M · src/content/blog/setup-guide/index.md
+- M · src/layouts/Layout.astro
+- M · src/pages/authors/\[...id\].astro
+- M · src/pages/authors/index.astro
+- M · src/pages/blog/\[...id\].astro
+- M · src/pages/blog/\[...page\].astro
+- M · src/pages/contact.astro
+- M · src/pages/gallery/\[...slug\].astro
+- M · src/pages/gallery/index.astro
+- M · src/pages/legal.astro
+- M · src/pages/tags/\[...id\].astro
+- M · src/pages/tags/index.astro
+- M · src/styles/ui.css
+
+## 2026-12-25 — docs: refresh generated repository documentation
+
+Commit `0aa3a858b94f124432744cf5880c1cb2e02100b5`
+
+Regenerate the architecture, technology inventory, and Git history documentation.
+
+- M · doc/technical-log.md
+
 ## 2026-12-25 — docs: record the merge from master in the technical log
 
 Commit `292b82de9884ac40f7d358a1c5af78ee40aad639`
