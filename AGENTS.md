@@ -5,7 +5,10 @@
 Before beginning any task, retrieve and read the shared engineering instructions available
 at:
 
-<https://raw.githubusercontent.com/vanam-san/agents.md/refs/heads/main/AGENTS.md>
+<https://raw.githubusercontent.com/vanam-san/agents.md/2b92b2fa66b8c06be94765099c0b37e56f379339/AGENTS.md>
+
+The address names one commit, so the instructions change only when this file does. To take
+a newer version, review it and update the commit here.
 
 Follow those instructions together with the project-specific requirements defined in this
 file.

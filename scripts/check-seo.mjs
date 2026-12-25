@@ -145,7 +145,7 @@ const SAMPLES = [
   ["the sample name", /Your Name/],
   ["the placeholder portrait text", /Profile photo placeholder/],
   ["the sample email address", /your@email\.com/],
-  ["the sample legal text", /\[your jurisdiction\]/],
+  ["the sample About text", /Use this panel for the longer version/],
   ["sample projects", /Sample entry\./],
   ["the template's own homepage", /Astro Portfolio Template <em>/],
 ]

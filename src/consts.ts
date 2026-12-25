@@ -62,7 +62,7 @@ export const HERO = {
 // leave the list empty to remove the row.
 export const FIGURES: { value: string; unit?: string; label: string }[] = [
   { value: "6", label: "Color palettes, three dark and three light" },
-  { value: "7", label: "Steps to customize, from site identity to content" },
+  { value: "8", label: "Steps to customize, from site identity to content" },
   {
     value: "2",
     label: "Optional integrations: Umami analytics, Giscus comments",
@@ -71,7 +71,8 @@ export const FIGURES: { value: string; unit?: string; label: string }[] = [
 ]
 
 // The contact page opens the visitor's own email app. `topics` fill in the
-// subject line, and `links` sit beside the email button.
+// subject line, and `links` sit beside the email button. While
+// `TEMPLATE.showcase` is on, messages go to the repository's issues instead.
 export const CONTACT = {
   email: "your@email.com",
   topics: [
@@ -86,6 +87,15 @@ export const CONTACT = {
     { href: "https://github.com/vanam-san", label: "GitHub" },
     { href: "https://vanam.dev", label: "vanam.dev" },
   ],
+}
+
+// Statements on the legal page that only you can make. Both are left out until
+// you set them.
+export const LEGAL = {
+  // Whose laws apply, such as "Ireland".
+  jurisdiction: "",
+  // Lets anyone republish most of your content, even commercially.
+  freeReuse: false,
 }
 
 // Every page address ends with a slash. The gallery link is hidden while there
