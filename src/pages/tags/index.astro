@@ -10,7 +10,7 @@ import { tagHref } from "@/lib/utils"
 const tags = [...(await getAllTags())]
 ---
 
-<Layout crumbs={[{ label: "Tags", href: "/tags/" }]}>
+<Layout crumbs={[{ label: "Tags", href: "/tags/" }]} search={false}>
   <MetaPage
     slot="head"
     title="Tags"

@@ -27,6 +27,7 @@ const posts = (await getPosts()).filter((post) =>
 ---
 
 <Layout
+  search={false}
   crumbs={[
     { label: "Authors", href: "/authors/" },
     { label: name, href: `/authors/${author.id}/` },

@@ -41,14 +41,7 @@ const entries: IndexEntry[] = [
 const indexJson = JSON.stringify(entries).replace(/</g, "\\u003c")
 ---
 
-<div
-  class="cmd-overlay"
-  id="cmd-overlay"
-  data-open="false"
-  role="dialog"
-  aria-modal="true"
-  aria-label="Site search"
->
+<dialog class="cmd-overlay" id="cmd-overlay" aria-label="Site search">
   <div class="cmd-modal">
     <div class="cmd-input-wrap">
       <svg
@@ -88,7 +81,7 @@ const indexJson = JSON.stringify(entries).replace(/</g, "\\u003c")
       <span class="cmd-footer-hint"><kbd>esc</kbd> close</span>
     </div>
   </div>
-</div>
+</dialog>
 
 <script type="application/json" id="cmd-index" is:inline set:html={indexJson} />
 
@@ -123,7 +116,9 @@ const indexJson = JSON.stringify(entries).replace(/</g, "\\u003c")
   }
 
   function initPalette() {
-    const overlay = document.getElementById("cmd-overlay")
+    const overlay = document.getElementById(
+      "cmd-overlay",
+    ) as HTMLDialogElement | null
     const input = document.getElementById(
       "cmd-input",
     ) as HTMLInputElement | null
@@ -137,7 +132,7 @@ const indexJson = JSON.stringify(entries).replace(/</g, "\\u003c")
     // new nodes while document listeners must not double up.)
     if (overlay.dataset.bound) return
     overlay.dataset.bound = "true"
-    const ov: HTMLElement = overlay
+    const ov: HTMLDialogElement = overlay
     const inp: HTMLInputElement = input
     const res: HTMLElement = results
     const doc = document as Document & { __cmdPaletteDocBound?: boolean }
@@ -288,7 +283,7 @@ const indexJson = JSON.stringify(entries).replace(/</g, "\\u003c")
             const i = flat.length
             flat.push(e)
             html += `<li>
-              <a href="${e.href.replace(/"/g, "%22")}" class="cmd-item" id="cmd-item-${i}" role="option" aria-selected="${i === 0}" data-active="${i === 0}" data-index="${i}">
+              <a href="${e.href.replace(/"/g, "%22")}" class="cmd-item" id="cmd-item-${i}" role="option" tabindex="-1" aria-selected="${i === 0}" data-active="${i === 0}" data-index="${i}">
                 <span class="cmd-item-text">
                   <span class="cmd-item-title">${highlight(e.title, q)}</span>
                 </span>
@@ -366,37 +361,21 @@ const indexJson = JSON.stringify(entries).replace(/</g, "\\u003c")
       if (extra.length > 0) paint([...extra, ...staticSearch(q)], q)
     }
 
-    let previousFocus: HTMLElement | undefined
-
+    // The browser keeps focus inside a modal dialog, closes it on Escape, and
+    // returns focus to where it was.
     function open() {
-      if (isOpen() || document.querySelector("dialog[open]")) return
-      previousFocus =
-        document.activeElement instanceof HTMLElement
-          ? document.activeElement
-          : undefined
-      ov.dataset.open = "true"
+      if (document.querySelector("dialog[open]")) return
       paintHint()
+      ov.showModal()
+      inp.focus()
       void loadPagefind() // warm the index while the user types
-      const target: HTMLInputElement = inp
-      setTimeout(() => target.focus(), 0)
-    }
-
-    function close() {
-      ov.dataset.open = "false"
-      inp.value = ""
-      previousFocus?.focus()
-      previousFocus = undefined
-    }
-
-    function isOpen() {
-      return ov.dataset.open === "true"
     }
 
     function onKeydown(e: KeyboardEvent) {
       if (
         e.defaultPrevented ||
         e.isComposing ||
-        document.querySelector("dialog[open]")
+        document.querySelector("dialog[open]:not(#cmd-overlay)")
       )
         return
       const typing =
@@ -412,7 +391,7 @@ const indexJson = JSON.stringify(entries).replace(/</g, "\\u003c")
         e.key.toLowerCase() === "k"
       ) {
         e.preventDefault()
-        if (isOpen()) close()
+        if (ov.open) ov.close()
         else open()
         return
       }
@@ -421,7 +400,7 @@ const indexJson = JSON.stringify(entries).replace(/</g, "\\u003c")
         !modified &&
         !e.altKey &&
         !e.repeat &&
-        !isOpen() &&
+        !ov.open &&
         !typing &&
         document.querySelector<HTMLInputElement>("#character-shortcuts")
           ?.checked
@@ -430,12 +409,7 @@ const indexJson = JSON.stringify(entries).replace(/</g, "\\u003c")
         open()
         return
       }
-      if (e.key === "Escape" && isOpen()) {
-        e.preventDefault()
-        close()
-        return
-      }
-      if (!isOpen()) return
+      if (!ov.open) return
       if (e.key === "ArrowDown") {
         e.preventDefault()
         active = (active + 1) % Math.max(current.length, 1)
@@ -470,7 +444,11 @@ const indexJson = JSON.stringify(entries).replace(/</g, "\\u003c")
     })
 
     ov.addEventListener("click", (e) => {
-      if (e.target === ov) close()
+      if (e.target === ov) ov.close()
+    })
+    ov.addEventListener("close", () => {
+      clearTimeout(debounce)
+      inp.value = ""
     })
 
     paintHint()

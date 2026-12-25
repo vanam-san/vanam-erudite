@@ -47,6 +47,7 @@ const description = TEMPLATE.showcase
 ---
 
 <Layout
+  search={false}
   crumbs={[
     { label: "Blog", href: "/blog/" },
     ...(page > 1 ? [{ label: `Page ${page}`, href: `/blog/${page}/` }] : []),
